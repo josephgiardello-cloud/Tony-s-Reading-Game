@@ -8,13 +8,15 @@ LESSONS = (
         ("Which letter begins top?", ("t", "p", "b"), "t", "Top starts with /t/.", ("t", "o", "p")),
         ("Which letter begins hen?", ("h", "m", "t"), "h", "Say /h/ at the start of hen."),
         ("Which letter ends map?", ("p", "m", "t"), "p", "Stretch ma-p and listen at the end."),
+        ("Which reviewed CVC word starts with /{sound}/?", (), "", "Say the first sound in each word.", (), "", "generated", "cvc", "initial_sound"),
     )),
     ("Rhymes and beats", "RF.K.2", "Rhyming words end with the same sounds. A syllable is a beat in a word.", (
         ("Which word rhymes with cat?", ("dog", "hat", "sun"), "hat", "Cat and hat end in /at/."),
         ("How many syllable beats are in rabbit?", ("1", "2", "3"), "2", "Clap: rab - bit."),
         ("Which word rhymes with sun?", ("run", "map", "bed"), "run", "Listen for /un/."),
-        ("Which word rhymes with bed?", ("red", "pig", "sun"), "red", "Listen for the ending /ed/."),
+        ("Which word rhymes with dog?", ("log", "pig", "sun"), "log", "Listen for the ending /og/."),
         ("How many beats are in pumpkin?", ("1", "2", "3"), "2", "Clap pump - kin."),
+        ("How many syllable beats are in bedtime?", ("1", "2", "3"), "2", "Clap bed - time."),
     )),
     ("Blend and spell", "RF.K.2d", "Blend the sounds /k/ /a/ /t/ to read cat. The /a/ is short, as in apple.", (
         ("Blend /k/ /a/ /t/. What word?", ("cat", "cut", "cap"), "cat", "Put the sounds together: c-a-t.", ("c", "a", "t")),

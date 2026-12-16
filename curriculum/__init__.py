@@ -13,6 +13,8 @@ class Question:
     tiles: tuple[str, ...] = ()
     passage: str = ""
     kind: str = "choice"
+    pattern: str = ""
+    generator: str = ""
 
 
 @dataclass(frozen=True)

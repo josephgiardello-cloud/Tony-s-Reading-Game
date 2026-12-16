@@ -3,7 +3,7 @@
 English spelling is not fully regular. Pronunciations are deliberately limited
 to a reviewed word bank rather than guessing sounds for arbitrary words.
 """
-from random import choice
+from random import Random, choice
 from difflib import SequenceMatcher
 
 GRAPHEME_PHONEMES = {
@@ -258,7 +258,7 @@ def _add_spelling_parts(message: str, target: str) -> str:
     return f"{feedback} Phonics reminder: {principle}" if principle else feedback
 
 
-def generate_word(pattern: str) -> str:
+def generate_word(pattern: str, rng: Random | None = None) -> str:
     if pattern not in WORD_BANK:
         raise ValueError(f"Unknown word pattern: {pattern}")
-    return choice(WORD_BANK[pattern])
+    return rng.choice(WORD_BANK[pattern]) if rng is not None else choice(WORD_BANK[pattern])

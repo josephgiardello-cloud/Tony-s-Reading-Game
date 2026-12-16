@@ -96,6 +96,10 @@ class UISmokeTests(unittest.TestCase):
             ui = ReadingUI(pygame.display.set_mode((WIDTH, HEIGHT)), profile)
             ui.choose_world(1)
             ui.start_lesson(3)
+            ui.activity.index = next(
+                i for i, question in enumerate(ui.activity.questions)
+                if question.answer == "stop")
+            ui.prepare_question_input()
             ui.render()
             ui.handle(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_F2, unicode=""))
             self.assertIn("Turn on", ui.notice)
@@ -106,7 +110,7 @@ class UISmokeTests(unittest.TestCase):
                 ui.handle(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_F2, unicode=""))
                 self.assertIn(ui.activity.question.prompt, speak.call_args.args[0])
                 self.assertTrue(ui.activity.aided)
-                self.assertTrue(ui.activity.answer("stop"))
+                self.assertTrue(ui.activity.answer(ui.activity.question.answer))
                 self.assertEqual(profile.evidence["RF.1.3b"].aided_correct, 1)
         finally:
             pygame.quit()
@@ -132,6 +136,7 @@ class UISmokeTests(unittest.TestCase):
             with patch("game_ui.save_profile"):
                 ui.choose_world(0)
                 ui.start_lesson(7)
+                target = ui.activity.question.answer
                 ui.render()
                 ui.selected = next(i for i, button in enumerate(ui.buttons) if button[2] == "Use tiles")
 
@@ -140,11 +145,12 @@ class UISmokeTests(unittest.TestCase):
                     ui.handle(pygame.event.Event(pygame.KEYDOWN, key=code, unicode=""))
 
                 key(pygame.K_RETURN)
-                key(pygame.K_RIGHT)
-                key(pygame.K_RETURN)
-                key(pygame.K_RETURN)
-                key(pygame.K_RETURN)
-                self.assertEqual(ui.typed_answer, "map")
+                for letter in target:
+                    ui.render()
+                    ui.selected = next(i for i, button in enumerate(ui.buttons)
+                                       if button[2] == letter)
+                    key(pygame.K_RETURN)
+                self.assertEqual(ui.typed_answer, target)
                 key(pygame.K_RETURN)
                 self.assertEqual(ui.activity.stage, "feedback")
                 self.assertTrue(ui.profile.history[-1].aided)
@@ -158,6 +164,10 @@ class UISmokeTests(unittest.TestCase):
             with patch("game_ui.save_profile"):
                 ui.choose_world(0)
                 ui.start_lesson(10)
+                ui.activity.index = next(
+                    i for i, question in enumerate(ui.activity.questions)
+                    if question.answer == "at")
+                ui.prepare_question_input()
 
                 def click(label):
                     ui.render()
@@ -180,6 +190,10 @@ class UISmokeTests(unittest.TestCase):
                 self.assertIn("/short a/ | /t/", ui.activity.feedback)
                 click("Continue")
 
+                ui.activity.index = next(
+                    i for i, question in enumerate(ui.activity.questions)
+                    if question.answer == "up")
+                ui.prepare_question_input()
                 press("short u")
                 press("t")
                 ui.handle(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_BACKSPACE,
@@ -198,9 +212,10 @@ class UISmokeTests(unittest.TestCase):
             with patch("game_ui.save_profile"):
                 ui.choose_world(0)
                 ui.start_lesson(4)
-                for _ in range(3):
-                    ui.answer(ui.activity.question.answer)
-                    ui.advance()
+                ui.activity.index = next(
+                    i for i, question in enumerate(ui.activity.questions)
+                    if question.kind == "rhyme" and question.answer == "hen")
+                ui.prepare_question_input()
                 ui.render()
                 for char in "pen":
                     ui.handle(pygame.event.Event(pygame.KEYDOWN, key=ord(char),
@@ -228,7 +243,8 @@ class UISmokeTests(unittest.TestCase):
                     ui.choose_mode("story")
                     ui.choose_world(2)
                     ui.start_lesson(7)
-                    for target in ("rain", "seed", "boat", "paint", "sleep"):
+                    for _ in range(ui.activity.question_count):
+                        target = ui.activity.question.answer
                         click("Use tiles")
                         self.assertTrue(ui.activity.aided)
                         for letter in target:
@@ -348,6 +364,9 @@ class UISmokeTests(unittest.TestCase):
                             self.assertGreaterEqual(rect.height, 44)
             ui.choose_world(1)
             ui.start_lesson(3)
+            ui.activity.index = next(
+                i for i, question in enumerate(ui.activity.questions)
+                if question.answer == "stop")
             ui.toggle_tiles()
             ui.render()
             for rect, _, _, _ in ui.buttons:
@@ -380,6 +399,10 @@ class UISmokeTests(unittest.TestCase):
                     ui.choose_mode("story")
                     ui.choose_world(1)
                     ui.start_lesson(3)
+                    ui.activity.index = next(
+                        i for i, question in enumerate(ui.activity.questions)
+                        if question.answer == "stop")
+                    ui.prepare_question_input()
                     for char in "stp":
                         key(ord(char), char)
                     key(pygame.K_RETURN)
@@ -421,7 +444,7 @@ class UISmokeTests(unittest.TestCase):
                     key(pygame.K_RETURN)
                     self.assertEqual(ui.page, "lessons")
                     key(pygame.K_RETURN)
-                    for _ in range(len(ui.activity.lesson.questions)):
+                    for _ in range(ui.activity.question_count):
                         answer_current()
                         self.assertEqual(ui.activity.stage, "feedback")
                         key(pygame.K_RETURN)
@@ -434,7 +457,7 @@ class UISmokeTests(unittest.TestCase):
                     ui.start_lesson(0)
                     key(pygame.K_RETURN)
                     self.assertEqual(ui.activity.stage_name, "Guided")
-                    for _ in range(len(ui.activity.lesson.questions)):
+                    for _ in range(ui.activity.question_count):
                         answer_current()
                         key(pygame.K_RETURN)
                     self.assertEqual(ui.activity.stage, "complete")

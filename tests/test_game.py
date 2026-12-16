@@ -123,16 +123,18 @@ class GameTests(unittest.TestCase):
         profile = LearnerProfile()
         rng = Random(20261216)
         positions_by_grade = {}
+        choices_by_grade = Counter()
         for world in WORLDS:
             positions = positions_by_grade.setdefault(world.grade, Counter())
             for lesson_index, lesson in enumerate(world.lessons):
                 activity = Activity(lesson, f"{world.grade}:{lesson_index}",
                                     "story", profile, rng=rng)
-                for question in lesson.questions:
+                for question in activity.questions:
                     if question.kind == "choice":
                         self.assertEqual(set(activity.display_choices),
                                          set(question.choices))
                         positions[activity.display_choices.index(question.answer)] += 1
+                        choices_by_grade[world.grade] += 1
                     answer = question.answer
                     if question.kind == "segmenting":
                         answer = " | ".join(phonemes(answer))
@@ -146,9 +148,7 @@ class GameTests(unittest.TestCase):
             total = sum(positions.values())
             expected = total / 3
             tolerance = max(8, total * 0.2)
-            self.assertEqual(total, sum(
-                question.kind == "choice"
-                for lesson in world.lessons for question in lesson.questions))
+            self.assertEqual(total, choices_by_grade[world.grade])
             self.assertTrue(all(abs(positions[index] - expected) <= tolerance
                                 for index in range(3)), positions)
 
@@ -202,9 +202,13 @@ class GameTests(unittest.TestCase):
             self.assertGreaterEqual(len(world.lessons), 10)
             self.assertLessEqual(len(world.lessons), 16)
             for lesson in world.lessons:
-                self.assertEqual(len(lesson.questions), 5)
+                self.assertGreaterEqual(len(lesson.questions), 5)
                 for question in lesson.questions:
-                    if question.kind == "choice":
+                    if question.kind == "generated":
+                        self.assertTrue(question.generator)
+                        self.assertIn(question.pattern, WORD_BANK)
+                        self.assertFalse(question.choices)
+                    elif question.kind == "choice":
                         self.assertIn(question.answer, question.choices)
                         self.assertEqual(len(set(question.choices)), len(question.choices))
                     elif question.kind == "spelling":
@@ -221,6 +225,60 @@ class GameTests(unittest.TestCase):
                         self.assertFalse(question.choices)
                         self.assertTrue(rhyming_words(question.answer))
                     self.assertEqual(question.skill, lesson.skill)
+
+    def test_lessons_randomize_five_questions_from_candidate_banks(self):
+        lesson = next(lesson for lesson in WORLDS[0].lessons
+                      if lesson.title == "Rhymes and beats")
+        first = Activity(lesson, "K:1", "story", LearnerProfile(), rng=Random(1))
+        second = Activity(lesson, "K:1", "story", LearnerProfile(), rng=Random(2))
+        self.assertEqual(first.question_count, 5)
+        self.assertEqual(second.question_count, 5)
+        self.assertEqual(len(set(first.questions)), 5)
+        self.assertNotEqual(first.questions, second.questions)
+        self.assertEqual(len(lesson.questions), 6)
+
+    def test_generated_activity_items_use_reviewed_words_and_valid_distractors(self):
+        specs = (
+            ("K", "Letter sounds", "cvc", "initial_sound"),
+            ("1", "Consonant blends", "ccvc", "initial_blend"),
+            ("2", "Complex vowel teams", "vowel_team", "vowel_team"),
+            ("3", "Multisyllabic decoding", "multisyllabic", "multisyllabic"),
+        )
+        for grade, title, pattern, generator in specs:
+            world = next(world for world in WORLDS if world.grade == grade)
+            lesson = next(lesson for lesson in world.lessons if lesson.title == title)
+            targets = set()
+            for seed in range(12):
+                activity = Activity(lesson, f"{world.grade}:generated", "story",
+                                    LearnerProfile(), rng=Random(seed))
+                question = next(q for q in activity.questions if q.generator)
+                targets.add(question.answer)
+                self.assertEqual(question.kind, "choice")
+                self.assertIn(question.answer, WORD_BANK[pattern])
+                self.assertIn(question.answer, question.choices)
+                self.assertEqual(len(question.choices), 3)
+                self.assertEqual(len(set(question.choices)), 3)
+                distractors = set(question.choices) - {question.answer}
+                if generator == "initial_sound":
+                    sound = phonemes(question.answer)[0]
+                    self.assertIn(f"/{sound}/", question.prompt)
+                    self.assertTrue(all(phonemes(word)[0] != sound
+                                        for word in distractors))
+                elif generator == "initial_blend":
+                    blend = tuple(phonemes(question.answer)[:2])
+                    self.assertIn(f"/{blend[0]}/ /{blend[1]}/", question.prompt)
+                    self.assertTrue(all(tuple(phonemes(word)[:2]) != blend
+                                        for word in distractors))
+            self.assertGreater(len(targets), 1)
+
+    def test_previously_repeated_curriculum_prompts_are_distinct(self):
+        k_rhymes = next(lesson for lesson in WORLDS[0].lessons
+                        if lesson.title == "Rhymes and beats")
+        grade3_syllables = next(lesson for lesson in WORLDS[3].lessons
+                                if lesson.title == "Syllable types")
+        for lesson in (k_rhymes, grade3_syllables):
+            prompts = [question.prompt for question in lesson.questions]
+            self.assertEqual(len(prompts), len(set(prompts)))
 
     def test_encoding_lessons_use_reviewed_typed_targets(self):
         lessons_by_grade = {
@@ -302,7 +360,7 @@ class GameTests(unittest.TestCase):
                             self.assertEqual(activity.stage_name, "Teaching")
                             activity.begin()
                             self.assertEqual(activity.stage_name, "Guided")
-                        for index in range(len(lesson.questions)):
+                        for index in range(activity.question_count):
                             if mode == "academy":
                                 expected = "Guided" if index < 2 else "Independent"
                                 self.assertEqual(activity.stage_name, expected)
@@ -385,6 +443,8 @@ class GameTests(unittest.TestCase):
             self.assertEqual(profile.history, [])
             profile.name, profile.grade = "Sam", "1"
             a = make_activity(profile, 1, 3, "story")
+            spelling = next(q for q in a.questions if q.answer == "stop")
+            a.index = a.questions.index(spelling)
             with self.assertRaises(ValueError):
                 a.answer("")
             self.assertEqual(profile.history, [])
@@ -400,6 +460,8 @@ class GameTests(unittest.TestCase):
     def test_tiles_are_aided_and_correct_feedback_shows_spelling_parts(self):
         profile = LearnerProfile()
         activity = make_activity(profile, 2, 7, "story")
+        rain = next(q for q in activity.questions if q.answer == "rain")
+        activity.index = activity.questions.index(rain)
         self.assertEqual(activity.use_tiles(), ("a", "i", "n", "r"))
         self.assertTrue(activity.answer("rain"))
         self.assertIn("r | ai | n", activity.feedback)

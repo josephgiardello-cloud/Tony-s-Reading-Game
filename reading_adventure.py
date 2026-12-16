@@ -1,10 +1,13 @@
 """Display-independent game rules for Story and Reading Academy."""
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from random import Random
 from curriculum import Lesson, Question, WORLDS
 from learning import LearnerProfile
 from phonics_engine import (WORD_BANK, check_rhyme, check_segmentation,
-                            check_spelling, phonemes, segment_graphemes)
+                            check_spelling, generate_word, phonemes,
+                            segment_graphemes)
+
+QUESTIONS_PER_ACTIVITY = 5
 
 
 @dataclass
@@ -20,6 +23,7 @@ class Activity:
     earned: int = 0
     feedback: str = ""
     rng: Random = field(default_factory=Random, repr=False, compare=False)
+    questions: tuple[Question, ...] = field(init=False, default=())
     display_choices: tuple[str, ...] = field(init=False, default=())
 
     def __post_init__(self):
@@ -27,7 +31,57 @@ class Activity:
             raise ValueError("Unknown game mode")
         if self.mode == "academy":
             self.stage = "teaching"
+        self.questions = self._select_questions()
         self._shuffle_choices()
+
+    def _select_questions(self) -> tuple[Question, ...]:
+        pool = self.lesson.questions
+        if len(pool) < QUESTIONS_PER_ACTIVITY:
+            raise ValueError("A lesson must provide at least five question candidates.")
+        generated = [question for question in pool if question.generator]
+        if len(generated) > QUESTIONS_PER_ACTIVITY:
+            raise ValueError("A lesson cannot require more generated items than questions per run.")
+        if generated:
+            remaining = [question for question in pool if not question.generator]
+            selected = generated + self.rng.sample(
+                remaining, QUESTIONS_PER_ACTIVITY - len(generated))
+        else:
+            selected = self.rng.sample(pool, QUESTIONS_PER_ACTIVITY)
+        return tuple(self._generate_question(question) for question in
+                     self.rng.sample(selected, len(selected)))
+
+    def _generate_question(self, question: Question) -> Question:
+        if not question.generator:
+            return question
+        if question.kind != "generated":
+            raise ValueError("Generated question templates must use the generated kind.")
+
+        target = generate_word(question.pattern, self.rng)
+        if question.generator == "initial_sound":
+            sound = phonemes(target)[0]
+            distractors = [word for word in WORD_BANK[question.pattern]
+                           if word != target and phonemes(word)[0] != sound]
+            prompt = question.prompt.format(sound=sound)
+        elif question.generator == "initial_blend":
+            first, second = phonemes(target)[:2]
+            distractors = [
+                word for word in WORD_BANK[question.pattern]
+                if word != target and tuple(phonemes(word)[:2]) != (first, second)
+            ]
+            prompt = question.prompt.format(first=first, second=second)
+        elif question.generator == "vowel_team":
+            distractors = list(WORD_BANK["cvc"])
+            prompt = question.prompt
+        elif question.generator == "multisyllabic":
+            distractors = list(WORD_BANK["cvc"])
+            prompt = question.prompt
+        else:
+            raise ValueError(f"Unknown question generator: {question.generator}")
+        if len(distractors) < 2:
+            raise ValueError(f"Not enough reviewed distractors for {question.generator}.")
+        choices = (target, *self.rng.sample(distractors, 2))
+        return replace(question, kind="choice", prompt=prompt, choices=choices,
+                       answer=target)
 
     def _shuffle_choices(self) -> None:
         choices = list(self.question.choices)
@@ -36,7 +90,11 @@ class Activity:
 
     @property
     def question(self) -> Question:
-        return self.lesson.questions[self.index]
+        return self.questions[self.index]
+
+    @property
+    def question_count(self) -> int:
+        return len(self.questions)
 
     @property
     def stage_name(self) -> str:
@@ -109,7 +167,7 @@ class Activity:
     def advance(self) -> None:
         if self.stage != "feedback":
             raise ValueError("Answer correctly before continuing")
-        if self.index + 1 == len(self.lesson.questions):
+        if self.index + 1 == self.question_count:
             self.stage = "complete"
             if self.mode == "story":
                 self.profile.award_stars(self.lesson_id, self.earned)
@@ -123,9 +181,13 @@ class Activity:
 
 
 def make_activity(profile: LearnerProfile, world_index: int, lesson_index: int,
-                  mode: str) -> Activity:
+                  mode: str, rng: Random | None = None) -> Activity:
     world = WORLDS[world_index]
-    return Activity(world.lessons[lesson_index], f"{world.grade}:{lesson_index}", mode, profile)
+    if rng is None:
+        return Activity(world.lessons[lesson_index],
+                        f"{world.grade}:{lesson_index}", mode, profile)
+    return Activity(world.lessons[lesson_index],
+                    f"{world.grade}:{lesson_index}", mode, profile, rng=rng)
 
 
 def main() -> None:

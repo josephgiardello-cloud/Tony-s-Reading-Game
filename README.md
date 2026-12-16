@@ -27,8 +27,11 @@ one star for each correct first answer without a hint. Your best score for each
 lesson is saved. In Academy, read the teaching card, answer two guided
 questions, then try three independent questions. Lessons can be replayed in
 any order. Kindergarten has sixteen lessons, Grade 1 has sixteen, Grade 2 has
-fourteen, and Grade 3 has fourteen. Every lesson has five varied practice
-items; use Next and Previous to browse them.
+fourteen, and Grade 3 has fourteen. Each run presents five questions selected
+from a lesson's candidate bank. Questions are sampled without replacement;
+four lessons also build one question from a reviewed word pattern, so its
+target can vary between runs. Many lessons still have only five candidates.
+Use Next and Previous to browse lessons and skills.
 Set a local nickname and grade using the reader profile button on the home
 screen. The grade is informational; all worlds remain available.
 
@@ -142,7 +145,8 @@ identifies that sound; otherwise it describes a letter-position difference
 without guessing a pronunciation. For reviewed targets, an incorrect answer
 also shows spelling parts and a pattern-specific phonics reminder. After a
 correct reviewed spelling, the game shows spelling parts, not a guarantee of
-one box per sound. Word generators are available to future activities.
+one box per sound. Four lessons use reviewed word-bank generators to vary
+practice targets; generated distractors are also selected from reviewed words.
 Fluency activities are short reading passages, not timed fluency assessments.
 The app is a first version, not a substitute for reading instruction.
 

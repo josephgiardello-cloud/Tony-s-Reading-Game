@@ -11,16 +11,22 @@ activity was found in the grade modules.
 
 ## Current inventory
 
-Each lesson contains five questions. The question-kind counts below were
-computed from `curriculum/*.py`.
+Each run contains five questions selected without replacement from its lesson's
+candidate bank. Four generated templates are counted once each below; on a run,
+they select a target and distractors only from reviewed word-bank entries.
 
-| Grade | Lessons | Questions | Choice | Typed spelling | Rhyme | Sound boxes |
-|---|---:|---:|---:|---:|---:|---:|
-| K | 16 | 80 | 58 | 15 | 2 | 5 |
-| 1 | 16 | 80 | 56 | 19 | 0 | 5 |
-| 2 | 14 | 70 | 56 | 14 | 0 | 0 |
-| 3 | 14 | 70 | 65 | 5 | 0 | 0 |
-| **Total** | **60** | **300** | **235** | **53** | **2** | **10** |
+| Grade | Lessons | Questions per run | Candidate records | Choice candidates | Generated template | Typed spelling | Rhyme | Sound boxes |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| K | 16 | 80 | 82 | 59 | 1 | 15 | 2 | 5 |
+| 1 | 16 | 80 | 81 | 56 | 1 | 19 | 0 | 5 |
+| 2 | 14 | 70 | 71 | 56 | 1 | 14 | 0 | 0 |
+| 3 | 14 | 70 | 72 | 66 | 1 | 5 | 0 | 0 |
+| **Total** | **60** | **300** | **306** | **237** | **4** | **53** | **2** | **10** |
+
+Generated templates are counted as one candidate record each, not as every
+possible target/distractor combination. Most lessons still have exactly five
+candidates, so replay variation is limited to the larger banks and generated
+targets.
 
 The grade-banded starter word lists contain 13 K, 14 Grade 1, 15 Grade 2, and
 12 Grade 3 words. They are used in recognition questions; they are not complete

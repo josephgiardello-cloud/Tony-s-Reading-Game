@@ -17,11 +17,12 @@ LESSONS = (
         ("Find the word though.", ("through", "though", "thought"), "though", "Look carefully at the final letters."),
     )),
     ("Syllable types", "RF.3.3c", "A closed syllable ends in a consonant, as in cat. An open syllable ends in a vowel, as in me.", (
-        ("Which syllable is closed?", ("cat", "me", "go"), "cat", "A consonant closes the end."),
-        ("Which syllable is open?", ("go", "got", "get"), "go", "An open syllable ends in a vowel."),
-        ("Which syllable is closed?", ("sun", "she", "no"), "sun", "Look for a consonant at the end."),
-        ("Which syllable is open?", ("no", "not", "net"), "no", "An open syllable ends in a vowel."),
-        ("Which syllable is closed?", ("dog", "go", "me"), "dog", "Look for a consonant at the end."),
+        ("Which word has a consonant closing its vowel sound?", ("cat", "me", "go"), "cat", "A consonant closes the vowel sound."),
+        ("Which word ends in a vowel and has an open syllable?", ("go", "got", "get"), "go", "An open syllable ends in a vowel."),
+        ("Which consonant closes the word sun?", ("n", "u", "s"), "n", "Look for the consonant at the end."),
+        ("Which word ends with a vowel sound?", ("no", "not", "net"), "no", "An open syllable ends in a vowel."),
+        ("Which letter closes the word dog?", ("g", "o", "d"), "g", "Look for the consonant at the end."),
+        ("How is the syllable me classified?", ("open", "closed", "vowel team"), "open", "It ends with a vowel."),
     )),
     ("Vowel teams in words", "RF.3.3c", "Vowel teams can spell a long vowel sound. Try ai in rain, ee in green, and oa in boat.", (
         ("Which word contains the long a sound?", ("rain", "run", "red"), "rain", "Look for ai."),
@@ -85,6 +86,7 @@ LESSONS = (
         ("What is the first closed syllable in napkin?", ("nap", "kin", "napkin"), "nap", "A consonant closes this syllable."),
         ("How many syllables are in fantastic?", ("2", "3", "4"), "3", "Clap fan - tas - tic."),
         ("What is a useful first step for a long word?", ("Find vowels", "Skip the middle", "Guess one letter"), "Find vowels", "Look for vowel sounds and word parts."),
+        ("Which reviewed longer word has multiple syllables?", (), "", "Look for a word you can divide into familiar parts.", (), "", "generated", "multisyllabic", "multisyllabic"),
     )),
     ("Spell multisyllabic words", "RF.3.3c", "Build longer compound words by spelling each familiar part, then joining the parts together.", (
         ("Type the compound made from sun + set.", (), "sunset", "Spell both parts in order.", (), "", "spelling"),

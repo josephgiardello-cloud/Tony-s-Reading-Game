@@ -8,6 +8,7 @@ LESSONS = (
         ("Choose the spelling for /k/ /l/ /a/ /p/.", ("clap", "cap", "clip"), "clap", "The first two letters are c and l.", ("c", "l", "a", "p")),
         ("Which word starts with /s/ /w/?", ("swim", "slip", "stop"), "swim", "Keep both beginning sounds."),
         ("Type /d/ /r/ /i/ /p/ using short i.", (), "drip", "Say all four sounds in order.", (), "", "spelling"),
+        ("Which reviewed word starts with /{first}/ /{second}/?", (), "", "Say both consonant sounds at the start.", (), "", "generated", "ccvc", "initial_blend"),
     )),
     ("Silent e", "RF.1.3c", "A final silent e can make the earlier vowel say its long sound: cap becomes cape.", (
         ("Which word has a long a?", ("cap", "cake", "cat"), "cake", "Look for a final silent e.", ("c", "a", "k", "e")),

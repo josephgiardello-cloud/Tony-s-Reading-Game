@@ -354,8 +354,8 @@ class ReadingUI:
         self.text(f"Stars: {sum(self.profile.stars.values())}", 665, 26, self.small)
         if self.page == "activity":
             pygame.draw.rect(self.screen, (225, 233, 219), (820, 27, 235, 22), border_radius=10)
-            completed = len(self.activity.lesson.questions) if self.activity.stage == "complete" else self.activity.index
-            width = int(235 * completed / len(self.activity.lesson.questions))
+            completed = self.activity.question_count if self.activity.stage == "complete" else self.activity.index
+            width = int(235 * completed / self.activity.question_count)
             if width:
                 pygame.draw.rect(self.screen, (66, 157, 69), (820, 27, width, 22), border_radius=10)
         else:
@@ -488,14 +488,14 @@ class ReadingUI:
         elif a.stage == "complete":
             self.text("Adventure complete! Great work!", 270, 225, self.title_font)
             if a.mode == "story":
-                self.text(f"You earned {a.earned} of {len(a.lesson.questions)} stars this time.", 270, 300)
+                self.text(f"You earned {a.earned} of {a.question_count} stars this time.", 270, 300)
                 self.text("Your best stars are saved.", 270, 345)
             else:
                 self.wrap("You finished teaching, guided, and independent practice!", 270, 300, 755)
             self.button("Choose another lesson", (270, 525, 360, 58), self.back, GREEN)
         else:
             q = a.question
-            self.text(f"Question {a.index + 1} of {len(a.lesson.questions)}  |  {q.skill}",
+            self.text(f"Question {a.index + 1} of {a.question_count}  |  {q.skill}",
                       270, 205, self.small)
             y = 240
             if q.passage:
