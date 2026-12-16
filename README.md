@@ -26,20 +26,40 @@ choose an answer. In Story, answer the three questions to finish an adventure;
 earn one star for each correct first answer without a hint. Your best score
 for each lesson is saved. In Academy, read the teaching card, answer one guided
 question, then two independent questions. Lessons can be replayed in any order.
+Each grade has eight starter lessons; use Next and Previous to browse them.
 Set a local nickname and grade using the reader profile button on the home
 screen. The grade is informational; all worlds remain available.
 
-Use the mouse or Tab / arrow keys and Enter / Space. Press 1-3 to answer, H for
-a hint, R for the speaker placeholder, and Escape to go back. Hints sometimes
-show letter tiles; these are visual supports, not draggable input. The speaker
-does not play audio yet: a grown-up can read with the child. Some activities
-require a reader's help; this is not yet a full audio-accessible experience.
-In Blend Bay's "Type the sounds" lesson, type the word and press Enter to
+Use the mouse or Tab / arrow keys and Enter / Space; Shift-Tab moves backward.
+Press 1-3 to answer, H for a hint on multiple-choice questions, F2 to read the
+current screen, and Escape to go back. Local voice is off by default. On Windows,
+choose **Enable local voice** on the home screen to opt in for this session;
+choose **Turn local voice off** to stop speech. The voice uses Windows
+System.Speech locally and sends nothing online. On other platforms it is not
+available; an error is shown instead. Speech errors are shown in the game and
+details are printed in the console.
+
+When voice is enabled, F2 and the Speaker button read the current content, and
+keyboard focus changes are spoken. These actions during a question count as
+help. The voice reads the text as written, not verified phoneme audio, so a
+grown-up should model sounds when needed. Pygame does not expose a native
+screen-reader accessibility tree; this voice and keyboard support is not a
+replacement for screen-reader compatibility.
+In the typed-spelling lessons, type the word and press Enter to
 check it. Tab to Hint or Speaker and press Enter to use them; letter keys are
 reserved for typing during spelling questions.
 
+For spelling questions, choose **Use tiles** and click letters to build a word
+in the boxes. Tab or use arrow keys and Enter to choose tiles, and Backspace or
+**Undo tile** to undo. Tab to **Check answer** to submit. **Type instead**
+returns to typing; clear a typed word before switching to tiles. Opening the
+tile bank counts as help, even if you switch back to typing. Tiles are letter
+boxes rather than phoneme boxes; digraphs and silent letters can make those
+counts different. Tiles shown with multiple-choice hints remain visual aids.
+
 Progress includes correct and incorrect attempts, separately for aided and
-unaided work. Guided answers, hinted answers, and retries count as aided.
+unaided work. Guided answers, hinted answers, tile use, read-aloud/focus speech
+during a question, and retries count as aided.
 New attempts also store a timestamp, skill, result and activity type. Saves from
 version 1 keep their accumulated counts and stars, but cannot reconstruct old
 individual attempts or timestamps.
@@ -48,6 +68,11 @@ requires at least three unaided attempts and 80% weighted accuracy. These
 numbers are practice indicators, not formal assessment. Skills use
 standards-style IDs for organization; this starter curriculum is not a
 complete standards-aligned program.
+
+**Parent progress** on the home screen shows best story stars, completed story
+lessons, and each skill's aided and unaided correct/incorrect counts, weighted
+mastery, and readiness. Use Next and Previous to browse skills. It is an
+informational view, not a protected parent account or a formal assessment.
 
 ## Saves and privacy
 
@@ -62,11 +87,21 @@ write failure is shown in the game. Keep learner data private.
 
 * `reading_adventure.py` contains the mode and question state machine.
 * `game_ui.py` contains Pygame rendering and input.
+* `visuals.py` loads world artwork and provides drawn fallbacks; the UI caches it.
+* `assets/` contains the world backgrounds, companions, and interface font.
+* `voice.py` provides optional Windows-local text-to-speech.
 * `phonics_engine.py` contains segmentation, reviewed sound labels, blending,
   spelling feedback, curated word generators and sight-word lists.
 * `learning.py` and `storage.py` manage evidence and local persistence.
 * `curriculum/` contains the grade-specific lesson data.
 * `tests/` contains focused engine, progression and storage tests.
+
+The backgrounds and companion illustrations were reused from Tony's Math
+Adventure. Letter Land uses the dinosaur valley, Blend Bay the pirate beach
+and parrot, Digraph Dunes a savanna and lion (rather than a desert), and
+Chapter Peaks a dragon castle. The Fredoka font is distributed with its
+SIL Open Font License in `assets/fonts/OFL.txt`. If artwork or the font cannot
+be loaded, the game logs a warning and uses drawn scenes or a system font.
 
 The phonics engine exposes possible sounds for more graphemes and uses a
 longest-match segmentation heuristic. A spelling can have different valid
@@ -74,8 +109,14 @@ segmentations in context, so this is not a general pronunciation dictionary.
 It intentionally supports word pronunciations only for its curated
 word bank; English grapheme-to-sound mapping has exceptions and varies by
 dialect. It rejects unreviewed words instead of inventing a pronunciation.
-The spelling checker offers position-based feedback for typed answers; word
-generators are available to future activities.
+The reviewed bank includes CVC, CCVC, CVCC, silent-e, consonant digraph, and
+selected long-vowel-team words. Phoneme labels follow a simplified General
+American orientation; segmenting arbitrary spellings remains heuristic.
+For two reviewed words with exactly one different sound, spelling feedback
+identifies that sound; otherwise it describes a letter-position difference
+without guessing a pronunciation. After a correct reviewed spelling, the game
+shows spelling parts, not a guarantee of one box per sound. Word generators are
+available to future activities.
 Fluency activities are short reading passages, not timed fluency assessments.
 The app is a first version, not a substitute for reading instruction.
 

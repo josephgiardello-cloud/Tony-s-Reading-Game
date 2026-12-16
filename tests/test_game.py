@@ -45,7 +45,25 @@ class PhonicsTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             possible_phonemes("?")
         with self.assertRaises(ValueError):
-            phonemes("rain")
+            phonemes("bread")
+
+    def test_expanded_reviewed_pronunciations(self):
+        examples = {
+            "cat": ["k", "short a", "t"],
+            "frog": ["f", "r", "short o", "g"],
+            "lamp": ["l", "short a", "m", "p"],
+            "nose": ["n", "long o", "z"],
+            "ring": ["r", "short i", "ng"],
+            "rain": ["r", "long a", "n"],
+            "seed": ["s", "long e", "d"],
+            "boat": ["b", "long o", "t"],
+            "snow": ["s", "n", "long o"],
+        }
+        for word, sounds in examples.items():
+            with self.subTest(word=word):
+                self.assertEqual(phonemes(word), sounds)
+        for pattern in ("cvc", "ccvc", "cvcc", "silent_e", "digraph", "vowel_team"):
+            self.assertGreaterEqual(len(WORD_BANK[pattern]), 10)
 
     def test_spelling_feedback_identifies_error_without_revealing_word(self):
         for answer, clue in (("ct", "missing"), ("caat", "extra"), ("cap", "position")):
@@ -54,10 +72,31 @@ class PhonicsTests(unittest.TestCase):
             self.assertIn(clue, feedback)
             self.assertNotIn("cat", feedback)
 
+    def test_sound_feedback_only_uses_reviewed_words(self):
+        correct, message = check_spelling("pan", "pin")
+        self.assertFalse(correct)
+        self.assertIn("Sound 2", message)
+        self.assertIn("short a", message)
+        self.assertIn("short i", message)
+        self.assertNotIn("Sound", check_spelling("pon", "pin")[1])
+        self.assertNotIn("Sound", check_spelling("pan", "sand")[1])
+
 
 class GameTests(unittest.TestCase):
+    def test_existing_lesson_ids_still_point_to_same_lessons(self):
+        originals = (
+            ("Letter sounds", "Rhymes and beats", "Blend and spell"),
+            ("Consonant blends", "Silent e", "Sight words", "Type the sounds"),
+            ("Digraphs", "Read for meaning"),
+            ("Meaning from stories", "Syllables and sight words"),
+        )
+        for world, titles in zip(WORLDS, originals):
+            self.assertEqual(tuple(lesson.title for lesson in world.lessons[:len(titles)]), titles)
+
     def test_curriculum_question_integrity(self):
         for world in WORLDS:
+            self.assertGreaterEqual(len(world.lessons), 8)
+            self.assertLessEqual(len(world.lessons), 12)
             for lesson in world.lessons:
                 self.assertEqual(len(lesson.questions), 3)
                 for question in lesson.questions:
@@ -68,6 +107,26 @@ class GameTests(unittest.TestCase):
                         self.assertEqual(question.kind, "spelling")
                         self.assertFalse(question.choices)
                     self.assertEqual(question.skill, lesson.skill)
+
+    def test_every_lesson_completes_in_both_modes(self):
+        profile = LearnerProfile()
+        for world_index, world in enumerate(WORLDS):
+            for lesson_index, lesson in enumerate(world.lessons):
+                for mode in ("story", "academy"):
+                    with self.subTest(grade=world.grade, lesson=lesson.title, mode=mode):
+                        activity = make_activity(profile, world_index, lesson_index, mode)
+                        if mode == "academy":
+                            self.assertEqual(activity.stage_name, "Teaching")
+                            activity.begin()
+                            self.assertEqual(activity.stage_name, "Guided")
+                        for index in range(3):
+                            if mode == "academy" and index:
+                                self.assertEqual(activity.stage_name, "Independent")
+                            self.assertTrue(activity.answer(activity.question.answer))
+                            activity.advance()
+                        self.assertEqual(activity.stage, "complete")
+                        if mode == "story":
+                            self.assertEqual(profile.stars[f"{world.grade}:{lesson_index}"], 3)
 
     def test_story_evidence_stars_and_retry(self):
         profile = LearnerProfile()
@@ -141,6 +200,20 @@ class GameTests(unittest.TestCase):
             save_profile(profile, path)
             self.assertEqual(load_profile(path), profile)
             self.assertEqual(load_profile(path).stars["K:0"], 2)
+
+    def test_tiles_are_aided_and_correct_feedback_shows_spelling_parts(self):
+        profile = LearnerProfile()
+        activity = make_activity(profile, 2, 7, "story")
+        self.assertEqual(activity.use_tiles(), ("a", "i", "n", "r"))
+        self.assertTrue(activity.answer("rain"))
+        self.assertIn("r | ai | n", activity.feedback)
+        self.assertEqual(activity.earned, 0)
+        self.assertEqual(profile.evidence[activity.lesson.skill].aided_correct, 1)
+        with self.assertRaises(ValueError):
+            activity.use_tiles()
+        choice = make_activity(profile, 0, 0, "story")
+        with self.assertRaises(ValueError):
+            choice.use_tiles()
 
 
 if __name__ == "__main__":

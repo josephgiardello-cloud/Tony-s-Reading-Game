@@ -2,7 +2,7 @@
 from dataclasses import dataclass
 from curriculum import Lesson, Question, WORLDS
 from learning import LearnerProfile
-from phonics_engine import check_spelling
+from phonics_engine import WORD_BANK, check_spelling, segment_graphemes
 
 
 @dataclass
@@ -48,6 +48,13 @@ class Activity:
         self.aided = True
         return self.question.hint
 
+    def use_tiles(self) -> tuple[str, ...]:
+        if self.stage != "question" or self.question.kind != "spelling":
+            raise ValueError("Tiles are available for spelling questions")
+        # The supplied letters narrow the answer, so tile use is always aided.
+        self.aided = True
+        return tuple(sorted(self.question.answer.lower()))
+
     def answer(self, answer: str) -> bool:
         if self.stage != "question":
             raise ValueError("No question is awaiting an answer")
@@ -69,6 +76,9 @@ class Activity:
             if not self.aided and not self.attempted:
                 self.earned += 1
             self.feedback = "Wonderful reading! Tony is cheering for you!"
+            if question.kind == "spelling" and any(question.answer in words for words in WORD_BANK.values()):
+                parts = " | ".join(segment_graphemes(question.answer))
+                self.feedback += f" Spelling parts: {parts}"
             self.stage = "feedback"
         else:
             self.attempted = True

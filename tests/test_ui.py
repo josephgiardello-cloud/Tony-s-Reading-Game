@@ -8,12 +8,271 @@ os.environ["SDL_VIDEODRIVER"] = "dummy"
 os.environ["SDL_AUDIODRIVER"] = "dummy"
 
 import pygame
+from curriculum import WORLDS
 from game_ui import HEIGHT, WIDTH, ReadingUI
 from learning import LearnerProfile
 from storage import load_profile, save_profile
+from visuals import background, character, companion, cover, font
 
 
 class UISmokeTests(unittest.TestCase):
+    def test_world_art_loads_and_matches_world_selection(self):
+        pygame.init()
+        try:
+            ui = ReadingUI(pygame.display.set_mode((WIDTH, HEIGHT)), LearnerProfile())
+            expected = ("dino-valley", "pirate-cove", "safari-sunrise", "dragon-castle")
+            for index, name in enumerate(expected):
+                with self.subTest(world=name):
+                    with patch("visuals.pygame.image.load", wraps=pygame.image.load) as load:
+                        scene = background(index, (WIDTH, HEIGHT))
+                        mascot = character(index, (225, 325))
+                    self.assertEqual(Path(load.call_args_list[0].args[0]).stem, name)
+                    self.assertEqual(Path(load.call_args_list[1].args[0]).stem, name)
+                    self.assertEqual(scene.get_size(), (WIDTH, HEIGHT))
+                    self.assertIsNotNone(mascot)
+                    self.assertEqual(mascot.get_at((0, 0)).a, 0)
+                    self.assertGreater(mascot.get_bounding_rect().width, 0)
+            ui.choose_mode("story")
+            ui.render()
+            self.assertEqual([ui.button_art[i] for i in range(4)], ui.world_cards)
+            ui.choose_world(1)
+            ui.start_lesson(0)
+            with patch("game_ui.companion") as draw:
+                ui.render()
+            draw.assert_called_once_with(ui.screen, ui.characters[1])
+        finally:
+            pygame.quit()
+
+    def test_artwork_preserves_proportions_and_missing_assets_have_fallbacks(self):
+        pygame.init()
+        try:
+            screen = pygame.display.set_mode((WIDTH, HEIGHT))
+            image = pygame.Surface((200, 100))
+            image.fill((255, 0, 0))
+            pygame.draw.rect(image, (0, 0, 255), (50, 0, 100, 100))
+            result = cover(image, (100, 100))
+            self.assertEqual(result.get_at((0, 50))[:3], (0, 0, 255))
+            self.assertEqual(result.get_at((99, 50))[:3], (0, 0, 255))
+            with tempfile.TemporaryDirectory() as directory:
+                with patch("visuals.ASSET_DIR", Path(directory)):
+                    with self.assertLogs("visuals", level="WARNING") as logs:
+                        scene = background(1, (WIDTH, HEIGHT))
+                        mascot = character(1, (225, 325))
+                        fallback_font = font(24)
+                    self.assertEqual(len(logs.output), 3)
+                    self.assertEqual(scene.get_size(), (WIDTH, HEIGHT))
+                    self.assertIsNone(mascot)
+                    self.assertGreater(fallback_font.size("Hello")[0], 0)
+                    screen.fill((0, 0, 0))
+                    companion(screen, mascot)
+                    self.assertNotEqual(screen.get_at((115, 460))[:3], (0, 0, 0))
+        finally:
+            pygame.quit()
+
+    def test_voice_requires_opt_in_and_question_speech_counts_as_help(self):
+        pygame.init()
+        try:
+            profile = LearnerProfile()
+            ui = ReadingUI(pygame.display.set_mode((WIDTH, HEIGHT)), profile)
+            ui.choose_world(1)
+            ui.start_lesson(3)
+            ui.render()
+            ui.handle(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_F2, unicode=""))
+            self.assertIn("Turn on", ui.notice)
+            self.assertFalse(ui.activity.aided)
+            with patch.object(ui.voice, "speak") as speak:
+                ui.voice.enabled = True
+                ui.render()
+                ui.handle(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_F2, unicode=""))
+                self.assertIn(ui.activity.question.prompt, speak.call_args.args[0])
+                self.assertTrue(ui.activity.aided)
+                self.assertTrue(ui.activity.answer("stop"))
+                self.assertEqual(profile.evidence["RF.1.3b"].aided_correct, 1)
+        finally:
+            pygame.quit()
+
+    def test_shift_tab_moves_backwards_and_speaks_focus(self):
+        pygame.init()
+        try:
+            ui = ReadingUI(pygame.display.set_mode((WIDTH, HEIGHT)), LearnerProfile())
+            ui.render()
+            with patch.object(ui.voice, "speak") as speak:
+                ui.voice.enabled = True
+                ui.handle(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_TAB,
+                                             mod=pygame.KMOD_SHIFT, unicode=""))
+                self.assertEqual(ui.selected, len(ui.buttons) - 1)
+                self.assertEqual(speak.call_args.args[0], ui.buttons[-1][2])
+        finally:
+            pygame.quit()
+
+    def test_build_tiles_with_keyboard_only(self):
+        pygame.init()
+        try:
+            ui = ReadingUI(pygame.display.set_mode((WIDTH, HEIGHT)), LearnerProfile())
+            with patch("game_ui.save_profile"):
+                ui.choose_world(0)
+                ui.start_lesson(7)
+                ui.render()
+                ui.selected = next(i for i, button in enumerate(ui.buttons) if button[2] == "Use tiles")
+
+                def key(code):
+                    ui.render()
+                    ui.handle(pygame.event.Event(pygame.KEYDOWN, key=code, unicode=""))
+
+                key(pygame.K_RETURN)
+                key(pygame.K_RIGHT)
+                key(pygame.K_RETURN)
+                key(pygame.K_RETURN)
+                key(pygame.K_RETURN)
+                self.assertEqual(ui.typed_answer, "map")
+                key(pygame.K_RETURN)
+                self.assertEqual(ui.activity.stage, "feedback")
+                self.assertTrue(ui.profile.history[-1].aided)
+        finally:
+            pygame.quit()
+
+    def test_tile_building_with_mouse_and_keyboard_persists_aided_results(self):
+        pygame.init()
+        try:
+            with tempfile.TemporaryDirectory() as directory:
+                path = Path(directory) / "progress.json"
+                with patch("game_ui.save_profile", side_effect=lambda p: save_profile(p, path)):
+                    ui = ReadingUI(pygame.display.set_mode((WIDTH, HEIGHT)), LearnerProfile())
+
+                    def click(label):
+                        ui.render()
+                        rect = next(rect for rect, _, text, _ in ui.buttons if text == label)
+                        ui.handle(pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1, pos=rect.center))
+
+                    ui.choose_mode("story")
+                    ui.choose_world(2)
+                    ui.start_lesson(7)
+                    for target in ("rain", "seed", "boat"):
+                        click("Use tiles")
+                        self.assertTrue(ui.activity.aided)
+                        for letter in target:
+                            click(letter)
+                        self.assertEqual(ui.typed_answer, target)
+                        ui.render()
+                        ui.handle(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_BACKSPACE, unicode=""))
+                        self.assertEqual(ui.typed_answer, target[:-1])
+                        click(target[-1])
+                        click("Check answer")
+                        self.assertEqual(ui.activity.stage, "feedback")
+                        click("Continue")
+                    saved = load_profile(path)
+                    self.assertEqual(ui.activity.stage, "complete")
+                    self.assertEqual(saved.stars["2:7"], 0)
+                    self.assertEqual(saved.evidence["RF.2.3b"].aided_correct, 3)
+        finally:
+            pygame.quit()
+
+    def test_progress_overview_shows_saved_counts_and_pages(self):
+        pygame.init()
+        try:
+            profile = LearnerProfile()
+            profile.record("RF.1.3a", True, False)
+            profile.record("RF.1.3a", False, False)
+            profile.record("RF.1.3a", True, True)
+            profile.award_stars("1:0", 2)
+            for index in range(6):
+                profile.record(f"skill{index}", True, False)
+            ui = ReadingUI(pygame.display.set_mode((WIDTH, HEIGHT)), profile)
+            ui.show_progress()
+            with patch.object(ui, "text", wraps=ui.text) as text:
+                ui.render()
+            lines = [call.args[0] for call in text.call_args_list]
+            self.assertIn("Best story stars: 2 | Lessons completed: 1", lines)
+            self.assertIn("Unaided C/I: 1/1", lines)
+            self.assertIn("Aided C/I: 1/0", lines)
+            self.assertIn("Weighted mastery / readiness", lines)
+            self.assertIn("60% - practicing", lines)
+            next_page = next(action for _, action, label, _ in ui.buttons if label == "Next")
+            next_page()
+            ui.render()
+            self.assertEqual(ui.progress_page, 1)
+            self.assertTrue(any(label == "Previous" for _, _, label, _ in ui.buttons))
+            ui.back()
+            self.assertEqual(ui.page, "home")
+            ui.profile = LearnerProfile()
+            ui.show_progress()
+            with patch.object(ui, "text", wraps=ui.text) as text:
+                ui.render()
+            self.assertIn("No practice recorded yet.", [call.args[0] for call in text.call_args_list])
+        finally:
+            pygame.quit()
+
+    def test_all_lesson_pages_are_reachable_and_keep_original_indices(self):
+        pygame.init()
+        try:
+            ui = ReadingUI(pygame.display.set_mode((WIDTH, HEIGHT)), LearnerProfile())
+            for world in range(4):
+                ui.choose_world(world)
+                ui.render()
+                self.assertEqual(ui.lesson_page, 0)
+                self.assertTrue(any(label == "Next" for _, _, label, _ in ui.buttons))
+                next_button = next(action for _, action, label, _ in ui.buttons if label == "Next")
+                next_button()
+                ui.render()
+                self.assertEqual(ui.lesson_page, 1)
+                last_lesson = ui.buttons[3][1]
+                last_lesson()
+                self.assertEqual(ui.activity.lesson_id, f"{WORLDS[world].grade}:7")
+                ui.back()
+                self.assertEqual(ui.lesson_page, 1)
+                ui.render()
+                previous = next(action for _, action, label, _ in ui.buttons if label == "Previous")
+                previous()
+                self.assertEqual(ui.lesson_page, 0)
+        finally:
+            pygame.quit()
+
+    def test_expanded_questions_fit_the_activity_card(self):
+        pygame.init()
+        try:
+            ui = ReadingUI(pygame.display.set_mode((WIDTH, HEIGHT)), LearnerProfile())
+            for world in WORLDS:
+                for lesson in world.lessons:
+                    self.assertLessEqual(ui.title_font.size(lesson.title)[0], 804)
+                    for question in lesson.questions:
+                        with self.subTest(grade=world.grade, lesson=lesson.title, question=question.prompt):
+                            y = 240
+                            if question.passage:
+                                y = ui.wrap(question.passage, 270, y, 755, ui.font) + 8
+                            y = ui.wrap(question.prompt, 270, y, 755, ui.font) + 10
+                            if question.tiles:
+                                y += 53
+                            y = ui.wrap("Hint: " + question.hint, 270, y, 755, ui.small) + 5
+                            self.assertLessEqual(y, 330 if question.kind == "spelling" else 410)
+                            for index, choice in enumerate(question.choices):
+                                label = f"{index + 1}. {choice}"
+                                font = ui.button_font if ui.button_font.size(label)[0] <= 209 else ui.small
+                                self.assertLessEqual(font.size(label)[0], 209)
+        finally:
+            pygame.quit()
+
+    def test_activity_controls_remain_large_enough(self):
+        pygame.init()
+        try:
+            ui = ReadingUI(pygame.display.set_mode((WIDTH, HEIGHT)), LearnerProfile())
+            for world in range(4):
+                ui.choose_world(world)
+                for index in range(len(WORLDS[world].lessons)):
+                    ui.start_lesson(index)
+                    ui.render()
+                    for rect, _, label, _ in ui.buttons:
+                        with self.subTest(world=world, lesson=index, button=label):
+                            self.assertGreaterEqual(rect.width, 44)
+                            self.assertGreaterEqual(rect.height, 44)
+            ui.choose_world(1)
+            ui.start_lesson(3)
+            ui.toggle_tiles()
+            ui.render()
+            for rect, _, _, _ in ui.buttons:
+                self.assertGreaterEqual(min(rect.width, rect.height), 44)
+        finally:
+            pygame.quit()
+
     def test_profile_and_typed_spelling_keyboard(self):
         pygame.init()
         try:

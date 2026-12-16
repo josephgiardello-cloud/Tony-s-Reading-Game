@@ -32,14 +32,54 @@ SIGHT_WORDS = {
     "2": ("because", "could", "would", "again", "their", "should", "there", "what", "when", "where", "who", "why", "which", "about", "many"),
     "3": ("enough", "through", "thought", "always", "sometimes", "though", "finally", "together", "important", "different", "question", "answer"),
 }
-WORD_BANK = {
-    "cvc": ("cat", "dog", "map", "sun", "bed", "pig", "hen", "top"),
-    "ccvc": ("stop", "flag", "frog", "clap", "step", "slip", "plan"),
-    "silent_e": ("cake", "cape", "home", "hope", "kite", "pine", "mule"),
-    "digraph": ("ship", "shop", "chin", "chat", "thin", "fish", "duck"),
+# Each entry is individually reviewed. Uppercase vowels denote long sounds;
+# other codes are keys in SOUNDS. No pronunciation is inferred for new words.
+_REVIEWED = {
+    "cvc": {
+        "cat": "c a t", "dog": "d o g", "map": "m a p", "sun": "s u n",
+        "bed": "b e d", "pig": "p i g", "hen": "h e n", "top": "t o p",
+        "hat": "h a t", "pan": "p a n", "red": "r e d", "net": "n e t",
+        "sit": "s i t", "pin": "p i n", "hot": "h o t", "pot": "p o t",
+        "cup": "c u p", "bug": "b u g", "mud": "m u d", "fin": "f i n",
+    },
+    "ccvc": {
+        "stop": "s t o p", "flag": "f l a g", "frog": "f r o g",
+        "clap": "c l a p", "step": "s t e p", "slip": "s l i p",
+        "plan": "p l a n", "flat": "f l a t", "snap": "s n a p",
+        "grab": "g r a b", "drip": "d r i p", "trip": "t r i p",
+        "swim": "s w i m", "spot": "s p o t", "plug": "p l u g",
+    },
+    "cvcc": {
+        "hand": "h a n d", "sand": "s a n d", "land": "l a n d",
+        "tent": "t e n t", "nest": "n e s t", "best": "b e s t",
+        "milk": "m i l k", "desk": "d e s k", "jump": "j u m p",
+        "lamp": "l a m p", "camp": "c a m p", "belt": "b e l t",
+    },
+    "silent_e": {
+        "cake": "c A k", "cape": "c A p", "home": "h O m", "hope": "h O p",
+        "kite": "k I t", "pine": "p I n", "mule": "m U l",
+        "gate": "g A t", "name": "n A m", "lake": "l A k",
+        "bike": "b I k", "hide": "h I d", "rope": "r O p",
+        "nose": "n O z", "cube": "c U b",
+    },
+    "digraph": {
+        "ship": "sh i p", "shop": "sh o p", "chin": "ch i n",
+        "chat": "ch a t", "thin": "th i n", "fish": "f i sh",
+        "duck": "d u ck", "shed": "sh e d", "shut": "sh u t",
+        "chop": "ch o p", "chip": "ch i p", "bath": "b a th",
+        "moth": "m o th", "rock": "r o ck", "ring": "r i ng",
+    },
+    "vowel_team": {
+        "rain": "r A n", "train": "t r A n", "snail": "s n A l",
+        "mail": "m A l", "day": "d A", "play": "p l A",
+        "seed": "s E d", "feet": "f E t", "green": "g r E n",
+        "team": "t E m", "leaf": "l E f", "boat": "b O t",
+        "road": "r O d", "goat": "g O t", "snow": "s n O",
+    },
 }
-LONG_VOWELS = {"a": "long a", "e": "long e", "i": "long i",
-               "o": "long o", "u": "long u"}
+WORD_BANK = {pattern: tuple(words) for pattern, words in _REVIEWED.items()}
+_SOUND_CODES = {**SOUNDS, "A": "long a", "E": "long e", "I": "long i",
+                "O": "long o", "U": "long u"}
 
 
 def possible_phonemes(grapheme: str) -> tuple[str, ...]:
@@ -69,14 +109,10 @@ def segment_graphemes(word: str) -> list[str]:
 def phonemes(word: str) -> list[str]:
     """Return sound labels for the supported, explicitly curated words."""
     normalized = word.strip().lower()
-    if normalized not in {w for words in WORD_BANK.values() for w in words}:
-        raise ValueError(f"No reviewed pronunciation for {word!r}.")
-    graphemes = segment_graphemes(normalized)
-    if normalized in WORD_BANK["silent_e"]:
-        # Magic-e is represented by the vowel's sound; e has no sound box.
-        return [LONG_VOWELS[g] if i == len(graphemes) - 3 else SOUNDS[g]
-                for i, g in enumerate(graphemes[:-1])]
-    return [SOUNDS[g] for g in graphemes]
+    for words in _REVIEWED.values():
+        if normalized in words:
+            return [_SOUND_CODES[code] for code in words[normalized].split()]
+    raise ValueError(f"No reviewed pronunciation for {word!r}.")
 
 
 def blend(graphemes: list[str]) -> str:
@@ -92,6 +128,15 @@ def check_spelling(answer: str, target: str) -> tuple[bool, str]:
         return True, "You spelled it!"
     if not answer:
         return False, "Try putting a letter in each box."
+    reviewed = {word for words in WORD_BANK.values() for word in words}
+    if answer in reviewed and target in reviewed:
+        actual, expected = phonemes(answer), phonemes(target)
+        if len(actual) == len(expected):
+            differences = [(i, got, wanted) for i, (got, wanted) in
+                           enumerate(zip(actual, expected), 1) if got != wanted]
+            if len(differences) == 1:
+                position, got, wanted = differences[0]
+                return False, f"Sound {position}: you used {got}; try {wanted}."
     for operation, start, end, _, _ in SequenceMatcher(None, target, answer, autojunk=False).get_opcodes():
         if operation == "replace":
             return False, f"Check the letter at position {start + 1}."

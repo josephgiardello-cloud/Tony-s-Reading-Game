@@ -4,33 +4,52 @@ import pygame
 from curriculum import WORLDS
 from reading_adventure import make_activity
 from storage import load_profile, save_profile
+from voice import LocalVoice
+from visuals import background, character, companion, font, world_card
 
 WIDTH, HEIGHT = 1100, 720
 INK = (35, 54, 80)
-BLUE = (48, 116, 178)
+BLUE = (31, 94, 157)
+GREEN = (31, 112, 61)
+TILE_COLORS = (BLUE, (165, 44, 80), GREEN, (112, 65, 151))
 WHITE = (255, 255, 255)
 PALE = (236, 247, 252)
 YELLOW = (255, 219, 112)
+LESSONS_PER_PAGE = 4
+SKILLS_PER_PAGE = 5
 
 
 class ReadingUI:
     def __init__(self, screen, profile):
         self.screen = screen
         self.profile = profile
-        self.title_font = pygame.font.SysFont("arial", 38, bold=True)
-        self.font = pygame.font.SysFont("arial", 26)
-        self.small = pygame.font.SysFont("arial", 20)
-        self.button_font = pygame.font.SysFont("arial", 24, bold=True)
+        self.voice = LocalVoice()
+        self.backgrounds = [background(i, (WIDTH, HEIGHT)) for i in range(4)]
+        self.characters = [character(i, (225, 325)) for i in range(4)]
+        self.world_cards = [world_card(image, (470, 95)) for image in self.backgrounds]
+        self.wash = pygame.Surface((WIDTH, HEIGHT - 80), pygame.SRCALPHA)
+        self.wash.fill((250, 253, 255, 200))
+        self.title_font = font(38)
+        self.font = font(26)
+        self.small = font(20)
+        self.button_font = font(24)
         self.page = "home"
         self.mode = "story"
         self.world_index = 0
+        self.lesson_page = 0
+        self.progress_page = 0
         self.activity = None
         self.buttons = []
+        self.button_art = {}
         self.selected = 0
         self.notice = ""
+        self.status = ""
         self.save_error = ""
         self.show_hint = False
         self.typed_answer = ""
+        self.tile_choices = ()
+        self.tile_used = []
+        self.tile_mode = False
         self.profile_name = profile.name
         self.profile_grade = profile.grade
 
@@ -68,13 +87,24 @@ class ReadingUI:
         if self.buttons:
             self.selected %= len(self.buttons)
         for i, (rect, _, label, color) in enumerate(self.buttons):
-            pygame.draw.rect(self.screen, color, rect, border_radius=12)
+            pygame.draw.rect(self.screen, (36, 75, 96), rect.move(0, 3), border_radius=15)
+            if i in self.button_art:
+                self.screen.blit(self.button_art[i], rect)
+                pygame.draw.rect(self.screen, WHITE, rect, 2, border_radius=15)
+            else:
+                pygame.draw.rect(self.screen, color, rect, border_radius=15)
+                highlight = tuple(min(255, component + 16) for component in color)
+                pygame.draw.line(self.screen, highlight, (rect.x + 18, rect.y + 4),
+                                 (rect.right - 18, rect.y + 4), 2)
             if i == self.selected:
                 pygame.draw.rect(self.screen, YELLOW, rect.inflate(6, 6), 4, border_radius=14)
-            image = self.button_font.render(label, True, WHITE)
+                pygame.draw.rect(self.screen, INK, rect.inflate(10, 10), 2, border_radius=17)
+            font = self.button_font if self.button_font.size(label)[0] <= rect.width - 16 else self.small
+            image = font.render(label, True, WHITE)
             self.screen.blit(image, image.get_rect(center=rect.center))
 
     def go_home(self):
+        self.voice.stop()
         self.page = "home"
         self.selected = 0
         self.notice = ""
@@ -87,9 +117,15 @@ class ReadingUI:
 
     def choose_world(self, index):
         self.world_index = index
+        self.lesson_page = 0
         self.page = "lessons"
         self.selected = 0
         self.notice = ""
+
+    def change_lesson_page(self, delta):
+        pages = (len(WORLDS[self.world_index].lessons) + LESSONS_PER_PAGE - 1) // LESSONS_PER_PAGE
+        self.lesson_page = max(0, min(pages - 1, self.lesson_page + delta))
+        self.selected = 0
 
     def edit_profile(self):
         self.profile_name = self.profile.name
@@ -97,6 +133,17 @@ class ReadingUI:
         self.page = "profile"
         self.selected = 0
         self.notice = ""
+
+    def show_progress(self):
+        self.page = "progress"
+        self.progress_page = 0
+        self.selected = 0
+        self.notice = ""
+
+    def change_progress_page(self, delta):
+        pages = max(1, (len(self.profile.evidence) + SKILLS_PER_PAGE - 1) // SKILLS_PER_PAGE)
+        self.progress_page = max(0, min(pages - 1, self.progress_page + delta))
+        self.selected = 0
 
     def next_grade(self):
         grades = ("K", "1", "2", "3")
@@ -119,8 +166,12 @@ class ReadingUI:
         self.show_hint = False
         self.notice = ""
         self.typed_answer = ""
+        self.tile_mode = False
+        self.tile_choices = ()
+        self.tile_used = []
 
     def back(self):
+        self.voice.stop()
         self.selected = 0
         self.notice = ""
         if self.page == "activity":
@@ -139,10 +190,71 @@ class ReadingUI:
         self.notice = self.activity.hint()
         self.show_hint = True
 
+    def toggle_voice(self):
+        if self.voice.enabled:
+            self.voice.disable()
+            self.status = "Local voice is off."
+            return
+        try:
+            self.voice.enable()
+        except RuntimeError as exc:
+            self.status = str(exc)
+            return
+        self.status = "Local voice enabled for this session. Press F2 to read the screen."
+
+    def speak_text(self, text):
+        try:
+            self.voice.speak(text)
+        except (RuntimeError, ValueError, OSError) as exc:
+            if self.page == "activity":
+                self.notice = str(exc)
+            else:
+                self.status = str(exc)
+            return
+        if self.page == "activity" and self.activity.stage == "question":
+            self.activity.aided = True
+
+    def screen_text(self):
+        if self.page == "home":
+            return "Tony's Reading Adventure. Choose Story Mode, Reading Academy, reader profile, or parent progress."
+        if self.page == "worlds":
+            return "Choose a world. " + ". ".join(f"Grade {w.grade}, {w.name}" for w in WORLDS)
+        if self.page == "lessons":
+            lessons = WORLDS[self.world_index].lessons
+            start = self.lesson_page * LESSONS_PER_PAGE
+            return "Choose a lesson. " + ". ".join(lesson.title for lesson in lessons[start:start + LESSONS_PER_PAGE])
+        if self.page == "profile":
+            return f"Reader profile. Name {self.profile_name}. Grade {self.profile_grade}."
+        if self.page == "progress":
+            items = sorted(self.profile.evidence.items())
+            start = self.progress_page * SKILLS_PER_PAGE
+            details = [f"{skill}: {e.correct} correct and {e.incorrect} incorrect unaided; "
+                       f"{e.aided_correct} correct and {e.aided_incorrect} incorrect with help; "
+                       f"weighted mastery {int(e.mastery * 100)} percent; "
+                       f"{'ready' if e.ready else 'practicing'}."
+                       for skill, e in items[start:start + SKILLS_PER_PAGE]]
+            return (f"Reader progress. {sum(self.profile.stars.values())} best story stars. " +
+                    (" ".join(details) if details else "No practice recorded yet."))
+        a = self.activity
+        if a.stage == "teaching":
+            return f"{a.lesson.title}. Teaching. {a.lesson.teaching}"
+        if a.stage == "complete":
+            return f"Adventure complete. You earned {a.earned} stars." if a.mode == "story" else "Lesson complete."
+        if a.stage == "feedback":
+            return a.feedback + " Continue to the next question."
+        q = a.question
+        options = " ".join(f"Choice {i + 1}: {choice}." for i, choice in enumerate(q.choices))
+        hint = " Hint: " + q.hint if self.show_hint else ""
+        entry = ""
+        if q.kind == "spelling":
+            entry = " Your letters: " + (" ".join(self.typed_answer) if self.typed_answer else "empty") + "."
+        return f"{q.passage} {q.prompt} {options}{hint}{entry}"
+
     def speaker(self):
-        self.notice = "Read-aloud is not available yet. Ask a grown-up to read with you!"
+        self.speak_text(self.screen_text())
 
     def answer(self, choice):
+        self.voice.stop()
         try:
             self.activity.answer(choice)
         except ValueError as exc:
@@ -151,25 +263,85 @@ class ReadingUI:
         self.notice = self.activity.feedback
         self.persist()
         self.selected = 0
+        if self.voice.enabled:
+            self.speak_text(self.notice)
 
     def submit_typed(self):
         self.answer(self.typed_answer)
 
+    def toggle_tiles(self):
+        if self.tile_mode:
+            self.tile_mode = False
+        elif self.typed_answer:
+            self.notice = "Clear your typed word before using tiles."
+            return
+        else:
+            self.tile_choices = self.activity.use_tiles()
+            self.tile_used = []
+            self.tile_mode = True
+        self.notice = ""
+        self.selected = 0
+
+    def add_tile(self, index):
+        if index not in self.tile_used:
+            self.tile_used.append(index)
+            self.typed_answer += self.tile_choices[index]
+            self.notice = ""
+            self.selected = 0
+
+    def undo_tile(self):
+        if self.tile_used:
+            self.tile_used.pop()
+            self.typed_answer = self.typed_answer[:-1]
+            self.notice = ""
+
     def advance(self):
+        self.voice.stop()
         self.activity.advance()
         self.show_hint = False
         self.notice = ""
         self.selected = 0
         self.typed_answer = ""
+        self.tile_mode = False
+        self.tile_choices = ()
+        self.tile_used = []
         if self.activity.stage == "complete":
             self.persist()
 
     def render(self):
         self.buttons = []
-        self.screen.fill(PALE)
-        pygame.draw.rect(self.screen, BLUE, (0, 0, WIDTH, 80))
-        self.text("Tony's Reading Adventure", 32, 18, self.title_font, WHITE)
+        self.button_art = {}
+        error = self.voice.poll_error()
+        if error:
+            print(error)
+            if self.page == "activity":
+                self.notice = "Local voice failed. See the console for details."
+            else:
+                self.status = "Local voice failed. See the console for details."
+        scene = self.world_index if self.page in ("activity", "lessons") else 1
+        self.screen.blit(self.backgrounds[scene], (0, 0))
+        if self.page != "activity":
+            self.screen.blit(self.wash, (0, 80))
+        pygame.draw.rect(self.screen, (197, 216, 222), (12, 16, 580, 58), border_radius=25)
+        pygame.draw.rect(self.screen, WHITE, (12, 10, 580, 58), border_radius=25)
+        self.text("Tony's Reading Adventure", 32, 17, self.title_font)
+        pygame.draw.rect(self.screen, WHITE, (610, 10, 478, 58), border_radius=25)
+        pygame.draw.polygon(self.screen, (237, 177, 42),
+                            [(640, 20), (645, 29), (655, 30), (648, 37), (650, 47),
+                             (640, 42), (631, 47), (633, 37), (625, 30), (635, 29)])
+        self.text(f"Stars: {sum(self.profile.stars.values())}", 665, 26, self.small)
+        if self.page == "activity":
+            pygame.draw.rect(self.screen, (225, 233, 219), (820, 27, 235, 22), border_radius=10)
+            completed = len(self.activity.lesson.questions) if self.activity.stage == "complete" else self.activity.index
+            width = int(235 * completed / len(self.activity.lesson.questions))
+            if width:
+                pygame.draw.rect(self.screen, (66, 157, 69), (820, 27, width, 22), border_radius=10)
+        else:
+            self.text("Local adventure", 835, 26, self.small)
         if self.page == "home":
+            pygame.draw.rect(self.screen, WHITE, (40, 105, 1000, 130), border_radius=22)
+            pygame.draw.rect(self.screen, WHITE, (80, 405, 940, 90), border_radius=20)
+            pygame.draw.rect(self.screen, WHITE, (410, 602, 400, 45), border_radius=14)
             self.text("Choose your reading adventure!", 60, 120, self.title_font)
             self.wrap(f"Tony says: {self.profile.name}, every try helps your brain grow!", 60, 185, 900)
             self.button("Story Mode", (100, 280, 400, 90), lambda: self.choose_mode("story"))
@@ -178,6 +350,10 @@ class ReadingUI:
                       100, 420, 900)
             self.button(f"Reader: {self.profile.name} | Grade {self.profile.grade}",
                         (100, 525, 500, 60), self.edit_profile)
+            self.button("Parent progress", (625, 525, 350, 60), self.show_progress)
+            voice_label = "Turn local voice off" if self.voice.enabled else "Enable local voice"
+            self.button(voice_label, (100, 600, 300, 50), self.toggle_voice, GREEN)
+            self.text("Optional Windows voice; no internet.", 425, 612, self.small)
         elif self.page == "profile":
             self.text("Your reader profile", 60, 120, self.title_font)
             self.text("Type a name or nickname (24 characters):", 60, 205)
@@ -189,89 +365,161 @@ class ReadingUI:
             self.button("Cancel", (320, 485, 180, 60), self.back)
             if self.notice:
                 self.text(self.notice, 60, 560, self.small)
+        elif self.page == "progress":
+            self.render_progress()
         elif self.page == "worlds":
             self.text("Choose a world", 60, 105, self.title_font)
             for i, world in enumerate(WORLDS):
                 x, y = 60 + (i % 2) * 510, 185 + (i // 2) * 135
                 label = f"Grade {world.grade}: {world.name}"
                 self.button(label, (x, y, 470, 95), lambda i=i: self.choose_world(i))
+                self.button_art[len(self.buttons) - 1] = self.world_cards[i]
             self.button("Back", (60, 540, 160, 55), self.back)
         elif self.page == "lessons":
             world = WORLDS[self.world_index]
             self.text(world.name, 60, 103, self.title_font)
             self.wrap(world.description, 60, 155, 950)
-            for i, lesson in enumerate(world.lessons):
+            start = self.lesson_page * LESSONS_PER_PAGE
+            page_count = (len(world.lessons) + LESSONS_PER_PAGE - 1) // LESSONS_PER_PAGE
+            for row, lesson in enumerate(world.lessons[start:start + LESSONS_PER_PAGE]):
+                i = start + row
                 stars = self.profile.stars.get(f"{world.grade}:{i}", 0)
                 suffix = f"  ({stars}/3 stars)" if self.mode == "story" else ""
-                self.button(lesson.title + suffix, (70, 205 + i * 76, 600, 60),
+                self.button(lesson.title + suffix, (70, 205 + row * 76, 600, 60),
                             lambda i=i: self.start_lesson(i))
                 evidence = self.profile.evidence.get(lesson.skill)
                 if evidence:
                     readiness = "ready" if evidence.ready else "practicing"
-                    self.text(f"{int(evidence.mastery * 100)}% - {readiness}", 700, 222 + i * 76, self.small)
-            self.button("Back", (70, 520, 160, 55), self.back)
+                    self.text(f"{int(evidence.mastery * 100)}% - {readiness}", 700, 222 + row * 76, self.small)
+            self.text(f"Page {self.lesson_page + 1} of {page_count}", 470, 540, self.small)
+            self.button("Back", (70, 575, 160, 55), self.back)
+            if self.lesson_page > 0:
+                self.button("Previous", (280, 575, 170, 55), lambda: self.change_lesson_page(-1))
+            if self.lesson_page + 1 < page_count:
+                self.button("Next", (500, 575, 170, 55), lambda: self.change_lesson_page(1))
         else:
             self.render_activity()
         self.draw_buttons()
-        self.text("Tab / arrows: choose   Enter / Space: select   Esc: back",
-                  32, 680, self.small)
+        pygame.draw.rect(self.screen, WHITE, (15, 670, 1070, 42), border_radius=16)
+        self.text("Tab / arrows: choose   Enter: select   F2: read screen   Esc: back",
+                  32, 679, self.small)
+        if self.status and self.page != "activity":
+            pygame.draw.rect(self.screen, WHITE, (15, 647, 1070, 23), border_radius=5)
+            self.text(self.status, 25, 647, self.small)
         if self.save_error:
             pygame.draw.rect(self.screen, (153, 43, 43), (0, 640, WIDTH, 35))
             self.wrap(self.save_error, 12, 645, WIDTH - 24, self.small, WHITE)
         pygame.display.flip()
 
+    def render_progress(self):
+        self.text("Reader progress", 60, 105, self.title_font)
+        self.text(f"{self.profile.name} | Grade {self.profile.grade}", 60, 155)
+        self.text(f"Best story stars: {sum(self.profile.stars.values())} | "
+                  f"Lessons completed: {len(self.profile.stars)}", 60, 188, self.small)
+        self.text("Weighted mastery / readiness", 725, 211, self.small)
+        items = sorted(self.profile.evidence.items())
+        if not items:
+            self.text("No practice recorded yet.", 60, 265)
+        start = self.progress_page * SKILLS_PER_PAGE
+        for row, (skill, evidence) in enumerate(items[start:start + SKILLS_PER_PAGE]):
+            y = 235 + row * 60
+            pygame.draw.rect(self.screen, WHITE, (55, y, 990, 53), border_radius=8)
+            self.text(skill, 70, y + 6, self.small)
+            self.text(f"Unaided C/I: {evidence.correct}/{evidence.incorrect}", 230, y + 6, self.small)
+            self.text(f"Aided C/I: {evidence.aided_correct}/{evidence.aided_incorrect}", 475, y + 6, self.small)
+            attempts = evidence.correct + evidence.incorrect + evidence.aided_correct + evidence.aided_incorrect
+            label = f"{int(evidence.mastery * 100)}% - {'ready' if evidence.ready else 'practicing'}" if attempts else "No attempts"
+            self.text(label, 725, y + 6, self.small)
+        pages = max(1, (len(items) + SKILLS_PER_PAGE - 1) // SKILLS_PER_PAGE)
+        self.text(f"Page {self.progress_page + 1} of {pages} | C/I = correct/incorrect",
+                  300, 555, self.small)
+        self.button("Back", (70, 590, 160, 50), self.back)
+        if self.progress_page > 0:
+            self.button("Previous", (280, 590, 170, 50), lambda: self.change_progress_page(-1))
+        if self.progress_page + 1 < pages:
+            self.button("Next", (500, 590, 170, 50), lambda: self.change_progress_page(1))
+
     def render_activity(self):
         a = self.activity
         world = WORLDS[self.world_index]
-        self.text(f"{world.name}  |  {a.stage_name}", 45, 98, self.small)
-        self.text(a.lesson.title, 45, 128, self.title_font)
-        pygame.draw.rect(self.screen, WHITE, (35, 190, 1030, 425), border_radius=18)
+        companion(self.screen, self.characters[self.world_index])
+        pygame.draw.rect(self.screen, GREEN, (250, 85, 360, 42), border_radius=20)
+        self.text(f"{world.name}  |  {a.stage_name}", 265, 93, self.small, WHITE)
+        pygame.draw.rect(self.screen, WHITE, (238, 132, 828, 48), border_radius=16)
+        self.text(a.lesson.title, 250, 135, self.title_font)
+        pygame.draw.rect(self.screen, (146, 174, 185), (242, 195, 828, 425), border_radius=25)
+        pygame.draw.rect(self.screen, WHITE, (238, 188, 828, 425), border_radius=25)
+        pygame.draw.rect(self.screen, (196, 224, 240), (243, 193, 818, 415), 3, border_radius=23)
         if a.stage == "teaching":
-            self.text("Let's learn together!", 65, 215, self.font)
-            self.wrap(a.lesson.teaching, 65, 260, 945)
-            self.button("Try guided practice", (65, 500, 300, 58), self.begin)
+            self.text("Let's learn together!", 270, 215, self.font)
+            self.wrap(a.lesson.teaching, 270, 260, 755)
+            self.button("Try guided practice", (270, 525, 300, 58), self.begin, GREEN)
         elif a.stage == "complete":
-            self.text("Adventure complete! Great work!", 65, 225, self.title_font)
+            self.text("Adventure complete! Great work!", 270, 225, self.title_font)
             if a.mode == "story":
-                self.text(f"You earned {a.earned} of {len(a.lesson.questions)} stars this time.", 65, 300)
-                self.text("Your best stars are saved.", 65, 345)
+                self.text(f"You earned {a.earned} of {len(a.lesson.questions)} stars this time.", 270, 300)
+                self.text("Your best stars are saved.", 270, 345)
             else:
-                self.text("You finished teaching, guided, and independent practice!", 65, 300)
-            self.button("Choose another lesson", (65, 500, 360, 58), self.back)
+                self.wrap("You finished teaching, guided, and independent practice!", 270, 300, 755)
+            self.button("Choose another lesson", (270, 525, 360, 58), self.back, GREEN)
         else:
             q = a.question
             self.text(f"Question {a.index + 1} of {len(a.lesson.questions)}  |  {q.skill}",
-                      65, 205, self.small)
+                      270, 205, self.small)
             y = 240
             if q.passage:
-                y = self.wrap(q.passage, 65, y, 955, self.font) + 8
-            y = self.wrap(q.prompt, 65, y, 955, self.font) + 10
+                y = self.wrap(q.passage, 270, y, 755, self.font) + 8
+            y = self.wrap(q.prompt, 270, y, 755, self.font) + 10
             if self.show_hint and q.tiles:
                 for i, tile in enumerate(q.tiles):
-                    box = pygame.Rect(65 + i * 56, y, 46, 42)
+                    box = pygame.Rect(270 + i * 56, y, 48, 45)
                     pygame.draw.rect(self.screen, (221, 240, 251), box, border_radius=7)
                     pygame.draw.rect(self.screen, BLUE, box, 2, border_radius=7)
                     image = self.font.render(tile, True, INK)
                     self.screen.blit(image, image.get_rect(center=box.center))
-                y += 50
+                y += 53
             if self.show_hint:
-                y = self.wrap("Hint: " + q.hint, 65, y, 950, self.small) + 5
+                y = self.wrap("Hint: " + q.hint, 270, y, 755, self.small) + 5
             if a.stage == "question":
                 if q.kind == "spelling":
-                    pygame.draw.rect(self.screen, PALE, (65, 395, 400, 55), border_radius=8)
-                    self.text(self.typed_answer or "Type your word", 80, 407, self.font)
-                    self.button("Check answer", (490, 395, 235, 55), self.submit_typed)
+                    if self.tile_mode:
+                        for i, tile in enumerate(self.tile_choices):
+                            rect = (270 + i * 55, 335, 48, 45)
+                            if i in self.tile_used:
+                                pygame.draw.rect(self.screen, (170, 185, 195), rect, border_radius=10)
+                            else:
+                                self.button(tile, rect, lambda i=i: self.add_tile(i),
+                                            TILE_COLORS[i % len(TILE_COLORS)])
+                        self.text("Choose tiles to build the word.", 560, 330, self.small)
+                        self.text("Tiles count as help.", 560, 355, self.small)
+                        for i in range(len(self.tile_choices)):
+                            box = pygame.Rect(270 + i * 55, 400, 48, 55)
+                            pygame.draw.rect(self.screen, PALE, box, border_radius=8)
+                            pygame.draw.rect(self.screen, BLUE, box, 2, border_radius=8)
+                            if i < len(self.typed_answer):
+                                image = self.font.render(self.typed_answer[i], True, INK)
+                                self.screen.blit(image, image.get_rect(center=box.center))
+                    else:
+                        pygame.draw.rect(self.screen, (255, 242, 191), (270, 400, 320, 55), border_radius=8)
+                        self.text(self.typed_answer or "Type your word", 285, 412, self.font)
+                    self.button("Check answer", (620, 400, 235, 55), self.submit_typed, GREEN)
                 else:
                     for i, choice in enumerate(q.choices):
-                        self.button(f"{i + 1}. {choice}", (65 + i * 300, 410, 275, 55),
+                        self.button(f"{i + 1}. {choice}", (270 + i * 250, 410, 225, 58),
                                     lambda choice=choice: self.answer(choice))
-                self.button("Hint (H)", (65, 525, 175, 52), self.hint, (105, 93, 161))
-                self.button("Speaker (R)", (255, 525, 210, 52), self.speaker, (105, 93, 161))
+                hint_label = "Hint" if q.kind == "spelling" else "Hint (H)"
+                self.button(hint_label, (270, 535, 155, 52), self.hint, GREEN)
+                self.button("Speaker (F2)", (435, 535, 170, 52), self.speaker, GREEN)
+                if q.kind == "spelling":
+                    label = "Type instead" if self.tile_mode else "Use tiles"
+                    self.button(label, (615, 535, 170, 52), self.toggle_tiles, GREEN)
+                    if self.tile_mode:
+                        self.button("Undo tile", (795, 535, 170, 52), self.undo_tile, GREEN)
             else:
-                self.button("Continue", (65, 525, 200, 52), self.advance)
+                self.button("Continue", (270, 535, 200, 52), self.advance, GREEN)
             if self.notice:
-                self.wrap(self.notice, 65, 477, 945, self.small, (35, 103, 70))
-        self.button("Back", (860, 625, 170, 45), self.back)
+                self.wrap(self.notice, 270, 477, 755, self.small, (35, 103, 70))
+        self.button("Back", (860, 615, 170, 50), self.back)
 
     def handle(self, event):
         if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
@@ -280,12 +528,19 @@ class ReadingUI:
                     action()
                     break
         elif event.type == pygame.KEYDOWN:
-            if event.key == pygame.K_ESCAPE:
+            if event.key == pygame.K_F2:
+                self.speaker()
+            elif event.key == pygame.K_ESCAPE:
                 self.back()
             elif event.key in (pygame.K_TAB, pygame.K_RIGHT, pygame.K_DOWN):
-                self.selected = (self.selected + 1) % max(1, len(self.buttons))
+                step = -1 if event.key == pygame.K_TAB and getattr(event, "mod", 0) & pygame.KMOD_SHIFT else 1
+                self.selected = (self.selected + step) % max(1, len(self.buttons))
+                if self.voice.enabled and self.buttons:
+                    self.speak_text(self.buttons[self.selected][2])
             elif event.key in (pygame.K_LEFT, pygame.K_UP):
                 self.selected = (self.selected - 1) % max(1, len(self.buttons))
+                if self.voice.enabled and self.buttons:
+                    self.speak_text(self.buttons[self.selected][2])
             elif event.key in (pygame.K_RETURN, pygame.K_SPACE) and self.buttons and not (
                     event.key == pygame.K_SPACE and self.page == "profile"):
                 self.buttons[self.selected][1]()
@@ -296,7 +551,11 @@ class ReadingUI:
                     self.profile_name += getattr(event, "unicode", "")
             elif self.page == "activity" and self.activity.stage == "question":
                 if self.activity.question.kind == "spelling":
-                    if event.key == pygame.K_BACKSPACE:
+                    if self.tile_mode and event.key == pygame.K_BACKSPACE:
+                        self.undo_tile()
+                    elif self.tile_mode:
+                        return
+                    elif event.key == pygame.K_BACKSPACE:
                         self.typed_answer = self.typed_answer[:-1]
                     elif len(self.typed_answer) < 24 and getattr(event, "unicode", "").isascii() and getattr(event, "unicode", "").isalpha():
                         self.typed_answer += event.unicode
@@ -314,6 +573,7 @@ def run():
     # Do not silently overwrite an unreadable or corrupt save.
     profile = load_profile()
     pygame.init()
+    ui = None
     try:
         screen = pygame.display.set_mode((WIDTH, HEIGHT))
         pygame.display.set_caption("Tony's Reading Adventure")
@@ -330,4 +590,6 @@ def run():
                     ui.render()
             clock.tick(60)
     finally:
+        if ui is not None:
+            ui.voice.disable()
         pygame.quit()

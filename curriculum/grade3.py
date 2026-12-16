@@ -12,4 +12,34 @@ LESSONS = (
         ("Find the word because.", ("becaus", "because", "beecaus"), "because", "Look for be-cause."),
         ("How many syllables are in adventure?", ("2", "3", "4"), "3", "Clap ad - ven - ture."),
     )),
+    ("Syllable types", "RF.3.3c", "A closed syllable ends in a consonant, as in cat. An open syllable ends in a vowel, as in me.", (
+        ("Which syllable is closed?", ("cat", "me", "go"), "cat", "A consonant closes the end."),
+        ("Which syllable is open?", ("go", "got", "get"), "go", "An open syllable ends in a vowel."),
+        ("Which syllable is closed?", ("sun", "she", "no"), "sun", "Look for a consonant at the end."),
+    )),
+    ("Vowel teams in words", "RF.3.3c", "Vowel teams can spell a long vowel sound. Try ai in rain, ee in green, and oa in boat.", (
+        ("Which word contains the long a sound?", ("rain", "run", "red"), "rain", "Look for ai."),
+        ("Which word contains the long e sound?", ("green", "grab", "grin"), "green", "Look for ee."),
+        ("Which word contains the long o sound?", ("boat", "bat", "bit"), "boat", "Look for oa."),
+    )),
+    ("Vowels with r", "RF.3.3", "A vowel followed by r can make a new sound, as in car, bird, and fork.", (
+        ("Which word has the vowel pattern ar?", ("car", "cat", "cup"), "car", "Look for ar."),
+        ("Which word has the vowel pattern ir?", ("bird", "bed", "bat"), "bird", "Look for ir."),
+        ("Which word has the vowel pattern or?", ("fork", "flag", "fish"), "fork", "Look for or."),
+    )),
+    ("Word beginnings and endings", "RF.3.3a", "A prefix goes before a base word, and a suffix goes after it. Re- can mean again.", (
+        ("What is the base word in replay?", ("play", "lay", "ray"), "play", "Remove re from the beginning."),
+        ("What is the base word in unkind?", ("kind", "kin", "unit"), "kind", "Remove un from the beginning."),
+        ("What is the base word in helped?", ("help", "held", "heat"), "help", "Remove ed from the end."),
+    )),
+    ("Read with expression", "RF.3.4b", "Read the passage aloud with expression, then reread it for meaning. A grown-up can listen.", (
+        ("Why did the team slow down?", ("A muddy path", "They saw a store", "It was bedtime"), "A muddy path", "Look for the reason.", (), "The trail was muddy after rain. The team slowed down and helped one another across."),
+        ("What did the team do together?", ("Helped one another", "Painted a fence", "Made lunch"), "Helped one another", "Look at the end.", (), "The trail was muddy after rain. The team slowed down and helped one another across."),
+        ("When was the trail muddy?", ("After rain", "Before breakfast", "During a storm"), "After rain", "Look in the first sentence.", (), "The trail was muddy after rain. The team slowed down and helped one another across."),
+    )),
+    ("Story clues", "RF.3.4a", "Use details from the passage to work out an answer, even when the answer is not stated directly.", (
+        ("How did Ava probably feel?", ("Proud", "Hungry", "Sleepy"), "Proud", "She smiled after finishing her project.", (), "Ava worked hard on her model. When she finished, she smiled and showed it to her class."),
+        ("Why did the plants droop?", ("They needed water", "They were paper", "They were too tall"), "They needed water", "Look at the dry soil.", (), "The soil was dry and the plants drooped. After Luis watered them, the leaves perked up."),
+        ("What will Nia probably need?", ("A flashlight", "A swimsuit", "Sunglasses"), "A flashlight", "The room has no light.", (), "The power went out. Nia needed to find her book in the dark room."),
+    )),
 )
