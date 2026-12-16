@@ -75,6 +75,11 @@ class Activity:
         elif question.generator == "multisyllabic":
             distractors = list(WORD_BANK["cvc"])
             prompt = question.prompt
+        elif question.generator == "spelling":
+            sounds = " ".join(f"/{sound}/" for sound in phonemes(target))
+            return replace(question, kind="spelling",
+                           prompt=question.prompt.format(sounds=sounds),
+                           choices=(), answer=target)
         else:
             raise ValueError(f"Unknown question generator: {question.generator}")
         if len(distractors) < 2:

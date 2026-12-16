@@ -2,6 +2,7 @@ import os
 import tempfile
 import unittest
 from pathlib import Path
+from random import Random
 from unittest.mock import patch
 
 os.environ["SDL_VIDEODRIVER"] = "dummy"
@@ -11,6 +12,7 @@ import pygame
 from curriculum import WORLDS
 from game_ui import HEIGHT, WIDTH, ReadingUI
 from learning import LearnerProfile
+from reading_adventure import Activity
 from storage import load_profile, save_profile
 from visuals import background, character, companion, cover, font
 
@@ -190,6 +192,7 @@ class UISmokeTests(unittest.TestCase):
                 self.assertIn("/short a/ | /t/", ui.activity.feedback)
                 click("Continue")
 
+                ui.start_lesson(10)
                 ui.activity.index = next(
                     i for i, question in enumerate(ui.activity.questions)
                     if question.answer == "up")
@@ -328,11 +331,18 @@ class UISmokeTests(unittest.TestCase):
         pygame.init()
         try:
             ui = ReadingUI(pygame.display.set_mode((WIDTH, HEIGHT)), LearnerProfile())
-            for world in WORLDS:
-                for lesson in world.lessons:
+            for world_index, world in enumerate(WORLDS):
+                for lesson_index, lesson in enumerate(world.lessons):
                     self.assertLessEqual(ui.title_font.size(lesson.title)[0], 804)
                     self.assertLessEqual(ui.small.size(f"Next: {lesson.title}")[0], 430)
-                    for question in lesson.questions:
+                    activity = Activity(
+                        lesson, f"{world.grade}:{lesson_index}", "story",
+                        LearnerProfile(),
+                        rng=Random(world_index * 100 + lesson_index))
+                    questions = lesson.questions + tuple(
+                        question for question in activity.questions
+                        if question.generator)
+                    for question in questions:
                         with self.subTest(grade=world.grade, lesson=lesson.title, question=question.prompt):
                             y = 240
                             if question.passage:

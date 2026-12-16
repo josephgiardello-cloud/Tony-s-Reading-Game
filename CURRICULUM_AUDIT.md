@@ -12,21 +12,26 @@ activity was found in the grade modules.
 ## Current inventory
 
 Each run contains five questions selected without replacement from its lesson's
-candidate bank. Four generated templates are counted once each below; on a run,
-they select a target and distractors only from reviewed word-bank entries.
+candidate bank. Six generated templates are counted once each below; on a run,
+they select targets only from reviewed word-bank entries. Two templates create
+typed spelling prompts from reviewed sound labels.
+The typed-spelling column counts fixed items; generated dictation templates
+remain in the generated-template column.
 
 | Grade | Lessons | Questions per run | Candidate records | Choice candidates | Generated template | Typed spelling | Rhyme | Sound boxes |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | K | 16 | 80 | 82 | 59 | 1 | 15 | 2 | 5 |
 | 1 | 16 | 80 | 81 | 56 | 1 | 19 | 0 | 5 |
-| 2 | 14 | 70 | 71 | 56 | 1 | 14 | 0 | 0 |
-| 3 | 14 | 70 | 72 | 66 | 1 | 5 | 0 | 0 |
-| **Total** | **60** | **300** | **306** | **237** | **4** | **53** | **2** | **10** |
+| 2 | 14 | 70 | 72 | 56 | 2 | 14 | 0 | 0 |
+| 3 | 14 | 70 | 73 | 66 | 2 | 5 | 0 | 0 |
+| **Total** | **60** | **300** | **308** | **237** | **6** | **53** | **2** | **10** |
 
 Generated templates are counted as one candidate record each, not as every
 possible target/distractor combination. Most lessons still have exactly five
 candidates, so replay variation is limited to the larger banks and generated
-targets.
+targets. In Grades 2–3, the generated templates also provide one typed
+spelling question per run in the respective vowel-team and multisyllabic
+lessons.
 
 The grade-banded starter word lists contain 13 K, 14 Grade 1, 15 Grade 2, and
 12 Grade 3 words. They are used in recognition questions; they are not complete
@@ -39,7 +44,7 @@ and rejects unreviewed words rather than assigning them guessed pronunciations.
 |---|---|---|
 | Phonological awareness | K has rhyme, syllable, onset-rime, sound isolation, blending, manipulation, and sound-box practice. Grade 1 has segmentation and sound changes. | Mostly K–1 and introductory. There is little progression evidence beyond the current fixed items, and later-grade phoneme manipulation is not a dedicated strand. |
 | Phonics scope and sequence | All grades practice selected letter patterns. Grade 1 includes blends, digraphs, silent-e, vowel teams, inflections, and two-syllable words; Grades 2–3 add r-controlled vowels, complex teams, syllable patterns, affixes, and Latin-derived suffixes. | This is a selected starter scope, not every correspondence or spelling pattern. Pattern coverage and reviewed-word volume are uneven; the word bank is not a pronunciation dictionary. |
-| Encoding and spelling | Typed spelling is present in all grades, with sound-by-sound prompts, tile building, and reviewed-target feedback. | Not every taught pattern has systematic dictation, sorting, and spelling practice. Grade 3 has one five-item multisyllabic spelling lesson; spelling error analysis is limited to the curated bank. |
+| Encoding and spelling | Typed spelling is present in all grades, with sound-by-sound prompts, tile building, and reviewed-target feedback. Grades 2–3 also receive a generated reviewed-word dictation item in selected lessons. | Not every taught pattern has systematic dictation, sorting, and spelling practice. Grade 3 has one fixed five-item multisyllabic spelling lesson plus one generated item in decoding runs; spelling error analysis is limited to the curated bank. |
 | High-frequency and irregular words | Each grade has a short grade-banded recognition set. Lessons explain that frequent words are not automatically irregular and prompt learners to notice unexpected spelling parts. | The lists are starter selections, not complete research-based lists. Decodable versus irregular word-part analysis is introductory, and cumulative mixed review is limited. |
 | Connected text and fluency | K–1 have short repeated passages; Grades 2–3 have short passage questions, including expression and rereading prompts. | Progress records question answers, not oral-reading miscues or words per minute. There is no speech recording, automated oral accuracy scoring, or timed fluency assessment. Text quantity, genres, and pattern control remain limited. |
 | Print concepts | K and Grade 1 have five-item lessons on directionality, word boundaries, letters-versus-words, and basic book/sentence features. | Coverage is introductory. More book/print features and a later-grade progression are still needed. |

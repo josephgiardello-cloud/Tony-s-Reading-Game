@@ -239,37 +239,56 @@ class GameTests(unittest.TestCase):
 
     def test_generated_activity_items_use_reviewed_words_and_valid_distractors(self):
         specs = (
-            ("K", "Letter sounds", "cvc", "initial_sound"),
-            ("1", "Consonant blends", "ccvc", "initial_blend"),
-            ("2", "Complex vowel teams", "vowel_team", "vowel_team"),
-            ("3", "Multisyllabic decoding", "multisyllabic", "multisyllabic"),
+            ("K", "Letter sounds", {"initial_sound": "cvc"}),
+            ("1", "Consonant blends", {"initial_blend": "ccvc"}),
+            ("2", "Complex vowel teams", {
+                "vowel_team": "vowel_team", "spelling": "vowel_team",
+            }),
+            ("3", "Multisyllabic decoding", {
+                "multisyllabic": "multisyllabic", "spelling": "multisyllabic",
+            }),
         )
-        for grade, title, pattern, generator in specs:
+        for grade, title, patterns in specs:
             world = next(world for world in WORLDS if world.grade == grade)
             lesson = next(lesson for lesson in world.lessons if lesson.title == title)
-            targets = set()
+            targets = {generator: set() for generator in patterns}
             for seed in range(12):
                 activity = Activity(lesson, f"{world.grade}:generated", "story",
                                     LearnerProfile(), rng=Random(seed))
-                question = next(q for q in activity.questions if q.generator)
-                targets.add(question.answer)
-                self.assertEqual(question.kind, "choice")
-                self.assertIn(question.answer, WORD_BANK[pattern])
-                self.assertIn(question.answer, question.choices)
-                self.assertEqual(len(question.choices), 3)
-                self.assertEqual(len(set(question.choices)), 3)
-                distractors = set(question.choices) - {question.answer}
-                if generator == "initial_sound":
-                    sound = phonemes(question.answer)[0]
-                    self.assertIn(f"/{sound}/", question.prompt)
-                    self.assertTrue(all(phonemes(word)[0] != sound
-                                        for word in distractors))
-                elif generator == "initial_blend":
-                    blend = tuple(phonemes(question.answer)[:2])
-                    self.assertIn(f"/{blend[0]}/ /{blend[1]}/", question.prompt)
-                    self.assertTrue(all(tuple(phonemes(word)[:2]) != blend
-                                        for word in distractors))
-            self.assertGreater(len(targets), 1)
+                generated = [q for q in activity.questions if q.generator]
+                self.assertEqual({q.generator for q in generated}, set(patterns))
+                for question in generated:
+                    pattern = patterns[question.generator]
+                    targets[question.generator].add(question.answer)
+                    self.assertIn(question.answer, WORD_BANK[pattern])
+                    self.assertTrue(phonemes(question.answer))
+                    if question.generator == "spelling":
+                        sounds = " ".join(
+                            f"/{sound}/" for sound in phonemes(question.answer))
+                        self.assertEqual(question.kind, "spelling")
+                        self.assertFalse(question.choices)
+                        self.assertIn(sounds, question.prompt)
+                        activity.index = activity.questions.index(question)
+                        self.assertTrue(activity.answer(question.answer))
+                        continue
+
+                    self.assertEqual(question.kind, "choice")
+                    self.assertIn(question.answer, question.choices)
+                    self.assertEqual(len(question.choices), 3)
+                    self.assertEqual(len(set(question.choices)), 3)
+                    distractors = set(question.choices) - {question.answer}
+                    if question.generator == "initial_sound":
+                        sound = phonemes(question.answer)[0]
+                        self.assertIn(f"/{sound}/", question.prompt)
+                        self.assertTrue(all(phonemes(word)[0] != sound
+                                            for word in distractors))
+                    elif question.generator == "initial_blend":
+                        blend = tuple(phonemes(question.answer)[:2])
+                        self.assertIn(f"/{blend[0]}/ /{blend[1]}/", question.prompt)
+                        self.assertTrue(all(tuple(phonemes(word)[:2]) != blend
+                                            for word in distractors))
+            for generator_targets in targets.values():
+                self.assertGreater(len(generator_targets), 1)
 
     def test_previously_repeated_curriculum_prompts_are_distinct(self):
         k_rhymes = next(lesson for lesson in WORLDS[0].lessons

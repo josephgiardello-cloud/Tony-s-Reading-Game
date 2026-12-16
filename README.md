@@ -145,8 +145,9 @@ identifies that sound; otherwise it describes a letter-position difference
 without guessing a pronunciation. For reviewed targets, an incorrect answer
 also shows spelling parts and a pattern-specific phonics reminder. After a
 correct reviewed spelling, the game shows spelling parts, not a guarantee of
-one box per sound. Four lessons use reviewed word-bank generators to vary
-practice targets; generated distractors are also selected from reviewed words.
+one box per sound. Four lessons use six reviewed word-bank templates to vary
+practice targets; two generate typed spelling prompts for Grades 2–3.
+Generated distractors are also selected from reviewed words.
 Fluency activities are short reading passages, not timed fluency assessments.
 The app is a first version, not a substitute for reading instruction.
 
