@@ -93,11 +93,11 @@ LESSONS = (
         ("Which word ends with x saying /ks/?", ("box", "bed", "bug"), "box", "Listen for two sounds at the end."),
         ("Type /f/ /l/ /long i/. Use y for long i.", (), "fly", "Y can be a vowel at the end of a word.", (), "", "spelling"),
     )),
-    ("Kindergarten high-frequency words", "RF.K.3c", "Practice common words you will see often. Some are not easy to sound out one letter at a time.", (
-        ("Find the high-frequency word the.", ("the", "then", "they"), "the", "Look at all three letters."),
-        ("Find the high-frequency word you.", ("your", "you", "yet"), "you", "Read the whole word."),
-        ("Find the high-frequency word and.", ("an", "and", "as"), "and", "Notice the last letter."),
+    ("Kindergarten high-frequency words", "RF.K.3c", "High-frequency means a word appears often; it does not mean every word is irregular. Some words match patterns you know, while others have a surprising spelling part. Notice the parts as you learn the whole word.", (
+        ("Find the high-frequency word the.", ("a", "the", "to"), "the", "Look at all three letters."),
         ("Which is the one-letter word?", ("I", "in", "it"), "I", "This word names the reader."),
-        ("Which word can you sound out with three letter sounds?", ("sun", "the", "you"), "sun", "Say each sound in sun."),
+        ("Find the high-frequency word you.", ("you", "we", "me"), "you", "Read the whole word."),
+        ("In 'you and me,' which word joins the other words?", ("and", "is", "like"), "and", "Notice the word that connects the phrase."),
+        ("Find the word see.", ("see", "like", "a"), "see", "Look carefully at the whole word."),
     )),
 )

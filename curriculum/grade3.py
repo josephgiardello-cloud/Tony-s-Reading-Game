@@ -93,4 +93,11 @@ LESSONS = (
         ("Type the compound made from sun + shine.", (), "sunshine", "Keep sh together and use silent e.", (), "", "spelling"),
         ("Type the compound made from nap + kin.", (), "napkin", "Spell both closed syllables.", (), "", "spelling"),
     )),
+    ("High-frequency and irregular words", "RF.3.3", "High-frequency means common, not automatically irregular. Read known parts, then notice surprising spelling chunks. The letters ough sound different in though, through, thought, and enough.", (
+        ("There was ___ food for everyone.", ("enough", "through", "thought"), "enough", "Read the whole sentence for meaning."),
+        ("The path went ___ the tunnel.", ("through", "though", "together"), "through", "This word tells where the path went."),
+        ("I ___ about the answer.", ("thought", "sometimes", "answer"), "thought", "Read the sentence aloud if you can."),
+        ("At last, we ___ found the key.", ("finally", "always", "different"), "finally", "At last means after some time."),
+        ("Which word ends in -tion?", ("question", "important", "said"), "question", "Look at the ending of the word."),
+    )),
 )

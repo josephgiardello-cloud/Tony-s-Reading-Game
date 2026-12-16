@@ -93,4 +93,11 @@ LESSONS = (
         ("What does -ful mean in hopeful?", ("full of", "without", "before"), "full of", "-ful means full of."),
         ("What does -less mean in careless?", ("without", "again", "before"), "without", "-less means without."),
     )),
+    ("High-frequency and irregular words", "RF.2.3", "High-frequency means common, not automatically irregular. Decode spelling patterns you know, then notice surprising parts. Mix these words with familiar words from earlier grades.", (
+        ("We stayed inside ___ it was raining.", ("because", "could", "would"), "because", "Use the word that gives a reason."),
+        ("After a short break, the class began ___.", ("again", "should", "who"), "again", "The class started one more time."),
+        ("The children packed ___ lunches.", ("their", "there", "what"), "their", "This word shows who owns the lunches."),
+        ("___ is the library?", ("when", "where", "why"), "where", "Ask about a place."),
+        ("The book is about animals. How ___ animals do we see?", ("which", "many", "the"), "many", "Ask about the number of animals."),
+    )),
 )

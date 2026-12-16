@@ -27,7 +27,7 @@ one star for each correct first answer without a hint. Your best score for each
 lesson is saved. In Academy, read the teaching card, answer two guided
 questions, then try three independent questions. Lessons can be replayed in
 any order. Kindergarten has fourteen lessons, Grade 1 has fifteen, Grade 2 has
-thirteen, and Grade 3 has thirteen. Every lesson has five varied practice
+fourteen, and Grade 3 has fourteen. Every lesson has five varied practice
 items; use Next and Previous to browse them.
 Set a local nickname and grade using the reader profile button on the home
 screen. The grade is informational; all worlds remain available.
@@ -118,6 +118,10 @@ word bank; English grapheme-to-sound mapping has exceptions and varies by
 dialect. It rejects unreviewed words instead of inventing a pronunciation.
 The reviewed bank includes CVC, CCVC, CVCC, silent-e, consonant digraph,
 selected long-vowel-team, r-controlled, inflectional, and multisyllabic words.
+The grade-banded high-frequency-word lists are a starter selection, not a
+complete Dolch or Fry list. Frequent words are not all irregular; lessons
+practice recognizing the whole word and noticing unexpected spelling parts
+without assigning pronunciations to unreviewed words.
 Spelling feedback identifies the differing sound when both spellings are
 reviewed and shows the target's grapheme parts after an error. Phoneme labels
 follow a simplified General American orientation; segmenting arbitrary

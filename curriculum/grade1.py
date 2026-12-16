@@ -16,12 +16,12 @@ LESSONS = (
         ("Which word has long o with a silent e?", ("home", "hop", "hot"), "home", "Look for o followed by a consonant and final e."),
         ("Type /n/ /long o/ /z/ using silent e.", (), "nose", "The final e helps o say its long sound.", (), "", "spelling"),
     )),
-    ("Sight words", "RF.1.3g", "Some common words have unexpected spellings. Practice reading said, they, and come.", (
-        ("Find the word said.", ("sad", "said", "seed"), "said", "Look for s-a-i-d."),
-        ("Find the word they.", ("then", "they", "them"), "they", "It ends with e-y."),
-        ("Find the word come.", ("come", "came", "comb"), "come", "It ends with o-m-e."),
-        ("Find the word was.", ("saw", "was", "waste"), "was", "Look closely at the order of the letters."),
-        ("Find the word one.", ("won", "one", "on"), "one", "This common word has an unexpected spelling."),
+    ("Sight words", "RF.1.3g", "High-frequency means common, not automatically irregular. Some familiar words, like with, follow patterns you know; others, like said and was, have a surprising spelling part to remember.", (
+        ("Choose the word to complete: Mia ___ hello.", ("said", "they", "come"), "said", "Look at the vowel spelling in said."),
+        ("Which word names a girl?", ("have", "he", "she"), "she", "Read the whole word."),
+        ("Find the high-frequency word was.", ("was", "one", "my"), "was", "Notice the order of the letters."),
+        ("Choose the word that means together with: 'Come ___ me.'", ("for", "are", "with"), "with", "Look for the word that completes the phrase."),
+        ("Which word points to a person or thing near us?", ("this", "from", "said"), "this", "Read the whole word in the prompt."),
     )),
     ("Type the sounds", "RF.1.3b", "Listen to each sound in order, then type the word. Ask a grown-up to read the sounds if needed.", (
         ("Type the word: /s/ /t/ /o/ /p/.", (), "stop", "There are four letters. The first two are a blend.", (), "", "spelling"),

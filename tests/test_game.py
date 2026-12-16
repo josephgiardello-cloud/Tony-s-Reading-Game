@@ -1,11 +1,12 @@
 import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
 
 from curriculum import WORLDS
 from learning import LearnerProfile
-from phonics_engine import (WORD_BANK, blend, check_rhyme, check_segmentation,
+from phonics_engine import (SIGHT_WORDS, WORD_BANK, blend, check_rhyme, check_segmentation,
                             check_spelling, generate_word, phonemes,
                             possible_phonemes, rhyming_words, segment_graphemes)
 from reading_adventure import make_activity
@@ -170,6 +171,24 @@ class GameTests(unittest.TestCase):
             self.assertTrue(expected <= typed)
             for word in expected:
                 self.assertTrue(phonemes(word))
+
+    def test_grade_banded_sight_word_lists_are_used_in_lessons(self):
+        lesson_titles = {
+            "K": "Kindergarten high-frequency words",
+            "1": "Sight words",
+            "2": "High-frequency and irregular words",
+            "3": "High-frequency and irregular words",
+        }
+        for world in WORLDS:
+            lesson = next(lesson for lesson in world.lessons
+                          if lesson.title == lesson_titles[world.grade])
+            content = " ".join(
+                question.prompt + " " + " ".join(question.choices)
+                for question in lesson.questions
+            ).lower()
+            used_words = set(re.findall(r"[a-z]+", content))
+            self.assertTrue(set(word.lower() for word in SIGHT_WORDS[world.grade])
+                            <= used_words)
 
     def test_every_lesson_completes_in_both_modes(self):
         profile = LearnerProfile()
