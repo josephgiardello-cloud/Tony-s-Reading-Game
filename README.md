@@ -27,7 +27,7 @@ one star for each correct first answer without a hint. Your best score for each
 lesson is saved. In Academy, read the teaching card, answer two guided
 questions, then try three independent questions. Lessons can be replayed in
 any order. Kindergarten has fifteen lessons, Grade 1 has fifteen, Grade 2 has
-fifteen, and Grade 3 has fourteen. Every lesson has five varied practice
+fourteen, and Grade 3 has fourteen. Every lesson has five varied practice
 items; use Next and Previous to browse them.
 Set a local nickname and grade using the reader profile button on the home
 screen. The grade is informational; all worlds remain available.
@@ -97,6 +97,9 @@ keep progress. A malformed save stops loading instead of overwriting it; a
 write failure is shown in the game. Keep learner data private.
 
 ## Structure and limitations
+
+See [CURRICULUM_AUDIT.md](./CURRICULUM_AUDIT.md) for the current coverage
+inventory and explicit gaps.
 
 * `reading_adventure.py` contains the mode and question state machine.
 * `game_ui.py` contains Pygame rendering and input.

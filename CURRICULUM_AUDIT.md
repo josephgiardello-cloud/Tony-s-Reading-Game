@@ -1,0 +1,56 @@
+# Curriculum coverage audit
+
+Audit date: 2026-12-16
+
+This is an inventory of the current in-repository lesson data, not a standards
+certification. The RF identifiers organize lessons; they do not establish that
+every part of a standard is taught or assessed. “Present” means there are
+explicit practice items. “Partial” means coverage is introductory, limited in
+volume, or missing important subskills. “Not present” means no dedicated
+activity was found in the grade modules.
+
+## Current inventory
+
+Each lesson contains five questions. The question-kind counts below were
+computed from `curriculum/*.py`.
+
+| Grade | Lessons | Questions | Choice | Typed spelling | Rhyme | Sound boxes |
+|---|---:|---:|---:|---:|---:|---:|
+| K | 15 | 75 | 53 | 15 | 2 | 5 |
+| 1 | 15 | 75 | 51 | 19 | 0 | 5 |
+| 2 | 14 | 70 | 56 | 14 | 0 | 0 |
+| 3 | 14 | 70 | 65 | 5 | 0 | 0 |
+| **Total** | **58** | **290** | **225** | **53** | **2** | **10** |
+
+The grade-banded starter word lists contain 13 K, 14 Grade 1, 15 Grade 2, and
+12 Grade 3 words. They are used in recognition questions; they are not complete
+Dolch or Fry lists. The reviewed pronunciation bank is deliberately separate
+and rejects unreviewed words rather than assigning them guessed pronunciations.
+
+## Coverage and gaps
+
+| Area | Current coverage | Honest gap |
+|---|---|---|
+| Phonological awareness | K has rhyme, syllable, onset-rime, sound isolation, blending, manipulation, and sound-box practice. Grade 1 has segmentation and sound changes. | Mostly K–1 and introductory. There is little progression evidence beyond the current fixed items, and later-grade phoneme manipulation is not a dedicated strand. |
+| Phonics scope and sequence | All grades practice selected letter patterns. Grade 1 includes blends, digraphs, silent-e, vowel teams, inflections, and two-syllable words; Grades 2–3 add r-controlled vowels, complex teams, syllable patterns, affixes, and Latin-derived suffixes. | This is a selected starter scope, not every correspondence or spelling pattern. Pattern coverage and reviewed-word volume are uneven; the word bank is not a pronunciation dictionary. |
+| Encoding and spelling | Typed spelling is present in all grades, with sound-by-sound prompts, tile building, and reviewed-target feedback. | Not every taught pattern has systematic dictation, sorting, and spelling practice. Grade 3 has one five-item multisyllabic spelling lesson; spelling error analysis is limited to the curated bank. |
+| High-frequency and irregular words | Each grade has a short grade-banded recognition set. Lessons explain that frequent words are not automatically irregular and prompt learners to notice unexpected spelling parts. | The lists are starter selections, not complete research-based lists. Decodable versus irregular word-part analysis is introductory, and cumulative mixed review is limited. |
+| Connected text and fluency | K–1 have short repeated passages; Grades 2–3 have short passage questions, including expression and rereading prompts. | Progress records question answers, not oral-reading miscues or words per minute. There is no speech recording, automated oral accuracy scoring, or timed fluency assessment. Text quantity, genres, and pattern control remain limited. |
+| Print concepts | — | No dedicated sequence for directionality, word boundaries, letters-versus-words, sentence features, or book/print features was found. |
+| Comprehension | Grade 2 includes literal passage questions. Grade 3 adds simple inference and text-evidence questions. | Passages are very short and practice is mostly multiple choice. Vocabulary-in-context, retelling, main idea, and a broader literary/informational text set need development. |
+| Instruction and adaptation | Academy presents a teaching card, two guided questions, and three independent questions. The lesson menu recommends a skill using evidence and mastery. | Recommendations do not change the question set, provide alternate remediation items, or perform diagnostic placement. Guided teaching is brief and largely static. |
+| Assessment and reporting | Attempts, aided status, stars, skill-level weighted mastery, and a readiness indicator are saved and shown to the learner/parent. | The readiness rule is a practice heuristic, not validated assessment. RF labels are organizational tags rather than a verified standards map; oral-reading accuracy is not measured. |
+| Accessibility and delivery | Mouse and keyboard input, interactive spelling tiles and K–1 sound boxes, and opt-in local Windows text-to-speech are present. | Text-to-speech reads written prompts, not verified phoneme models. There is no native screen-reader accessibility tree, touch-specific support, or speech recording. |
+
+## Next coverage priorities
+
+1. Add explicit K–1 print-concept lessons and verify the word-boundary and
+   directionality sequence.
+2. Expand reviewed pronunciations and spelling items per taught pattern without
+   inferring pronunciations for unreviewed words.
+3. Add alternate guided/remediation items and diagnostic placement before
+   claiming adaptive instruction.
+4. Provide an adult-supported way to record oral-reading accuracy if that
+   metric is added; keep it distinct from comprehension accuracy.
+5. Add more controlled literary and informational passages, then audit their
+   vocabulary and phonics patterns against the taught scope.
