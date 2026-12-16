@@ -1,0 +1,20 @@
+GRADE = "1"
+NAME = "Blend Bay"
+DESCRIPTION = "Sail with Tony and blend sounds into words!"
+LESSONS = (
+    ("Consonant blends", "RF.1.3b", "In a blend, say each consonant sound: /s/ /t/ in stop.", (
+        ("Blend /s/ /t/ /o/ /p/.", ("stop", "shop", "step"), "stop", "Say /s/ and /t/, then /op/.", ("s", "t", "o", "p")),
+        ("Which word starts with /f/ /l/?", ("flag", "frog", "dog"), "flag", "Look for f and l together.", ("f", "l", "a", "g")),
+        ("Choose the spelling for /c/ /l/ /a/ /p/.", ("clap", "cap", "clip"), "clap", "The first two letters are c and l.", ("c", "l", "a", "p")),
+    )),
+    ("Silent e", "RF.1.3c", "A final silent e can make the earlier vowel say its long sound: cap becomes cape.", (
+        ("Which word has a long a?", ("cap", "cake", "cat"), "cake", "Look for a final silent e.", ("c", "a", "k", "e")),
+        ("Add silent e to hop. What word?", ("hope", "home", "hot"), "hope", "Keep h-o-p and add e.", ("h", "o", "p", "e")),
+        ("Which word has a long i?", ("pin", "pig", "pine"), "pine", "The e at the end is silent.", ("p", "i", "n", "e")),
+    )),
+    ("Sight words", "RF.1.3g", "Some common words have unexpected spellings. Practice reading said, they, and come.", (
+        ("Find the word said.", ("sad", "said", "seed"), "said", "Look for s-a-i-d."),
+        ("Find the word they.", ("then", "they", "them"), "they", "It ends with e-y."),
+        ("Find the word come.", ("come", "came", "comb"), "come", "It ends with o-m-e."),
+    )),
+)
