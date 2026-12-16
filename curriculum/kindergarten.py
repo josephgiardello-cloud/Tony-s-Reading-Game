@@ -100,4 +100,11 @@ LESSONS = (
         ("In 'you and me,' which word joins the other words?", ("and", "is", "like"), "and", "Notice the word that connects the phrase."),
         ("Find the word see.", ("see", "like", "a"), "see", "Look carefully at the whole word."),
     )),
+    ("Read short passages", "RF.K.4", "Read each short passage twice: first to read the words, then again with a grown-up listening. Tell what happened. The game checks your answers, not spoken-word accuracy.", (
+        ("What did the cat do?", ("sat", "hop", "dog"), "sat", "Read the first passage again.", (), "The cat sat. A dog sat."),
+        ("Which animal is named first?", ("cat", "dog", "hen"), "cat", "Look at the first sentence.", (), "The cat sat. A dog sat."),
+        ("Which animal is named in the second sentence?", ("dog", "cat", "pig"), "dog", "Look at the second sentence.", (), "The cat sat. A dog sat."),
+        ("Which animals sit in the second passage?", ("hen and pig", "cat and dog", "dog and hen"), "hen and pig", "Read the second passage again.", (), "A hen and a pig sit."),
+        ("What are the hen and pig doing?", ("They sit", "They run", "They hop"), "They sit", "Find what the animals do.", (), "A hen and a pig sit."),
+    )),
 )

@@ -26,8 +26,8 @@ choose an answer. In Story, answer five questions to finish an adventure; earn
 one star for each correct first answer without a hint. Your best score for each
 lesson is saved. In Academy, read the teaching card, answer two guided
 questions, then try three independent questions. Lessons can be replayed in
-any order. Kindergarten has fourteen lessons, Grade 1 has fifteen, Grade 2 has
-fourteen, and Grade 3 has fourteen. Every lesson has five varied practice
+any order. Kindergarten has fifteen lessons, Grade 1 has fifteen, Grade 2 has
+fifteen, and Grade 3 has fourteen. Every lesson has five varied practice
 items; use Next and Previous to browse them.
 Set a local nickname and grade using the reader profile button on the home
 screen. The grade is informational; all worlds remain available.
@@ -63,6 +63,9 @@ choose one sound tile per box, in order. K rhyme-production items accept
 reviewed words typed by the learner; a grown-up can help enter an orally
 produced rhyme. Vowel-team items also ask learners to sort words into spelling
 groups. Tiles shown with multiple-choice hints remain visual aids.
+Passage lessons reuse the same short text across questions; reread it aloud
+with a grown-up when available. Progress records answer accuracy, not spoken
+reading miscues or words per minute, and the game does not record speech.
 
 Progress includes correct and incorrect attempts, separately for aided and
 unaided work. Guided answers, hinted answers, tile use, read-aloud/focus speech

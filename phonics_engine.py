@@ -36,7 +36,7 @@ SIGHT_WORDS = {
 # variants; other codes are keys in SOUNDS. No pronunciation is inferred.
 _REVIEWED = {
     "cvc": {
-        "cat": "c a t", "dog": "d o g", "map": "m a p", "sun": "s u n",
+        "cat": "c a t", "sat": "s a t", "dog": "d o g", "map": "m a p", "sun": "s u n",
         "bed": "b e d", "pig": "p i g", "hen": "h e n", "top": "t o p",
         "hat": "h a t", "pan": "p a n", "red": "r e d", "net": "n e t",
         "sit": "s i t", "pin": "p i n", "hot": "h o t", "pot": "p o t",

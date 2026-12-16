@@ -58,12 +58,12 @@ LESSONS = (
         ("Type /f/ /i/ /n/ using short i, as in igloo.", (), "fin", "Say each sound in order.", (), "", "spelling"),
         ("Type /b/ /e/ /d/ using short e, as in egg.", (), "bed", "Listen for the middle sound.", (), "", "spelling"),
     )),
-    ("Read beginning blends", "RF.1.3b", "In a beginning blend, keep both consonant sounds: /b/ /r/ in brag.", (
-        ("Which word starts with /b/ /r/?", ("brag", "bag", "bug"), "brag", "Say both consonant sounds at the start."),
-        ("Which word starts with /c/ /r/?", ("crab", "cab", "cub"), "crab", "Listen for two beginning sounds."),
-        ("Type /s/ /l/ /e/ /d/ using short e.", (), "sled", "Keep s and l as two sounds.", (), "", "spelling"),
-        ("Which word starts with /t/ /w/?", ("twin", "tin", "ten"), "twin", "Keep both beginning sounds."),
-        ("Type /d/ /r/ /u/ /m/ using short u.", (), "drum", "Say each consonant and vowel sound.", (), "", "spelling"),
+    ("Read beginning blends", "RF.1.3b", "Read the passage aloud twice. On the second reading, a grown-up can listen while you notice each beginning blend.", (
+        ("Which word starts with /fr/?", ("frog", "grab", "flag"), "frog", "Keep both consonant sounds in the blend.", (), "The frog can grab a red flag. A crab can swim."),
+        ("Which word starts with /gr/?", ("grab", "frog", "crab"), "grab", "Keep both consonant sounds in the blend.", (), "The frog can grab a red flag. A crab can swim."),
+        ("Which word starts with /fl/?", ("flag", "swim", "frog"), "flag", "Keep both consonant sounds in the blend.", (), "The frog can grab a red flag. A crab can swim."),
+        ("Which word starts with /cr/?", ("crab", "flag", "grab"), "crab", "Keep both consonant sounds in the blend.", (), "The frog can grab a red flag. A crab can swim."),
+        ("Which word starts with /sw/?", ("swim", "frog", "flag"), "swim", "Keep both consonant sounds in the blend.", (), "The frog can grab a red flag. A crab can swim."),
     )),
     ("Read digraph words", "RF.1.3a", "Read the whole word while keeping the two-letter digraph together as one sound.", (
         ("Which word begins with /ch/?", ("chest", "best", "nest"), "chest", "The first two letters spell one sound."),

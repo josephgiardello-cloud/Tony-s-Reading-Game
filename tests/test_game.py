@@ -52,6 +52,7 @@ class PhonicsTests(unittest.TestCase):
     def test_expanded_reviewed_pronunciations(self):
         examples = {
             "cat": ["k", "short a", "t"],
+            "sat": ["s", "short a", "t"],
             "frog": ["f", "r", "short o", "g"],
             "lamp": ["l", "short a", "m", "p"],
             "nose": ["n", "long o", "z"],
@@ -189,6 +190,22 @@ class GameTests(unittest.TestCase):
             used_words = set(re.findall(r"[a-z]+", content))
             self.assertTrue(set(word.lower() for word in SIGHT_WORDS[world.grade])
                             <= used_words)
+
+    def test_fluency_lessons_reuse_connected_text(self):
+        lesson_titles = {
+            "K": "Read short passages",
+            "1": "Read beginning blends",
+            "2": "Read a small story",
+            "3": "Read with expression",
+        }
+        for world in WORLDS:
+            lesson = next(lesson for lesson in world.lessons
+                          if lesson.title == lesson_titles[world.grade])
+            passages = [question.passage for question in lesson.questions
+                        if question.passage]
+            self.assertTrue(passages)
+            self.assertGreaterEqual(
+                max(passages.count(passage) for passage in set(passages)), 2)
 
     def test_every_lesson_completes_in_both_modes(self):
         profile = LearnerProfile()
