@@ -33,7 +33,7 @@ def load_profile(path: Path | None = None) -> LearnerProfile:
             if any(type(values[k]) is not int or values[k] < 0 for k in fields):
                 raise ValueError("Invalid evidence counts")
             parsed[skill] = SkillEvidence(**values)
-        if any(not isinstance(k, str) or type(v) is not int or not 0 <= v <= 3
+        if any(not isinstance(k, str) or type(v) is not int or not 0 <= v <= 5
                for k, v in stars.items()):
             raise ValueError("Invalid stars")
         if data["version"] == 1:

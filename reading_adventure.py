@@ -2,7 +2,8 @@
 from dataclasses import dataclass
 from curriculum import Lesson, Question, WORLDS
 from learning import LearnerProfile
-from phonics_engine import WORD_BANK, check_spelling, segment_graphemes
+from phonics_engine import (WORD_BANK, check_rhyme, check_segmentation,
+                            check_spelling, phonemes, segment_graphemes)
 
 
 @dataclass
@@ -34,7 +35,7 @@ class Activity:
             return "Story adventure"
         if self.stage == "teaching":
             return "Teaching"
-        return "Guided" if self.index == 0 else "Independent"
+        return "Guided" if self.index < 2 else "Independent"
 
     def begin(self) -> None:
         if self.stage != "teaching":
@@ -67,6 +68,10 @@ class Activity:
             if not answer.strip() or not answer.strip().isascii() or not answer.strip().isalpha():
                 raise ValueError("Type a word using letters before checking.")
             correct, feedback = check_spelling(answer, question.answer)
+        elif question.kind == "segmenting":
+            correct, feedback = check_segmentation(answer, question.answer)
+        elif question.kind == "rhyme":
+            correct, feedback = check_rhyme(answer, question.answer)
         else:
             raise ValueError(f"Unknown question kind: {question.kind}")
         # Repeated attempts are supported, but not independent evidence.
@@ -79,6 +84,11 @@ class Activity:
             if question.kind == "spelling" and any(question.answer in words for words in WORD_BANK.values()):
                 parts = " | ".join(segment_graphemes(question.answer))
                 self.feedback += f" Spelling parts: {parts}"
+            elif question.kind == "segmenting":
+                parts = " | ".join(f"/{sound}/" for sound in phonemes(question.answer))
+                self.feedback += f" Sound boxes: {parts}"
+            elif question.kind == "rhyme":
+                self.feedback += f" {feedback}"
             self.stage = "feedback"
         else:
             self.attempted = True
@@ -95,7 +105,7 @@ class Activity:
             return
         self.index += 1
         self.stage = "question"
-        self.aided = False
+        self.aided = self.mode == "academy" and self.index < 2
         self.attempted = False
         self.feedback = ""
 

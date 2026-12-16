@@ -5,8 +5,9 @@ from pathlib import Path
 
 from curriculum import WORLDS
 from learning import LearnerProfile
-from phonics_engine import (WORD_BANK, blend, check_spelling, generate_word,
-                            phonemes, possible_phonemes, segment_graphemes)
+from phonics_engine import (WORD_BANK, blend, check_rhyme, check_segmentation,
+                            check_spelling, generate_word, phonemes,
+                            possible_phonemes, rhyming_words, segment_graphemes)
 from reading_adventure import make_activity
 from storage import load_profile, save_profile
 
@@ -58,6 +59,9 @@ class PhonicsTests(unittest.TestCase):
             "seed": ["s", "long e", "d"],
             "boat": ["b", "long o", "t"],
             "snow": ["s", "n", "long o"],
+            "cent": ["s", "short e", "n", "t"],
+            "cow": ["k", "ow"],
+            "coin": ["k", "oy", "n"],
         }
         for word, sounds in examples.items():
             with self.subTest(word=word):
@@ -70,12 +74,13 @@ class PhonicsTests(unittest.TestCase):
             self.assertEqual("".join(segment_graphemes(word)), word)
 
     def test_spelling_feedback_identifies_error_without_revealing_word(self):
-        for answer, clue in (("ct", "missing"), ("caat", "extra"), ("cap", "position")):
+        for answer, clue in (("ct", "missing"), ("caat", "extra"), ("caz", "position")):
             correct, feedback = check_spelling(answer, "cat")
             self.assertFalse(correct)
             self.assertIn(clue, feedback)
             self.assertNotIn("cat", feedback)
             self.assertIn("Correct spelling parts: c | a | t.", feedback)
+        self.assertIn("Sound 3", check_spelling("cap", "cat")[1])
 
     def test_sound_feedback_only_uses_reviewed_words(self):
         correct, message = check_spelling("pan", "pin")
@@ -85,6 +90,22 @@ class PhonicsTests(unittest.TestCase):
         self.assertIn("short i", message)
         self.assertNotIn("Sound", check_spelling("pon", "pin")[1])
         self.assertNotIn("Sound", check_spelling("pan", "sand")[1])
+
+    def test_sound_segmentation_checks_order_and_box_count(self):
+        self.assertTrue(check_segmentation("K | short a | T", "cat")[0])
+        correct, message = check_segmentation("k | t | short a", "cat")
+        self.assertFalse(correct)
+        self.assertIn("Box 2", message)
+        self.assertIn("short a", message)
+        correct, message = check_segmentation("k | short a", "cat")
+        self.assertFalse(correct)
+        self.assertIn("3 sounds", message)
+
+    def test_rhyme_production_uses_only_reviewed_words(self):
+        self.assertTrue(check_rhyme("pen", "hen")[0])
+        self.assertIn("not in the reviewed set", check_rhyme("bread", "hen")[1])
+        self.assertFalse(check_rhyme("hen", "hen")[0])
+        self.assertTrue(rhyming_words("map"))
 
 
 class GameTests(unittest.TestCase):
@@ -101,17 +122,26 @@ class GameTests(unittest.TestCase):
     def test_curriculum_question_integrity(self):
         for world in WORLDS:
             self.assertGreaterEqual(len(world.lessons), 10)
-            self.assertLessEqual(len(world.lessons), 12)
+            self.assertLessEqual(len(world.lessons), 15)
             for lesson in world.lessons:
-                self.assertEqual(len(lesson.questions), 3)
+                self.assertEqual(len(lesson.questions), 5)
                 for question in lesson.questions:
                     if question.kind == "choice":
                         self.assertIn(question.answer, question.choices)
                         self.assertEqual(len(set(question.choices)), len(question.choices))
-                    else:
+                    elif question.kind == "spelling":
                         self.assertEqual(question.kind, "spelling")
                         self.assertFalse(question.choices)
                         self.assertTrue(phonemes(question.answer))
+                    elif question.kind == "segmenting":
+                        self.assertEqual(question.kind, "segmenting")
+                        self.assertFalse(question.choices)
+                        self.assertTrue(question.tiles)
+                        self.assertTrue(phonemes(question.answer))
+                    else:
+                        self.assertEqual(question.kind, "rhyme")
+                        self.assertFalse(question.choices)
+                        self.assertTrue(rhyming_words(question.answer))
                     self.assertEqual(question.skill, lesson.skill)
 
     def test_every_lesson_completes_in_both_modes(self):
@@ -125,14 +155,20 @@ class GameTests(unittest.TestCase):
                             self.assertEqual(activity.stage_name, "Teaching")
                             activity.begin()
                             self.assertEqual(activity.stage_name, "Guided")
-                        for index in range(3):
-                            if mode == "academy" and index:
-                                self.assertEqual(activity.stage_name, "Independent")
-                            self.assertTrue(activity.answer(activity.question.answer))
+                        for index in range(len(lesson.questions)):
+                            if mode == "academy":
+                                expected = "Guided" if index < 2 else "Independent"
+                                self.assertEqual(activity.stage_name, expected)
+                            answer = activity.question.answer
+                            if activity.question.kind == "segmenting":
+                                answer = " | ".join(phonemes(answer))
+                            elif activity.question.kind == "rhyme":
+                                answer = rhyming_words(answer)[0]
+                            self.assertTrue(activity.answer(answer))
                             activity.advance()
                         self.assertEqual(activity.stage, "complete")
                         if mode == "story":
-                            self.assertEqual(profile.stars[f"{world.grade}:{lesson_index}"], 3)
+                            self.assertEqual(profile.stars[f"{world.grade}:{lesson_index}"], 5)
 
     def test_story_evidence_stars_and_retry(self):
         profile = LearnerProfile()
@@ -146,12 +182,15 @@ class GameTests(unittest.TestCase):
         a.advance()
         a.answer(a.question.answer)
         a.advance()
+        for _ in range(2):
+            a.answer(a.question.answer)
+            a.advance()
         self.assertEqual(a.stage, "complete")
-        self.assertEqual(profile.stars["K:0"], 1)
+        self.assertEqual(profile.stars["K:0"], 3)
         evidence = profile.evidence[a.lesson.skill]
         self.assertEqual((evidence.correct, evidence.incorrect,
-                          evidence.aided_correct, evidence.aided_incorrect), (1, 1, 2, 0))
-        self.assertAlmostEqual(evidence.mastery, 2 / 3)
+                          evidence.aided_correct, evidence.aided_incorrect), (3, 1, 2, 0))
+        self.assertAlmostEqual(evidence.mastery, 0.8)
 
     def test_academy_guided_independent_and_no_story_stars(self):
         profile = LearnerProfile()
@@ -161,12 +200,16 @@ class GameTests(unittest.TestCase):
         self.assertEqual(a.stage_name, "Guided")
         a.answer(a.question.answer)
         a.advance()
+        self.assertEqual(a.stage_name, "Guided")
+        self.assertTrue(a.aided)
+        a.answer(a.question.answer)
+        a.advance()
         self.assertEqual(a.stage_name, "Independent")
-        for _ in range(2):
+        for _ in range(3):
             a.answer(a.question.answer)
             a.advance()
         evidence = profile.evidence[a.lesson.skill]
-        self.assertEqual((evidence.aided_correct, evidence.correct), (1, 2))
+        self.assertEqual((evidence.aided_correct, evidence.correct), (2, 3))
         self.assertEqual(profile.stars, {})
 
     def test_save_round_trip_and_corruption(self):

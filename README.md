@@ -22,13 +22,13 @@ require an internet connection.
 ## How to play
 
 Choose Story or Academy, a grade world, then a lesson. Read the prompt and
-choose an answer. In Story, answer the three questions to finish an adventure;
-earn one star for each correct first answer without a hint. Your best score
-for each lesson is saved. In Academy, read the teaching card, answer one guided
-question, then two independent questions. Lessons can be replayed in any order.
-Each grade has ten starter lessons that move from foundational sound and word
-patterns toward decoding, spelling, and comprehension; use Next and Previous
-to browse them.
+choose an answer. In Story, answer five questions to finish an adventure; earn
+one star for each correct first answer without a hint. Your best score for each
+lesson is saved. In Academy, read the teaching card, answer two guided
+questions, then try three independent questions. Lessons can be replayed in
+any order. Kindergarten has fourteen lessons, Grade 1 has fifteen, Grade 2 has
+thirteen, and Grade 3 has twelve. Every lesson has five varied practice items;
+use Next and Previous to browse them.
 Set a local nickname and grade using the reader profile button on the home
 screen. The grade is informational; all worlds remain available.
 
@@ -55,9 +55,12 @@ For spelling questions, choose **Use tiles** and click letters to build a word
 in the boxes. Tab or use arrow keys and Enter to choose tiles, and Backspace or
 **Undo tile** to undo. Tab to **Check answer** to submit. **Type instead**
 returns to typing; clear a typed word before switching to tiles. Opening the
-tile bank counts as help, even if you switch back to typing. Tiles are letter
-boxes rather than phoneme boxes; digraphs and silent letters can make those
-counts different. Tiles shown with multiple-choice hints remain visual aids.
+tile bank counts as help, even if you switch back to typing. These are letter
+boxes; digraphs and silent letters can make their count differ from the sound
+count. K–1 sound-segmentation lessons use interactive phoneme boxes instead:
+choose one sound tile per box, in order. K rhyme-production items accept
+reviewed words typed by the learner; a grown-up can help enter an orally
+produced rhyme. Tiles shown with multiple-choice hints remain visual aids.
 
 Progress includes correct and incorrect attempts, separately for aided and
 unaided work. Guided answers, hinted answers, tile use, read-aloud/focus speech
@@ -92,8 +95,8 @@ write failure is shown in the game. Keep learner data private.
 * `visuals.py` loads world artwork and provides drawn fallbacks; the UI caches it.
 * `assets/` contains the world backgrounds, companions, and interface font.
 * `voice.py` provides optional Windows-local text-to-speech.
-* `phonics_engine.py` contains segmentation, reviewed sound labels, blending,
-  spelling feedback, curated word generators and sight-word lists.
+* `phonics_engine.py` contains reviewed phoneme labels, sound and spelling
+  checks, curated word generators, rhyming checks and sight-word lists.
 * `learning.py` and `storage.py` manage evidence and local persistence.
 * `curriculum/` contains the grade-specific lesson data.
 * `tests/` contains focused engine, progression and storage tests.

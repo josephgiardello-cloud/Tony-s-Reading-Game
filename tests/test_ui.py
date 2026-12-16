@@ -131,6 +131,67 @@ class UISmokeTests(unittest.TestCase):
         finally:
             pygame.quit()
 
+    def test_interactive_sound_boxes_with_mouse_and_keyboard(self):
+        pygame.init()
+        try:
+            ui = ReadingUI(pygame.display.set_mode((WIDTH, HEIGHT)), LearnerProfile())
+            with patch("game_ui.save_profile"):
+                ui.choose_world(0)
+                ui.start_lesson(10)
+
+                def click(label):
+                    ui.render()
+                    rect = next(rect for rect, _, text, _ in ui.buttons if text == label)
+                    ui.handle(pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1,
+                                                 pos=rect.center))
+
+                def press(label):
+                    ui.render()
+                    ui.selected = next(i for i, button in enumerate(ui.buttons)
+                                       if button[2] == label)
+                    ui.handle(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_RETURN,
+                                                 unicode=""))
+
+                click("short a")
+                click("t")
+                self.assertEqual(ui.typed_answer, "short a | t")
+                click("Check sounds")
+                self.assertEqual(ui.activity.stage, "feedback")
+                self.assertIn("/short a/ | /t/", ui.activity.feedback)
+                click("Continue")
+
+                press("short u")
+                press("t")
+                ui.handle(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_BACKSPACE,
+                                             unicode=""))
+                press("p")
+                self.assertEqual(ui.typed_answer, "short u | p")
+                press("Check sounds")
+                self.assertEqual(ui.activity.stage, "feedback")
+        finally:
+            pygame.quit()
+
+    def test_rhyme_production_accepts_a_reviewed_word_by_keyboard(self):
+        pygame.init()
+        try:
+            ui = ReadingUI(pygame.display.set_mode((WIDTH, HEIGHT)), LearnerProfile())
+            with patch("game_ui.save_profile"):
+                ui.choose_world(0)
+                ui.start_lesson(4)
+                for _ in range(3):
+                    ui.answer(ui.activity.question.answer)
+                    ui.advance()
+                ui.render()
+                for char in "pen":
+                    ui.handle(pygame.event.Event(pygame.KEYDOWN, key=ord(char),
+                                                 unicode=char))
+                ui.handle(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_RETURN,
+                                             unicode=""))
+                self.assertEqual(ui.activity.stage, "feedback")
+                self.assertIn("pen rhymes with hen", ui.activity.feedback)
+        finally:
+            pygame.quit()
+
     def test_tile_building_with_mouse_and_keyboard_persists_aided_results(self):
         pygame.init()
         try:
@@ -147,7 +208,7 @@ class UISmokeTests(unittest.TestCase):
                     ui.choose_mode("story")
                     ui.choose_world(2)
                     ui.start_lesson(7)
-                    for target in ("rain", "seed", "boat"):
+                    for target in ("rain", "seed", "boat", "paint", "sleep"):
                         click("Use tiles")
                         self.assertTrue(ui.activity.aided)
                         for letter in target:
@@ -163,7 +224,7 @@ class UISmokeTests(unittest.TestCase):
                     saved = load_profile(path)
                     self.assertEqual(ui.activity.stage, "complete")
                     self.assertEqual(saved.stars["2:7"], 0)
-                    self.assertEqual(saved.evidence["RF.2.3b"].aided_correct, 3)
+                    self.assertEqual(saved.evidence["RF.2.3b"].aided_correct, 5)
         finally:
             pygame.quit()
 
@@ -320,21 +381,30 @@ class UISmokeTests(unittest.TestCase):
                 with patch("game_ui.save_profile", side_effect=lambda p: save_profile(p, path)):
                     ui = ReadingUI(pygame.display.set_mode((WIDTH, HEIGHT)), LearnerProfile())
 
-                    def key(keycode):
+                    def key(keycode, char=""):
                         ui.render()
-                        ui.handle(pygame.event.Event(pygame.KEYDOWN, key=keycode))
+                        ui.handle(pygame.event.Event(pygame.KEYDOWN, key=keycode, unicode=char))
+
+                    def answer_current():
+                        question = ui.activity.question
+                        if question.kind == "spelling":
+                            for char in question.answer:
+                                key(ord(char), char)
+                            key(pygame.K_RETURN)
+                        else:
+                            index = question.choices.index(question.answer)
+                            key(pygame.K_1 + index)
 
                     key(pygame.K_RETURN)
                     self.assertEqual(ui.page, "worlds")
                     key(pygame.K_RETURN)
                     self.assertEqual(ui.page, "lessons")
                     key(pygame.K_RETURN)
-                    for _ in range(3):
-                        index = ui.activity.question.choices.index(ui.activity.question.answer)
-                        key(pygame.K_1 + index)
+                    for _ in range(len(ui.activity.lesson.questions)):
+                        answer_current()
                         self.assertEqual(ui.activity.stage, "feedback")
                         key(pygame.K_RETURN)
-                    self.assertEqual(load_profile(path).stars["K:0"], 3)
+                    self.assertEqual(load_profile(path).stars["K:0"], 5)
                     key(pygame.K_RETURN)
                     self.assertEqual(ui.page, "lessons")
 
@@ -343,12 +413,11 @@ class UISmokeTests(unittest.TestCase):
                     ui.start_lesson(0)
                     key(pygame.K_RETURN)
                     self.assertEqual(ui.activity.stage_name, "Guided")
-                    for _ in range(3):
-                        index = ui.activity.question.choices.index(ui.activity.question.answer)
-                        key(pygame.K_1 + index)
+                    for _ in range(len(ui.activity.lesson.questions)):
+                        answer_current()
                         key(pygame.K_RETURN)
                     self.assertEqual(ui.activity.stage, "complete")
-                    self.assertEqual(load_profile(path).evidence["RF.1.3b"].aided_correct, 1)
+                    self.assertEqual(load_profile(path).evidence["RF.1.3b"].aided_correct, 2)
         finally:
             pygame.quit()
 

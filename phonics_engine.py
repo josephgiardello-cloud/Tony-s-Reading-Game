@@ -32,8 +32,8 @@ SIGHT_WORDS = {
     "2": ("because", "could", "would", "again", "their", "should", "there", "what", "when", "where", "who", "why", "which", "about", "many"),
     "3": ("enough", "through", "thought", "always", "sometimes", "though", "finally", "together", "important", "different", "question", "answer"),
 }
-# Each entry is individually reviewed. Uppercase vowels denote long sounds;
-# other codes are keys in SOUNDS. No pronunciation is inferred for new words.
+# Each entry is individually reviewed. Uppercase codes mark reviewed sound
+# variants; other codes are keys in SOUNDS. No pronunciation is inferred.
 _REVIEWED = {
     "cvc": {
         "cat": "c a t", "dog": "d o g", "map": "m a p", "sun": "s u n",
@@ -43,6 +43,8 @@ _REVIEWED = {
         "cup": "c u p", "bug": "b u g", "mud": "m u d", "fin": "f i n",
         "jam": "j a m", "van": "v a n", "log": "l o g", "kid": "k i d",
         "box": "b o x",
+        "run": "r u n", "fun": "f u n", "big": "b i g", "hop": "h o p",
+        "pen": "p e n", "cap": "c a p",
     },
     "ccvc": {
         "stop": "s t o p", "flag": "f l a g", "frog": "f r o g",
@@ -61,6 +63,16 @@ _REVIEWED = {
         "lamp": "l a m p", "camp": "c a m p", "belt": "b e l t",
         "must": "m u s t", "pond": "p o n d", "fast": "f a s t",
         "wind": "w i n d",
+    },
+    "short_word": {
+        "at": "a t", "up": "u p",
+    },
+    "ccvcc": {
+        "plant": "p l a n t", "crisp": "c r i s p",
+    },
+    "letter_patterns": {
+        "cent": "s e n t", "gem": "j e m", "quit": "qu i t",
+        "yet": "y e t", "fly": "f l I",
     },
     "silent_e": {
         "cake": "c A k", "cape": "c A p", "home": "h O m", "hope": "h O p",
@@ -88,9 +100,12 @@ _REVIEWED = {
         "team": "t E m", "leaf": "l E f", "boat": "b O t",
         "road": "r O d", "goat": "g O t", "snow": "s n O",
         "light": "l I t", "night": "n I t", "bright": "b r I t",
+        "tight": "t I t",
         "paint": "p A n t", "chain": "ch A n", "stay": "s t A",
         "sleep": "s l E p", "beach": "b E ch", "coast": "c O s t",
-        "grow": "g r O",
+        "grow": "g r O", "cow": "c OW", "cloud": "c l ou d",
+        "house": "h ou s", "coin": "c oi n", "boy": "b oy",
+        "boil": "b oi l",
     },
     "r_controlled": {
         "car": "c ar", "park": "p ar k", "farm": "f ar m",
@@ -101,7 +116,7 @@ _REVIEWED = {
 }
 WORD_BANK = {pattern: tuple(words) for pattern, words in _REVIEWED.items()}
 _SOUND_CODES = {**SOUNDS, "A": "long a", "E": "long e", "I": "long i",
-                "O": "long o", "U": "long u"}
+                "O": "long o", "U": "long u", "OW": "ow"}
 
 
 def possible_phonemes(grapheme: str) -> tuple[str, ...]:
@@ -170,6 +185,43 @@ def check_spelling(answer: str, target: str) -> tuple[bool, str]:
             return False, _add_spelling_parts(
                 f"There is an extra letter near position {start + 1}.", target)
     raise ValueError("Could not compare spellings")
+
+
+def check_segmentation(answer: str, target: str) -> tuple[bool, str]:
+    expected = phonemes(target)
+    received = [part.strip().lower() for part in answer.split("|") if part.strip()]
+    if received == expected:
+        return True, "You found each sound."
+    if len(received) != len(expected):
+        return False, f"This word has {len(expected)} sounds. Use one sound in each box."
+    position = next(i for i, (got, wanted) in enumerate(zip(received, expected), 1)
+                    if got != wanted)
+    return False, f"Box {position}: listen for /{expected[position - 1]}/."
+
+
+def rhyming_words(target: str) -> tuple[str, ...]:
+    expected = phonemes(target)
+    if len(expected) < 2:
+        return ()
+    ending = tuple(expected[-2:])
+    return tuple(sorted(
+        word for words in WORD_BANK.values() for word in words
+        if word != target and tuple(phonemes(word)[-2:]) == ending
+    ))
+
+
+def check_rhyme(answer: str, target: str) -> tuple[bool, str]:
+    answer, target = answer.strip().lower(), target.strip().lower()
+    if not answer:
+        return False, "Say or type another word that rhymes."
+    expected_words = rhyming_words(target)
+    try:
+        phonemes(answer)
+    except ValueError:
+        return False, "That word is not in the reviewed set yet. Try another word."
+    if answer in expected_words:
+        return True, f"{answer} rhymes with {target}."
+    return False, "Try another reviewed word with the same vowel and ending sounds."
 
 
 def _add_spelling_parts(message: str, target: str) -> str:

@@ -2,6 +2,7 @@
 import pygame
 
 from curriculum import WORLDS
+from phonics_engine import phonemes
 from reading_adventure import make_activity
 from storage import load_profile, save_profile
 from voice import LocalVoice
@@ -165,10 +166,17 @@ class ReadingUI:
         self.selected = 0
         self.show_hint = False
         self.notice = ""
+        self.prepare_question_input()
+
+    def prepare_question_input(self):
         self.typed_answer = ""
-        self.tile_mode = False
-        self.tile_choices = ()
         self.tile_used = []
+        self.tile_choices = ()
+        self.tile_mode = False
+        if (self.activity.stage == "question" and
+                self.activity.question.kind == "segmenting"):
+            self.tile_choices = self.activity.question.tiles
+            self.tile_mode = True
 
     def back(self):
         self.voice.stop()
@@ -183,6 +191,7 @@ class ReadingUI:
 
     def begin(self):
         self.activity.begin()
+        self.prepare_question_input()
         self.show_hint = True
         self.selected = 0
 
@@ -248,6 +257,10 @@ class ReadingUI:
         entry = ""
         if q.kind == "spelling":
             entry = " Your letters: " + (" ".join(self.typed_answer) if self.typed_answer else "empty") + "."
+        elif q.kind == "segmenting":
+            entry = " Your sound boxes: " + (self.typed_answer or "empty") + "."
+        elif q.kind == "rhyme":
+            entry = " Your rhyme: " + (self.typed_answer or "empty") + "."
         return f"{q.passage} {q.prompt} {options}{hint}{entry}"
 
     def speaker(self):
@@ -284,15 +297,24 @@ class ReadingUI:
 
     def add_tile(self, index):
         if index not in self.tile_used:
+            if (self.activity.question.kind == "segmenting" and
+                    len(self.tile_used) >= len(phonemes(self.activity.question.answer))):
+                return
             self.tile_used.append(index)
-            self.typed_answer += self.tile_choices[index]
+            if self.activity.question.kind == "segmenting":
+                self.typed_answer = " | ".join(self.tile_choices[i] for i in self.tile_used)
+            else:
+                self.typed_answer += self.tile_choices[index]
             self.notice = ""
             self.selected = 0
 
     def undo_tile(self):
         if self.tile_used:
             self.tile_used.pop()
-            self.typed_answer = self.typed_answer[:-1]
+            if self.activity.question.kind == "segmenting":
+                self.typed_answer = " | ".join(self.tile_choices[i] for i in self.tile_used)
+            else:
+                self.typed_answer = self.typed_answer[:-1]
             self.notice = ""
 
     def advance(self):
@@ -301,10 +323,7 @@ class ReadingUI:
         self.show_hint = False
         self.notice = ""
         self.selected = 0
-        self.typed_answer = ""
-        self.tile_mode = False
-        self.tile_choices = ()
-        self.tile_used = []
+        self.prepare_question_input()
         if self.activity.stage == "complete":
             self.persist()
 
@@ -384,7 +403,7 @@ class ReadingUI:
             for row, lesson in enumerate(world.lessons[start:start + LESSONS_PER_PAGE]):
                 i = start + row
                 stars = self.profile.stars.get(f"{world.grade}:{i}", 0)
-                suffix = f"  ({stars}/3 stars)" if self.mode == "story" else ""
+                suffix = f"  ({stars}/5 stars)" if self.mode == "story" else ""
                 self.button(lesson.title + suffix, (70, 205 + row * 76, 600, 60),
                             lambda i=i: self.start_lesson(i))
                 evidence = self.profile.evidence.get(lesson.skill)
@@ -470,7 +489,7 @@ class ReadingUI:
             if q.passage:
                 y = self.wrap(q.passage, 270, y, 755, self.font) + 8
             y = self.wrap(q.prompt, 270, y, 755, self.font) + 10
-            if self.show_hint and q.tiles:
+            if self.show_hint and q.tiles and q.kind != "segmenting":
                 for i, tile in enumerate(q.tiles):
                     box = pygame.Rect(270 + i * 56, y, 48, 45)
                     pygame.draw.rect(self.screen, (221, 240, 251), box, border_radius=7)
@@ -481,8 +500,8 @@ class ReadingUI:
             if self.show_hint:
                 y = self.wrap("Hint: " + q.hint, 270, y, 755, self.small) + 5
             if a.stage == "question":
-                if q.kind == "spelling":
-                    if self.tile_mode:
+                if q.kind in ("spelling", "rhyme"):
+                    if q.kind == "spelling" and self.tile_mode:
                         for i, tile in enumerate(self.tile_choices):
                             rect = (270 + i * 55, 335, 48, 45)
                             if i in self.tile_used:
@@ -501,13 +520,39 @@ class ReadingUI:
                                 self.screen.blit(image, image.get_rect(center=box.center))
                     else:
                         pygame.draw.rect(self.screen, (255, 242, 191), (270, 400, 320, 55), border_radius=8)
-                        self.text(self.typed_answer or "Type your word", 285, 412, self.font)
+                        placeholder = "Type a rhyming word" if q.kind == "rhyme" else "Type your word"
+                        self.text(self.typed_answer or placeholder, 285, 412, self.font)
                     self.button("Check answer", (620, 400, 235, 55), self.submit_typed, GREEN)
+                elif q.kind == "segmenting":
+                    self.text("Choose one sound tile for each box, in order.", 270, 326, self.small)
+                    for i, tile in enumerate(self.tile_choices):
+                        rect = (270 + i * 105, 350, 96, 48)
+                        if i in self.tile_used:
+                            pygame.draw.rect(self.screen, (170, 185, 195), rect, border_radius=10)
+                            image = self.small.render(tile, True, INK)
+                            self.screen.blit(image, image.get_rect(center=pygame.Rect(rect).center))
+                        else:
+                            self.button(tile, rect, lambda i=i: self.add_tile(i),
+                                        TILE_COLORS[i % len(TILE_COLORS)])
+                    sound_count = len(phonemes(q.answer))
+                    box_width, gap = 88, 10
+                    total_width = sound_count * box_width + (sound_count - 1) * gap
+                    start_x = 270 + (755 - total_width) // 2
+                    for i in range(sound_count):
+                        box = pygame.Rect(start_x + i * (box_width + gap), 408,
+                                          box_width, 52)
+                        pygame.draw.rect(self.screen, PALE, box, border_radius=8)
+                        pygame.draw.rect(self.screen, BLUE, box, 2, border_radius=8)
+                        if i < len(self.tile_used):
+                            image = self.small.render(self.tile_choices[self.tile_used[i]],
+                                                      True, INK)
+                            self.screen.blit(image, image.get_rect(center=box.center))
+                    self.button("Check sounds", (270, 465, 235, 52), self.submit_typed, GREEN)
                 else:
                     for i, choice in enumerate(q.choices):
                         self.button(f"{i + 1}. {choice}", (270 + i * 250, 410, 225, 58),
                                     lambda choice=choice: self.answer(choice))
-                hint_label = "Hint" if q.kind == "spelling" else "Hint (H)"
+                hint_label = "Hint" if q.kind in ("spelling", "rhyme") else "Hint (H)"
                 self.button(hint_label, (270, 535, 155, 52), self.hint, GREEN)
                 self.button("Speaker (F2)", (435, 535, 170, 52), self.speaker, GREEN)
                 if q.kind == "spelling":
@@ -515,10 +560,14 @@ class ReadingUI:
                     self.button(label, (615, 535, 170, 52), self.toggle_tiles, GREEN)
                     if self.tile_mode:
                         self.button("Undo tile", (795, 535, 170, 52), self.undo_tile, GREEN)
+                elif q.kind == "segmenting":
+                    self.button("Undo sound", (795, 535, 170, 52), self.undo_tile, GREEN)
             else:
                 self.button("Continue", (270, 535, 200, 52), self.advance, GREEN)
             if self.notice:
-                self.wrap(self.notice, 270, 477, 755, self.small, (35, 103, 70))
+                notice_x = 520 if q.kind == "segmenting" else 270
+                notice_width = 500 if q.kind == "segmenting" else 755
+                self.wrap(self.notice, notice_x, 477, notice_width, self.small, (35, 103, 70))
         self.button("Back", (860, 615, 170, 50), self.back)
 
     def handle(self, event):
@@ -550,7 +599,7 @@ class ReadingUI:
                 elif len(self.profile_name) < 24 and getattr(event, "unicode", "") in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 -'":
                     self.profile_name += getattr(event, "unicode", "")
             elif self.page == "activity" and self.activity.stage == "question":
-                if self.activity.question.kind == "spelling":
+                if self.activity.question.kind in ("spelling", "segmenting", "rhyme"):
                     if self.tile_mode and event.key == pygame.K_BACKSPACE:
                         self.undo_tile()
                     elif self.tile_mode:
