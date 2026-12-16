@@ -16,6 +16,26 @@ from visuals import background, character, companion, cover, font
 
 
 class UISmokeTests(unittest.TestCase):
+    def test_lesson_menu_starts_recommended_skill(self):
+        pygame.init()
+        try:
+            profile = LearnerProfile()
+            for _ in range(3):
+                profile.record("RF.K.3a", True, False)
+            ui = ReadingUI(pygame.display.set_mode((WIDTH, HEIGHT)), profile)
+            ui.choose_world(0)
+            with patch.object(ui, "start_lesson") as start_lesson:
+                with patch.object(ui, "text", wraps=ui.text) as text:
+                    ui.render()
+                rendered_text = [call.args[0] for call in text.call_args_list]
+                self.assertIn("Next: Rhymes and beats", rendered_text)
+                action = next(action for _, action, label, _ in ui.buttons
+                              if label == "Start recommended")
+                action()
+                start_lesson.assert_called_once_with(1)
+        finally:
+            pygame.quit()
+
     def test_world_art_loads_and_matches_world_selection(self):
         pygame.init()
         try:
@@ -295,6 +315,7 @@ class UISmokeTests(unittest.TestCase):
             for world in WORLDS:
                 for lesson in world.lessons:
                     self.assertLessEqual(ui.title_font.size(lesson.title)[0], 804)
+                    self.assertLessEqual(ui.small.size(f"Next: {lesson.title}")[0], 430)
                     for question in lesson.questions:
                         with self.subTest(grade=world.grade, lesson=lesson.title, question=question.prompt):
                             y = 240

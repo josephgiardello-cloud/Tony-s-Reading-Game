@@ -83,6 +83,9 @@ complete standards-aligned program.
 lessons, and each skill's aided and unaided correct/incorrect counts, weighted
 mastery, and readiness. Use Next and Previous to browse skills. It is an
 informational view, not a protected parent account or a formal assessment.
+The lesson menu also suggests the weakest practiced skill that is not ready,
+then an unattempted skill; once all skills are ready, it suggests the lowest
+mastery skill. Suggestions never lock lessons or prevent learner choice.
 
 ## Saves and privacy
 

@@ -34,6 +34,33 @@ class SkillEvidence:
         return self.correct + self.incorrect >= 3 and self.mastery >= 0.8
 
 
+def recommended_skill(skills: tuple[str, ...],
+                      evidence: dict[str, SkillEvidence]) -> str:
+    """Choose a weak practiced skill, then unseen skills, without locking lessons."""
+    ordered = tuple(dict.fromkeys(skills))
+    if not ordered:
+        raise ValueError("At least one skill is required.")
+
+    unready = []
+    practiced_unready = []
+    for index, skill in enumerate(ordered):
+        skill_evidence = evidence.get(skill)
+        if skill_evidence is None or not skill_evidence.ready:
+            unready.append((index, skill))
+            if skill_evidence is not None and (
+                    skill_evidence.correct + skill_evidence.incorrect +
+                    skill_evidence.aided_correct + skill_evidence.aided_incorrect):
+                practiced_unready.append((index, skill, skill_evidence.mastery))
+    if practiced_unready:
+        return min(practiced_unready, key=lambda item: (item[2], item[0]))[1]
+    if unready:
+        return unready[0][1]
+    return min(
+        enumerate(ordered),
+        key=lambda item: (evidence[item[1]].mastery, item[0]),
+    )[1]
+
+
 @dataclass
 class LearnerProfile:
     evidence: dict[str, SkillEvidence] = field(default_factory=dict)

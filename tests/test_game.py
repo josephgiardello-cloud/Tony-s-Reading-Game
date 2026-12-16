@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 from curriculum import WORLDS
-from learning import LearnerProfile
+from learning import LearnerProfile, recommended_skill
 from phonics_engine import (SIGHT_WORDS, WORD_BANK, blend, check_rhyme, check_segmentation,
                             check_spelling, generate_word, phonemes,
                             possible_phonemes, rhyming_words, segment_graphemes)
@@ -117,6 +117,28 @@ class PhonicsTests(unittest.TestCase):
 
 
 class GameTests(unittest.TestCase):
+    def test_recommendation_uses_practiced_mastery_then_unseen_skills(self):
+        profile = LearnerProfile()
+        for _ in range(3):
+            profile.record("weak", False, False)
+            profile.record("ready", True, False)
+        self.assertEqual(
+            recommended_skill(("ready", "weak", "unseen"), profile.evidence),
+            "weak")
+
+        for _ in range(12):
+            profile.record("weak", True, False)
+        self.assertTrue(profile.evidence["weak"].ready)
+        self.assertEqual(
+            recommended_skill(("ready", "weak", "unseen"), profile.evidence),
+            "unseen")
+
+        for _ in range(3):
+            profile.record("unseen", True, False)
+        self.assertEqual(
+            recommended_skill(("ready", "weak", "unseen"), profile.evidence),
+            "weak")
+
     def test_existing_lesson_ids_still_point_to_same_lessons(self):
         originals = (
             ("Letter sounds", "Rhymes and beats", "Blend and spell"),

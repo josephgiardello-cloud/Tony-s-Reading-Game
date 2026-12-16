@@ -3,6 +3,7 @@ import pygame
 
 from curriculum import WORLDS
 from phonics_engine import phonemes
+from learning import recommended_skill
 from reading_adventure import make_activity
 from storage import load_profile, save_profile
 from voice import LocalVoice
@@ -396,7 +397,14 @@ class ReadingUI:
             self.button("Back", (60, 540, 160, 55), self.back)
         elif self.page == "lessons":
             world = WORLDS[self.world_index]
+            recommended = recommended_skill(
+                tuple(lesson.skill for lesson in world.lessons), self.profile.evidence)
+            recommended_index = next(
+                index for index, lesson in enumerate(world.lessons)
+                if lesson.skill == recommended)
             self.text(world.name, 60, 103, self.title_font)
+            self.text(f"Next: {world.lessons[recommended_index].title}",
+                      650, 113, self.small, GREEN)
             self.wrap(world.description, 60, 155, 950)
             start = self.lesson_page * LESSONS_PER_PAGE
             page_count = (len(world.lessons) + LESSONS_PER_PAGE - 1) // LESSONS_PER_PAGE
@@ -416,6 +424,8 @@ class ReadingUI:
                 self.button("Previous", (280, 575, 170, 55), lambda: self.change_lesson_page(-1))
             if self.lesson_page + 1 < page_count:
                 self.button("Next", (500, 575, 170, 55), lambda: self.change_lesson_page(1))
+            self.button("Start recommended", (690, 575, 330, 55),
+                        lambda i=recommended_index: self.start_lesson(i), GREEN)
         else:
             self.render_activity()
         self.draw_buttons()
