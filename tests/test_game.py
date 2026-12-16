@@ -64,6 +64,10 @@ class PhonicsTests(unittest.TestCase):
                 self.assertEqual(phonemes(word), sounds)
         for pattern in ("cvc", "ccvc", "cvcc", "silent_e", "digraph", "vowel_team"):
             self.assertGreaterEqual(len(WORD_BANK[pattern]), 10)
+        self.assertGreaterEqual(len(WORD_BANK["r_controlled"]), 10)
+        for word in WORD_BANK["r_controlled"]:
+            self.assertTrue(phonemes(word))
+            self.assertEqual("".join(segment_graphemes(word)), word)
 
     def test_spelling_feedback_identifies_error_without_revealing_word(self):
         for answer, clue in (("ct", "missing"), ("caat", "extra"), ("cap", "position")):
@@ -71,6 +75,7 @@ class PhonicsTests(unittest.TestCase):
             self.assertFalse(correct)
             self.assertIn(clue, feedback)
             self.assertNotIn("cat", feedback)
+            self.assertIn("Correct spelling parts: c | a | t.", feedback)
 
     def test_sound_feedback_only_uses_reviewed_words(self):
         correct, message = check_spelling("pan", "pin")
@@ -95,7 +100,7 @@ class GameTests(unittest.TestCase):
 
     def test_curriculum_question_integrity(self):
         for world in WORLDS:
-            self.assertGreaterEqual(len(world.lessons), 8)
+            self.assertGreaterEqual(len(world.lessons), 10)
             self.assertLessEqual(len(world.lessons), 12)
             for lesson in world.lessons:
                 self.assertEqual(len(lesson.questions), 3)
@@ -106,6 +111,7 @@ class GameTests(unittest.TestCase):
                     else:
                         self.assertEqual(question.kind, "spelling")
                         self.assertFalse(question.choices)
+                        self.assertTrue(phonemes(question.answer))
                     self.assertEqual(question.skill, lesson.skill)
 
     def test_every_lesson_completes_in_both_modes(self):

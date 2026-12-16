@@ -42,4 +42,14 @@ LESSONS = (
         ("Why did the plants droop?", ("They needed water", "They were paper", "They were too tall"), "They needed water", "Look at the dry soil.", (), "The soil was dry and the plants drooped. After Luis watered them, the leaves perked up."),
         ("What will Nia probably need?", ("A flashlight", "A swimsuit", "Sunglasses"), "A flashlight", "The room has no light.", (), "The power went out. Nia needed to find her book in the dark room."),
     )),
+    ("Prefixes and suffixes", "RF.3.3a", "A prefix changes a base word at the start; a suffix changes it at the end. Re- means again, un- means not, and -ful means full of.", (
+        ("What does replay mean?", ("Play again", "Play quietly", "Stop playing"), "Play again", "Re- means again."),
+        ("Which word means not kind?", ("unkind", "kindly", "kindness"), "unkind", "Un- can mean not."),
+        ("What does helpful mean?", ("Full of help", "Without help", "Help again"), "Full of help", "-ful means full of."),
+    )),
+    ("Use details as evidence", "RF.3.4a", "Find a detail in the passage that supports your answer. Read the passage again before choosing.", (
+        ("What did Mila plant?", ("Seeds", "Flowers", "Trees"), "Seeds", "Find what went into the soil.", (), "Mila put seeds in the soil. She watered them each day. Soon, small green shoots appeared."),
+        ("What did Mila do each day?", ("Watered the seeds", "Pulled the shoots", "Moved the soil"), "Watered the seeds", "Look at the second sentence.", (), "Mila put seeds in the soil. She watered them each day. Soon, small green shoots appeared."),
+        ("What appeared later?", ("Green shoots", "Red flowers", "Tall trees"), "Green shoots", "Look at the last sentence.", (), "Mila put seeds in the soil. She watered them each day. Soon, small green shoots appeared."),
+    )),
 )

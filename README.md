@@ -26,7 +26,9 @@ choose an answer. In Story, answer the three questions to finish an adventure;
 earn one star for each correct first answer without a hint. Your best score
 for each lesson is saved. In Academy, read the teaching card, answer one guided
 question, then two independent questions. Lessons can be replayed in any order.
-Each grade has eight starter lessons; use Next and Previous to browse them.
+Each grade has ten starter lessons that move from foundational sound and word
+patterns toward decoding, spelling, and comprehension; use Next and Previous
+to browse them.
 Set a local nickname and grade using the reader profile button on the home
 screen. The grade is informational; all worlds remain available.
 
@@ -109,8 +111,10 @@ segmentations in context, so this is not a general pronunciation dictionary.
 It intentionally supports word pronunciations only for its curated
 word bank; English grapheme-to-sound mapping has exceptions and varies by
 dialect. It rejects unreviewed words instead of inventing a pronunciation.
-The reviewed bank includes CVC, CCVC, CVCC, silent-e, consonant digraph, and
-selected long-vowel-team words. Phoneme labels follow a simplified General
+The reviewed bank includes CVC, CCVC, CVCC, silent-e, consonant digraph,
+selected long-vowel-team, and r-controlled words. Spelling feedback identifies
+the differing sound when both spellings are reviewed and shows the target's
+grapheme parts after an error. Phoneme labels follow a simplified General
 American orientation; segmenting arbitrary spellings remains heuristic.
 For two reviewed words with exactly one different sound, spelling feedback
 identifies that sound; otherwise it describes a letter-position difference

@@ -42,4 +42,14 @@ LESSONS = (
         ("Type /s/ long-e /d/. Spell long e with ee.", (), "seed", "The vowel team has two e letters.", (), "", "spelling"),
         ("Type /b/ long-o /t/. Spell long o with oa.", (), "boat", "The vowel team is o then a.", (), "", "spelling"),
     )),
+    ("R-controlled vowels", "RF.2.3b", "When a vowel is followed by r, the pair can spell a new sound: ar in car, ir in bird, or in fork.", (
+        ("Which word has ar?", ("car", "cat", "cup"), "car", "Look for a followed by r."),
+        ("Which word has ir?", ("bird", "bed", "bad"), "bird", "Look for i followed by r."),
+        ("Type /f/ /or/ /k/. Spell the middle sound with or.", (), "fork", "The vowel and r stay together.", (), "", "spelling"),
+    )),
+    ("Long i with igh", "RF.2.3b", "The three letters igh can spell long i, as in light and night.", (
+        ("Which word has igh for long i?", ("light", "lit", "let"), "light", "Look for i-g-h together."),
+        ("Which word has igh for long i?", ("night", "net", "nut"), "night", "Listen for long i in the middle."),
+        ("Type /b/ /r/ /long i/ /t/. Use igh for long i.", (), "bright", "The middle spelling has three letters.", (), "", "spelling"),
+    )),
 )

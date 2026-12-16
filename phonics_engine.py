@@ -41,6 +41,8 @@ _REVIEWED = {
         "hat": "h a t", "pan": "p a n", "red": "r e d", "net": "n e t",
         "sit": "s i t", "pin": "p i n", "hot": "h o t", "pot": "p o t",
         "cup": "c u p", "bug": "b u g", "mud": "m u d", "fin": "f i n",
+        "jam": "j a m", "van": "v a n", "log": "l o g", "kid": "k i d",
+        "box": "b o x",
     },
     "ccvc": {
         "stop": "s t o p", "flag": "f l a g", "frog": "f r o g",
@@ -48,12 +50,17 @@ _REVIEWED = {
         "plan": "p l a n", "flat": "f l a t", "snap": "s n a p",
         "grab": "g r a b", "drip": "d r i p", "trip": "t r i p",
         "swim": "s w i m", "spot": "s p o t", "plug": "p l u g",
+        "brag": "b r a g", "crab": "c r a b", "sled": "s l e d",
+        "drum": "d r u m", "grin": "g r i n", "plum": "p l u m",
+        "twin": "t w i n",
     },
     "cvcc": {
         "hand": "h a n d", "sand": "s a n d", "land": "l a n d",
         "tent": "t e n t", "nest": "n e s t", "best": "b e s t",
         "milk": "m i l k", "desk": "d e s k", "jump": "j u m p",
         "lamp": "l a m p", "camp": "c a m p", "belt": "b e l t",
+        "must": "m u s t", "pond": "p o n d", "fast": "f a s t",
+        "wind": "w i n d",
     },
     "silent_e": {
         "cake": "c A k", "cape": "c A p", "home": "h O m", "hope": "h O p",
@@ -61,6 +68,8 @@ _REVIEWED = {
         "gate": "g A t", "name": "n A m", "lake": "l A k",
         "bike": "b I k", "hide": "h I d", "rope": "r O p",
         "nose": "n O z", "cube": "c U b",
+        "bake": "b A k", "cute": "c U t", "time": "t I m",
+        "ride": "r I d", "rose": "r O z",
     },
     "digraph": {
         "ship": "sh i p", "shop": "sh o p", "chin": "ch i n",
@@ -68,6 +77,9 @@ _REVIEWED = {
         "duck": "d u ck", "shed": "sh e d", "shut": "sh u t",
         "chop": "ch o p", "chip": "ch i p", "bath": "b a th",
         "moth": "m o th", "rock": "r o ck", "ring": "r i ng",
+        "much": "m u ch", "math": "m a th", "sing": "s i ng",
+        "wing": "w i ng", "chick": "ch i ck", "cash": "c a sh",
+        "rich": "r i ch", "chest": "ch e s t",
     },
     "vowel_team": {
         "rain": "r A n", "train": "t r A n", "snail": "s n A l",
@@ -75,6 +87,16 @@ _REVIEWED = {
         "seed": "s E d", "feet": "f E t", "green": "g r E n",
         "team": "t E m", "leaf": "l E f", "boat": "b O t",
         "road": "r O d", "goat": "g O t", "snow": "s n O",
+        "light": "l I t", "night": "n I t", "bright": "b r I t",
+        "paint": "p A n t", "chain": "ch A n", "stay": "s t A",
+        "sleep": "s l E p", "beach": "b E ch", "coast": "c O s t",
+        "grow": "g r O",
+    },
+    "r_controlled": {
+        "car": "c ar", "park": "p ar k", "farm": "f ar m",
+        "bird": "b ir d", "shirt": "sh ir t", "corn": "c or n",
+        "fork": "f or k", "storm": "s t or m", "her": "h er",
+        "fern": "f er n", "turn": "t ur n", "hurt": "h ur t",
     },
 }
 WORD_BANK = {pattern: tuple(words) for pattern, words in _REVIEWED.items()}
@@ -127,7 +149,7 @@ def check_spelling(answer: str, target: str) -> tuple[bool, str]:
     if answer == target:
         return True, "You spelled it!"
     if not answer:
-        return False, "Try putting a letter in each box."
+        return False, _add_spelling_parts("Try putting a letter in each box.", target)
     reviewed = {word for words in WORD_BANK.values() for word in words}
     if answer in reviewed and target in reviewed:
         actual, expected = phonemes(answer), phonemes(target)
@@ -136,15 +158,26 @@ def check_spelling(answer: str, target: str) -> tuple[bool, str]:
                            enumerate(zip(actual, expected), 1) if got != wanted]
             if len(differences) == 1:
                 position, got, wanted = differences[0]
-                return False, f"Sound {position}: you used {got}; try {wanted}."
+                return False, _add_spelling_parts(
+                    f"Sound {position}: you used {got}; try {wanted}.", target)
     for operation, start, end, _, _ in SequenceMatcher(None, target, answer, autojunk=False).get_opcodes():
         if operation == "replace":
-            return False, f"Check the letter at position {start + 1}."
+            return False, _add_spelling_parts(f"Check the letter at position {start + 1}.", target)
         if operation == "delete":
-            return False, f"A letter is missing near position {start + 1}."
+            return False, _add_spelling_parts(
+                f"A letter is missing near position {start + 1}.", target)
         if operation == "insert":
-            return False, f"There is an extra letter near position {start + 1}."
+            return False, _add_spelling_parts(
+                f"There is an extra letter near position {start + 1}.", target)
     raise ValueError("Could not compare spellings")
+
+
+def _add_spelling_parts(message: str, target: str) -> str:
+    reviewed = {word for words in WORD_BANK.values() for word in words}
+    if target in reviewed:
+        parts = " | ".join(segment_graphemes(target))
+        return f"{message} Correct spelling parts: {parts}."
+    return message
 
 
 def generate_word(pattern: str) -> str:

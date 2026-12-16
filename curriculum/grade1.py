@@ -42,4 +42,14 @@ LESSONS = (
         ("Type /h/ /o/ /t/, with short o as in octopus.", (), "hot", "Use the short o sound.", (), "", "spelling"),
         ("Type /k/ /u/ /p/, using c and short u as in up.", (), "cup", "Use c for /k/.", (), "", "spelling"),
     )),
+    ("Read beginning blends", "RF.1.3b", "In a beginning blend, keep both consonant sounds: /b/ /r/ in brag.", (
+        ("Which word starts with /b/ /r/?", ("brag", "bag", "bug"), "brag", "Say both consonant sounds at the start."),
+        ("Which word starts with /c/ /r/?", ("crab", "cab", "cub"), "crab", "Listen for two beginning sounds."),
+        ("Type /s/ /l/ /e/ /d/ using short e.", (), "sled", "Keep s and l as two sounds.", (), "", "spelling"),
+    )),
+    ("Read digraph words", "RF.1.3a", "Read the whole word while keeping the two-letter digraph together as one sound.", (
+        ("Which word begins with /ch/?", ("chest", "best", "nest"), "chest", "The first two letters spell one sound."),
+        ("Which word ends with /ch/?", ("much", "mud", "mug"), "much", "Look for ch at the end."),
+        ("Type /r/ /i/ /ch/ using ch for the last sound.", (), "rich", "The last sound uses two letters.", (), "", "spelling"),
+    )),
 )

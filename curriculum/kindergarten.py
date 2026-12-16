@@ -42,4 +42,14 @@ LESSONS = (
         ("Type /s/ /u/ /n/ using short u, as in up.", (), "sun", "There are three letters; start with s.", (), "", "spelling"),
         ("Type /b/ /e/ /d/ using short e, as in egg.", (), "bed", "There are three letters; start with b.", (), "", "spelling"),
     )),
+    ("Hear the middle vowel", "RF.K.2d", "Say each short word slowly. Listen for the vowel sound in the middle.", (
+        ("Which word has short a, as in apple?", ("cat", "cup", "cot"), "cat", "Listen to the middle sound."),
+        ("Which word has short i, as in igloo?", ("pin", "pan", "pen"), "pin", "Listen to the middle sound."),
+        ("Which word has short o, as in octopus?", ("top", "tip", "tap"), "top", "Listen to the middle sound."),
+    )),
+    ("Build new CVC words", "RF.K.2d", "Touch and say each sound, then blend them into one short word.", (
+        ("Type /j/ /a/ /m/ using short a, as in apple.", (), "jam", "Start with j, then listen for the middle sound.", (), "", "spelling"),
+        ("Type /v/ /a/ /n/ using short a, as in apple.", (), "van", "Say each sound in order.", (), "", "spelling"),
+        ("Type /l/ /o/ /g/ using short o, as in octopus.", (), "log", "Start with l and end with g.", (), "", "spelling"),
+    )),
 )
