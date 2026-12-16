@@ -17,4 +17,9 @@ LESSONS = (
         ("Find the word they.", ("then", "they", "them"), "they", "It ends with e-y."),
         ("Find the word come.", ("come", "came", "comb"), "come", "It ends with o-m-e."),
     )),
+    ("Type the sounds", "RF.1.3b", "Listen to each sound in order, then type the word. Ask a grown-up to read the sounds if needed.", (
+        ("Type the word: /s/ /t/ /o/ /p/.", (), "stop", "There are four letters. The first two are a blend.", (), "", "spelling"),
+        ("Type the word: /f/ /l/ /a/ /g/.", (), "flag", "Start with the blend /f/ /l/.", (), "", "spelling"),
+        ("Type the word: /c/ /l/ /a/ /p/.", (), "clap", "Start with the blend /c/ /l/.", (), "", "spelling"),
+    )),
 )

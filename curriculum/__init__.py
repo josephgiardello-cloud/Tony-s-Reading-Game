@@ -12,6 +12,7 @@ class Question:
     hint: str
     tiles: tuple[str, ...] = ()
     passage: str = ""
+    kind: str = "choice"
 
 
 @dataclass(frozen=True)

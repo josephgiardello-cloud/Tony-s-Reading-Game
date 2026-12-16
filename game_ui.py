@@ -30,6 +30,9 @@ class ReadingUI:
         self.notice = ""
         self.save_error = ""
         self.show_hint = False
+        self.typed_answer = ""
+        self.profile_name = profile.name
+        self.profile_grade = profile.grade
 
     def persist(self):
         try:
@@ -88,12 +91,34 @@ class ReadingUI:
         self.selected = 0
         self.notice = ""
 
+    def edit_profile(self):
+        self.profile_name = self.profile.name
+        self.profile_grade = self.profile.grade
+        self.page = "profile"
+        self.selected = 0
+        self.notice = ""
+
+    def next_grade(self):
+        grades = ("K", "1", "2", "3")
+        self.profile_grade = grades[(grades.index(self.profile_grade) + 1) % len(grades)]
+
+    def save_learner(self):
+        name = self.profile_name.strip()
+        if not name:
+            self.notice = "Please enter a name or nickname."
+            return
+        self.profile.name = name
+        self.profile.grade = self.profile_grade
+        self.persist()
+        self.go_home()
+
     def start_lesson(self, index):
         self.activity = make_activity(self.profile, self.world_index, index, self.mode)
         self.page = "activity"
         self.selected = 0
         self.show_hint = False
         self.notice = ""
+        self.typed_answer = ""
 
     def back(self):
         self.selected = 0
@@ -118,16 +143,24 @@ class ReadingUI:
         self.notice = "Read-aloud is not available yet. Ask a grown-up to read with you!"
 
     def answer(self, choice):
-        self.activity.answer(choice)
+        try:
+            self.activity.answer(choice)
+        except ValueError as exc:
+            self.notice = str(exc)
+            return
         self.notice = self.activity.feedback
         self.persist()
         self.selected = 0
+
+    def submit_typed(self):
+        self.answer(self.typed_answer)
 
     def advance(self):
         self.activity.advance()
         self.show_hint = False
         self.notice = ""
         self.selected = 0
+        self.typed_answer = ""
         if self.activity.stage == "complete":
             self.persist()
 
@@ -138,11 +171,24 @@ class ReadingUI:
         self.text("Tony's Reading Adventure", 32, 18, self.title_font, WHITE)
         if self.page == "home":
             self.text("Choose your reading adventure!", 60, 120, self.title_font)
-            self.wrap("Tony says: Every try helps your brain grow!", 60, 185, 900)
+            self.wrap(f"Tony says: {self.profile.name}, every try helps your brain grow!", 60, 185, 900)
             self.button("Story Mode", (100, 280, 400, 90), lambda: self.choose_mode("story"))
             self.button("Reading Academy", (600, 280, 400, 90), lambda: self.choose_mode("academy"))
             self.wrap("Story: explore worlds and earn stars. Academy: learn, practice together, then try on your own.",
                       100, 420, 900)
+            self.button(f"Reader: {self.profile.name} | Grade {self.profile.grade}",
+                        (100, 525, 500, 60), self.edit_profile)
+        elif self.page == "profile":
+            self.text("Your reader profile", 60, 120, self.title_font)
+            self.text("Type a name or nickname (24 characters):", 60, 205)
+            pygame.draw.rect(self.screen, WHITE, (60, 245, 500, 60), border_radius=8)
+            self.text(self.profile_name or "_", 75, 258)
+            self.text("Choose a grade:", 60, 335)
+            self.button(f"Grade {self.profile_grade} (change)", (60, 380, 300, 60), self.next_grade)
+            self.button("Save profile", (60, 485, 230, 60), self.save_learner)
+            self.button("Cancel", (320, 485, 180, 60), self.back)
+            if self.notice:
+                self.text(self.notice, 60, 560, self.small)
         elif self.page == "worlds":
             self.text("Choose a world", 60, 105, self.title_font)
             for i, world in enumerate(WORLDS):
@@ -157,12 +203,12 @@ class ReadingUI:
             for i, lesson in enumerate(world.lessons):
                 stars = self.profile.stars.get(f"{world.grade}:{i}", 0)
                 suffix = f"  ({stars}/3 stars)" if self.mode == "story" else ""
-                self.button(lesson.title + suffix, (70, 220 + i * 85, 600, 65),
+                self.button(lesson.title + suffix, (70, 205 + i * 76, 600, 60),
                             lambda i=i: self.start_lesson(i))
                 evidence = self.profile.evidence.get(lesson.skill)
                 if evidence:
                     readiness = "ready" if evidence.ready else "practicing"
-                    self.text(f"{int(evidence.mastery * 100)}% - {readiness}", 700, 238 + i * 85, self.small)
+                    self.text(f"{int(evidence.mastery * 100)}% - {readiness}", 700, 222 + i * 76, self.small)
             self.button("Back", (70, 520, 160, 55), self.back)
         else:
             self.render_activity()
@@ -211,9 +257,14 @@ class ReadingUI:
             if self.show_hint:
                 y = self.wrap("Hint: " + q.hint, 65, y, 950, self.small) + 5
             if a.stage == "question":
-                for i, choice in enumerate(q.choices):
-                    self.button(f"{i + 1}. {choice}", (65 + i * 300, 410, 275, 55),
-                                lambda choice=choice: self.answer(choice))
+                if q.kind == "spelling":
+                    pygame.draw.rect(self.screen, PALE, (65, 395, 400, 55), border_radius=8)
+                    self.text(self.typed_answer or "Type your word", 80, 407, self.font)
+                    self.button("Check answer", (490, 395, 235, 55), self.submit_typed)
+                else:
+                    for i, choice in enumerate(q.choices):
+                        self.button(f"{i + 1}. {choice}", (65 + i * 300, 410, 275, 55),
+                                    lambda choice=choice: self.answer(choice))
                 self.button("Hint (H)", (65, 525, 175, 52), self.hint, (105, 93, 161))
                 self.button("Speaker (R)", (255, 525, 210, 52), self.speaker, (105, 93, 161))
             else:
@@ -235,10 +286,21 @@ class ReadingUI:
                 self.selected = (self.selected + 1) % max(1, len(self.buttons))
             elif event.key in (pygame.K_LEFT, pygame.K_UP):
                 self.selected = (self.selected - 1) % max(1, len(self.buttons))
-            elif event.key in (pygame.K_RETURN, pygame.K_SPACE) and self.buttons:
+            elif event.key in (pygame.K_RETURN, pygame.K_SPACE) and self.buttons and not (
+                    event.key == pygame.K_SPACE and self.page == "profile"):
                 self.buttons[self.selected][1]()
+            elif self.page == "profile":
+                if event.key == pygame.K_BACKSPACE:
+                    self.profile_name = self.profile_name[:-1]
+                elif len(self.profile_name) < 24 and getattr(event, "unicode", "") in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 -'":
+                    self.profile_name += getattr(event, "unicode", "")
             elif self.page == "activity" and self.activity.stage == "question":
-                if event.key == pygame.K_h:
+                if self.activity.question.kind == "spelling":
+                    if event.key == pygame.K_BACKSPACE:
+                        self.typed_answer = self.typed_answer[:-1]
+                    elif len(self.typed_answer) < 24 and getattr(event, "unicode", "").isascii() and getattr(event, "unicode", "").isalpha():
+                        self.typed_answer += event.unicode
+                elif event.key == pygame.K_h:
                     self.hint()
                 elif event.key == pygame.K_r:
                     self.speaker()

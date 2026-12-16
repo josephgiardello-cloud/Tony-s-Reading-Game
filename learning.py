@@ -1,5 +1,15 @@
 """Learner evidence and transparent, deliberately simple mastery estimates."""
 from dataclasses import dataclass, field
+from datetime import datetime, timezone
+
+
+@dataclass(frozen=True)
+class Evidence:
+    skill: str
+    correct: bool
+    aided: bool
+    timestamp: str
+    activity: str
 
 
 @dataclass
@@ -28,9 +38,14 @@ class SkillEvidence:
 class LearnerProfile:
     evidence: dict[str, SkillEvidence] = field(default_factory=dict)
     stars: dict[str, int] = field(default_factory=dict)
+    name: str = "Reader"
+    grade: str = "K"
+    history: list[Evidence] = field(default_factory=list)
 
-    def record(self, skill: str, correct: bool, aided: bool) -> None:
+    def record(self, skill: str, correct: bool, aided: bool, activity: str = "practice") -> None:
         self.evidence.setdefault(skill, SkillEvidence()).record(correct, aided)
+        self.history.append(Evidence(skill, correct, aided,
+                                     datetime.now(timezone.utc).isoformat(), activity))
 
     def award_stars(self, lesson_id: str, stars: int) -> None:
         self.stars[lesson_id] = max(stars, self.stars.get(lesson_id, 0))

@@ -2,6 +2,7 @@
 from dataclasses import dataclass
 from curriculum import Lesson, Question, WORLDS
 from learning import LearnerProfile
+from phonics_engine import check_spelling
 
 
 @dataclass
@@ -51,11 +52,19 @@ class Activity:
         if self.stage != "question":
             raise ValueError("No question is awaiting an answer")
         question = self.question
-        if answer not in question.choices:
-            raise ValueError("Answer must be one of the choices")
-        correct = answer == question.answer
+        if question.kind == "choice":
+            if answer not in question.choices:
+                raise ValueError("Answer must be one of the choices")
+            correct, feedback = answer == question.answer, "Not quite. Take another look and try again!"
+        elif question.kind == "spelling":
+            if not answer.strip() or not answer.strip().isascii() or not answer.strip().isalpha():
+                raise ValueError("Type a word using letters before checking.")
+            correct, feedback = check_spelling(answer, question.answer)
+        else:
+            raise ValueError(f"Unknown question kind: {question.kind}")
         # Repeated attempts are supported, but not independent evidence.
-        self.profile.record(question.skill, correct, self.aided or self.attempted)
+        self.profile.record(question.skill, correct, self.aided or self.attempted,
+                            f"{self.mode}:{self.stage_name.lower().replace(' ', '_')}:{question.kind}")
         if correct:
             if not self.aided and not self.attempted:
                 self.earned += 1
@@ -63,7 +72,7 @@ class Activity:
             self.stage = "feedback"
         else:
             self.attempted = True
-            self.feedback = "Not quite. Take another look and try again!"
+            self.feedback = feedback
         return correct
 
     def advance(self) -> None:
