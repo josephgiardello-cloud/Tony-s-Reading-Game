@@ -86,4 +86,11 @@ LESSONS = (
         ("How many syllables are in fantastic?", ("2", "3", "4"), "3", "Clap fan - tas - tic."),
         ("What is a useful first step for a long word?", ("Find vowels", "Skip the middle", "Guess one letter"), "Find vowels", "Look for vowel sounds and word parts."),
     )),
+    ("Spell multisyllabic words", "RF.3.3c", "Build longer compound words by spelling each familiar part, then joining the parts together.", (
+        ("Type the compound made from sun + set.", (), "sunset", "Spell both parts in order.", (), "", "spelling"),
+        ("Type the compound made from rain + coat.", (), "raincoat", "Keep the vowel teams in each part.", (), "", "spelling"),
+        ("Type the compound made from bed + time.", (), "bedtime", "Use silent e in the second part.", (), "", "spelling"),
+        ("Type the compound made from sun + shine.", (), "sunshine", "Keep sh together and use silent e.", (), "", "spelling"),
+        ("Type the compound made from nap + kin.", (), "napkin", "Spell both closed syllables.", (), "", "spelling"),
+    )),
 )

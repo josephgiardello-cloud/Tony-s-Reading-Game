@@ -73,9 +73,9 @@ LESSONS = (
         ("Type /t/ /long i/ /t/. Use igh for long i.", (), "tight", "The middle spelling has three letters.", (), "", "spelling"),
     )),
     ("Complex vowel teams", "RF.2.3b", "Vowel teams include oi and oy for /oy/ and ou for /ow/. Check the whole word because a spelling can have more than one sound.", (
-        ("Which word has oi spelling /oy/?", ("coin", "can", "coat"), "coin", "Look for oi together."),
-        ("Which word has oy spelling /oy/?", ("boy", "boat", "bed"), "boy", "Look for oy at the end."),
-        ("Which word has ou spelling /ow/?", ("cloud", "clap", "clean"), "cloud", "Listen for /ow/ in the middle."),
+        ("Sort coin by vowel team. Which group?", ("oi", "oy", "ou"), "oi", "Find the vowel team in coin."),
+        ("Sort boy by vowel team. Which group?", ("oi", "oy", "ou"), "oy", "Find the vowel team at the end."),
+        ("Sort cloud by vowel team. Which group?", ("oi", "oy", "ou"), "ou", "Find the vowel team in cloud."),
         ("Type /b/ /oy/ /l/ using oi.", (), "boil", "Use oi for the /oy/ sound.", (), "", "spelling"),
         ("Type /h/ /ow/ /s/ using ou.", (), "house", "Use ou for the /ow/ sound.", (), "", "spelling"),
     )),

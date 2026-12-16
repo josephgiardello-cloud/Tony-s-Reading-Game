@@ -74,6 +74,16 @@ _REVIEWED = {
         "cent": "s e n t", "gem": "j e m", "quit": "qu i t",
         "yet": "y e t", "fly": "f l I",
     },
+    "inflectional": {
+        "cats": "c a t s", "jumping": "j u m p i ng",
+        "helped": "h e l p t", "played": "p l A d",
+        "helping": "h e l p i ng",
+    },
+    "multisyllabic": {
+        "sunset": "s u n s e t", "napkin": "n a p k i n",
+        "raincoat": "r A n c O t", "sunshine": "s u n sh I n",
+        "bedtime": "b e d t I m",
+    },
     "silent_e": {
         "cake": "c A k", "cape": "c A p", "home": "h O m", "hope": "h O p",
         "kite": "k I t", "pine": "p I n", "mule": "m U l",
@@ -117,6 +127,20 @@ _REVIEWED = {
 WORD_BANK = {pattern: tuple(words) for pattern, words in _REVIEWED.items()}
 _SOUND_CODES = {**SOUNDS, "A": "long a", "E": "long e", "I": "long i",
                 "O": "long o", "U": "long u", "OW": "ow"}
+_SPELLING_PRINCIPLES = {
+    "cvc": "Say each sound in order and listen for the middle vowel.",
+    "ccvc": "Keep each consonant sound in the beginning blend.",
+    "cvcc": "Keep each consonant sound in the ending blend.",
+    "short_word": "Listen for a sound for each letter.",
+    "ccvcc": "Keep each consonant sound in both blends.",
+    "letter_patterns": "Check the letter's sound in this word; some letters have more than one sound.",
+    "inflectional": "Keep the base word, then add the ending.",
+    "multisyllabic": "Break the word into syllables and spell each part.",
+    "silent_e": "The final e helps the earlier vowel say its long sound.",
+    "digraph": "Keep the two-letter digraph together for one sound.",
+    "vowel_team": "Keep the vowel team together; its sound depends on the word.",
+    "r_controlled": "Keep the vowel and r together for their r-controlled sound.",
+}
 
 
 def possible_phonemes(grapheme: str) -> tuple[str, ...]:
@@ -225,11 +249,13 @@ def check_rhyme(answer: str, target: str) -> tuple[bool, str]:
 
 
 def _add_spelling_parts(message: str, target: str) -> str:
-    reviewed = {word for words in WORD_BANK.values() for word in words}
-    if target in reviewed:
-        parts = " | ".join(segment_graphemes(target))
-        return f"{message} Correct spelling parts: {parts}."
-    return message
+    pattern = next((name for name, words in _REVIEWED.items() if target in words), None)
+    if pattern is None:
+        return message
+    parts = " | ".join(segment_graphemes(target))
+    principle = _SPELLING_PRINCIPLES.get(pattern)
+    feedback = f"{message} Correct spelling parts: {parts}."
+    return f"{feedback} Phonics reminder: {principle}" if principle else feedback
 
 
 def generate_word(pattern: str) -> str:

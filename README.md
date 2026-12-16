@@ -27,8 +27,8 @@ one star for each correct first answer without a hint. Your best score for each
 lesson is saved. In Academy, read the teaching card, answer two guided
 questions, then try three independent questions. Lessons can be replayed in
 any order. Kindergarten has fourteen lessons, Grade 1 has fifteen, Grade 2 has
-thirteen, and Grade 3 has twelve. Every lesson has five varied practice items;
-use Next and Previous to browse them.
+thirteen, and Grade 3 has thirteen. Every lesson has five varied practice
+items; use Next and Previous to browse them.
 Set a local nickname and grade using the reader profile button on the home
 screen. The grade is informational; all worlds remain available.
 
@@ -47,9 +47,10 @@ help. The voice reads the text as written, not verified phoneme audio, so a
 grown-up should model sounds when needed. Pygame does not expose a native
 screen-reader accessibility tree; this voice and keyboard support is not a
 replacement for screen-reader compatibility.
-In the typed-spelling lessons, type the word and press Enter to
-check it. Tab to Hint or Speaker and press Enter to use them; letter keys are
-reserved for typing during spelling questions.
+In typed-spelling and dictation-style lessons, type the word and press Enter
+to check it. Some prompts give sound-by-sound cues; ask a grown-up to model the
+sounds when needed. Tab to Hint or Speaker and press Enter to use them; letter
+keys are reserved for typing during spelling questions.
 
 For spelling questions, choose **Use tiles** and click letters to build a word
 in the boxes. Tab or use arrow keys and Enter to choose tiles, and Backspace or
@@ -60,7 +61,8 @@ boxes; digraphs and silent letters can make their count differ from the sound
 count. K–1 sound-segmentation lessons use interactive phoneme boxes instead:
 choose one sound tile per box, in order. K rhyme-production items accept
 reviewed words typed by the learner; a grown-up can help enter an orally
-produced rhyme. Tiles shown with multiple-choice hints remain visual aids.
+produced rhyme. Vowel-team items also ask learners to sort words into spelling
+groups. Tiles shown with multiple-choice hints remain visual aids.
 
 Progress includes correct and incorrect attempts, separately for aided and
 unaided work. Guided answers, hinted answers, tile use, read-aloud/focus speech
@@ -115,15 +117,17 @@ It intentionally supports word pronunciations only for its curated
 word bank; English grapheme-to-sound mapping has exceptions and varies by
 dialect. It rejects unreviewed words instead of inventing a pronunciation.
 The reviewed bank includes CVC, CCVC, CVCC, silent-e, consonant digraph,
-selected long-vowel-team, and r-controlled words. Spelling feedback identifies
-the differing sound when both spellings are reviewed and shows the target's
-grapheme parts after an error. Phoneme labels follow a simplified General
-American orientation; segmenting arbitrary spellings remains heuristic.
+selected long-vowel-team, r-controlled, inflectional, and multisyllabic words.
+Spelling feedback identifies the differing sound when both spellings are
+reviewed and shows the target's grapheme parts after an error. Phoneme labels
+follow a simplified General American orientation; segmenting arbitrary
+spellings remains heuristic.
 For two reviewed words with exactly one different sound, spelling feedback
 identifies that sound; otherwise it describes a letter-position difference
-without guessing a pronunciation. After a correct reviewed spelling, the game
-shows spelling parts, not a guarantee of one box per sound. Word generators are
-available to future activities.
+without guessing a pronunciation. For reviewed targets, an incorrect answer
+also shows spelling parts and a pattern-specific phonics reminder. After a
+correct reviewed spelling, the game shows spelling parts, not a guarantee of
+one box per sound. Word generators are available to future activities.
 Fluency activities are short reading passages, not timed fluency assessments.
 The app is a first version, not a substitute for reading instruction.
 

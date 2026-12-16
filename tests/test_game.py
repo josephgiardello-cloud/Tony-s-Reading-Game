@@ -82,6 +82,12 @@ class PhonicsTests(unittest.TestCase):
             self.assertIn("Correct spelling parts: c | a | t.", feedback)
         self.assertIn("Sound 3", check_spelling("cap", "cat")[1])
 
+    def test_spelling_feedback_includes_pattern_reminder(self):
+        correct, feedback = check_spelling("helping", "jumping")
+        self.assertFalse(correct)
+        self.assertIn("Correct spelling parts: j | u | m | p | i | ng.", feedback)
+        self.assertIn("Phonics reminder: Keep the base word, then add the ending.", feedback)
+
     def test_sound_feedback_only_uses_reviewed_words(self):
         correct, message = check_spelling("pan", "pin")
         self.assertFalse(correct)
@@ -143,6 +149,27 @@ class GameTests(unittest.TestCase):
                         self.assertFalse(question.choices)
                         self.assertTrue(rhyming_words(question.answer))
                     self.assertEqual(question.skill, lesson.skill)
+
+    def test_encoding_lessons_use_reviewed_typed_targets(self):
+        lessons_by_grade = {
+            world.grade: {lesson.title: lesson for lesson in world.lessons}
+            for world in WORLDS
+        }
+        targets = {
+            ("K", "Less-common letter sounds"): {"cent", "gem", "fly"},
+            ("1", "Common vowel teams"): {"day", "team", "boat"},
+            ("1", "Inflectional endings"): {"jumping", "helped"},
+            ("3", "Spell multisyllabic words"): {
+                "sunset", "raincoat", "bedtime", "sunshine", "napkin",
+            },
+        }
+        for (grade, title), expected in targets.items():
+            lesson = lessons_by_grade[grade][title]
+            typed = {question.answer for question in lesson.questions
+                     if question.kind == "spelling"}
+            self.assertTrue(expected <= typed)
+            for word in expected:
+                self.assertTrue(phonemes(word))
 
     def test_every_lesson_completes_in_both_modes(self):
         profile = LearnerProfile()

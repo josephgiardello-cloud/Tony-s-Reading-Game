@@ -87,11 +87,11 @@ LESSONS = (
         ("Say sat. Take away /s/. Which word remains?", ("at", "sat", "as"), "at", "Remove only the first sound."),
     )),
     ("Less-common letter sounds", "RF.K.3a", "Some letters can spell more than one sound. C and g may change sounds in words; q usually works with u, x can say /ks/, and y can be a vowel.", (
-        ("Which word starts with c saying /s/?", ("cent", "cat", "quit"), "cent", "Listen for /s/ at the start."),
-        ("Which word starts with g saying /j/?", ("gem", "gum", "cat"), "gem", "Listen for /j/ at the start."),
+        ("Type /s/ /short e/ /n/ /t/. Use c for /s/.", (), "cent", "C can say /s/ before e.", (), "", "spelling"),
+        ("Type /j/ /short e/ /m/. Use g for /j/.", (), "gem", "G can say /j/ before e.", (), "", "spelling"),
         ("Which word starts with qu saying /kw/?", ("quit", "kit", "yet"), "quit", "Q is followed by u here."),
         ("Which word ends with x saying /ks/?", ("box", "bed", "bug"), "box", "Listen for two sounds at the end."),
-        ("In fly, what sound does y spell?", ("/long i/", "/y/", "/short i/"), "/long i/", "Y can be a vowel at the end of a word."),
+        ("Type /f/ /l/ /long i/. Use y for long i.", (), "fly", "Y can be a vowel at the end of a word.", (), "", "spelling"),
     )),
     ("Kindergarten high-frequency words", "RF.K.3c", "Practice common words you will see often. Some are not easy to sound out one letter at a time.", (
         ("Find the high-frequency word the.", ("the", "then", "they"), "the", "Look at all three letters."),
