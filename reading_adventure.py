@@ -63,7 +63,9 @@ class Activity:
         if question.kind == "choice":
             if answer not in question.choices:
                 raise ValueError("Answer must be one of the choices")
-            correct, feedback = answer == question.answer, "Not quite. Take another look and try again!"
+            correct = answer == question.answer
+            feedback = (f"Not quite. Hint: {question.hint}" if question.hint
+                        else "Not quite. Take another look and try again!")
         elif question.kind == "spelling":
             if not answer.strip() or not answer.strip().isascii() or not answer.strip().isalpha():
                 raise ValueError("Type a word using letters before checking.")

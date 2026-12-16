@@ -117,6 +117,17 @@ class PhonicsTests(unittest.TestCase):
 
 
 class GameTests(unittest.TestCase):
+    def test_wrong_choice_shows_targeted_hint_before_retry(self):
+        profile = LearnerProfile()
+        activity = make_activity(profile, 0, 0, "story")
+        question = activity.question
+        wrong = next(choice for choice in question.choices if choice != question.answer)
+
+        self.assertFalse(activity.answer(wrong))
+        self.assertIn(f"Hint: {question.hint}", activity.feedback)
+        self.assertTrue(activity.answer(question.answer))
+        self.assertEqual([attempt.aided for attempt in profile.history], [False, True])
+
     def test_recommendation_uses_practiced_mastery_then_unseen_skills(self):
         profile = LearnerProfile()
         for _ in range(3):
