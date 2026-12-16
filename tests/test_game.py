@@ -152,7 +152,7 @@ class GameTests(unittest.TestCase):
     def test_curriculum_question_integrity(self):
         for world in WORLDS:
             self.assertGreaterEqual(len(world.lessons), 10)
-            self.assertLessEqual(len(world.lessons), 15)
+            self.assertLessEqual(len(world.lessons), 16)
             for lesson in world.lessons:
                 self.assertEqual(len(lesson.questions), 5)
                 for question in lesson.questions:
@@ -228,6 +228,20 @@ class GameTests(unittest.TestCase):
             self.assertTrue(passages)
             self.assertGreaterEqual(
                 max(passages.count(passage) for passage in set(passages)), 2)
+
+    def test_print_concept_lessons_cover_basic_print_features(self):
+        lesson_titles = {"K": "Print concepts", "1": "Print concepts and sentences"}
+        expected_answers = {
+            "K": {"left", "3", "m", "title and author"},
+            "1": {"spaces", "We read a book.", "3", "?", "left"},
+        }
+        for world in WORLDS[:2]:
+            lesson = next(lesson for lesson in world.lessons
+                          if lesson.title == lesson_titles[world.grade])
+            self.assertEqual(len(lesson.questions), 5)
+            self.assertEqual(lesson.skill, f"RF.{world.grade}.1")
+            answers = {question.answer for question in lesson.questions}
+            self.assertTrue(expected_answers[world.grade] <= answers)
 
     def test_every_lesson_completes_in_both_modes(self):
         profile = LearnerProfile()

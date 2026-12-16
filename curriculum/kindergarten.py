@@ -107,4 +107,11 @@ LESSONS = (
         ("Which animals sit in the second passage?", ("hen and pig", "cat and dog", "dog and hen"), "hen and pig", "Read the second passage again.", (), "A hen and a pig sit."),
         ("What are the hen and pig doing?", ("They sit", "They run", "They hop"), "They sit", "Find what the animals do.", (), "A hen and a pig sit."),
     )),
+    ("Print concepts", "RF.K.1", "Print carries a message. English print goes from left to right and top to bottom. Spaces mark word boundaries; letters make words, and words make sentences.", (
+        ("Where do you start reading an English line?", ("left", "right", "bottom"), "left", "Follow the words across the line."),
+        ("Where do you look after reaching the end of a line?", ("the next line below", "the last page", "the cover"), "the next line below", "Read from the top of the page downward."),
+        ("How many words are in 'The cat sat.'?", ("3", "2", "4"), "3", "Spaces separate the words."),
+        ("Which choice is one letter, not a word?", ("m", "map", "sun"), "m", "A word can have more than one letter."),
+        ("What can a book cover show?", ("title and author", "number of syllables", "the last sound"), "title and author", "Look at the front of a book."),
+    )),
 )

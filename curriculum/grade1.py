@@ -107,4 +107,11 @@ LESSONS = (
         ("Which split shows the two parts in sunshine?", ("sun | shine", "su | nshine", "sunshine |"), "sun | shine", "Read both parts in order."),
         ("Which word has two syllables?", ("picnic", "flag", "fish"), "picnic", "Clap pic - nic."),
     )),
+    ("Print concepts and sentences", "RF.1.1", "Use spaces to separate words. A sentence starts with a capital letter and ends with punctuation. Read English print from left to right.", (
+        ("What separates words in a sentence?", ("spaces", "capital letters", "commas"), "spaces", "Look between the printed words."),
+        ("Which sentence starts with a capital and ends with a period?", ("We read a book.", "we read a book", "We read a book?"), "We read a book.", "Check the first letter and the ending mark."),
+        ("How many words are in 'The dog ran.'?", ("3", "2", "4"), "3", "Count the words between spaces."),
+        ("Which mark shows that a sentence asks a question?", ("?", ".", ","), "?", "Look at the mark at the end."),
+        ("Where do you start reading an English line?", ("left", "right", "bottom"), "left", "Follow the words across the line."),
+    )),
 )

@@ -16,11 +16,11 @@ computed from `curriculum/*.py`.
 
 | Grade | Lessons | Questions | Choice | Typed spelling | Rhyme | Sound boxes |
 |---|---:|---:|---:|---:|---:|---:|
-| K | 15 | 75 | 53 | 15 | 2 | 5 |
-| 1 | 15 | 75 | 51 | 19 | 0 | 5 |
+| K | 16 | 80 | 58 | 15 | 2 | 5 |
+| 1 | 16 | 80 | 56 | 19 | 0 | 5 |
 | 2 | 14 | 70 | 56 | 14 | 0 | 0 |
 | 3 | 14 | 70 | 65 | 5 | 0 | 0 |
-| **Total** | **58** | **290** | **225** | **53** | **2** | **10** |
+| **Total** | **60** | **300** | **235** | **53** | **2** | **10** |
 
 The grade-banded starter word lists contain 13 K, 14 Grade 1, 15 Grade 2, and
 12 Grade 3 words. They are used in recognition questions; they are not complete
@@ -36,7 +36,7 @@ and rejects unreviewed words rather than assigning them guessed pronunciations.
 | Encoding and spelling | Typed spelling is present in all grades, with sound-by-sound prompts, tile building, and reviewed-target feedback. | Not every taught pattern has systematic dictation, sorting, and spelling practice. Grade 3 has one five-item multisyllabic spelling lesson; spelling error analysis is limited to the curated bank. |
 | High-frequency and irregular words | Each grade has a short grade-banded recognition set. Lessons explain that frequent words are not automatically irregular and prompt learners to notice unexpected spelling parts. | The lists are starter selections, not complete research-based lists. Decodable versus irregular word-part analysis is introductory, and cumulative mixed review is limited. |
 | Connected text and fluency | K–1 have short repeated passages; Grades 2–3 have short passage questions, including expression and rereading prompts. | Progress records question answers, not oral-reading miscues or words per minute. There is no speech recording, automated oral accuracy scoring, or timed fluency assessment. Text quantity, genres, and pattern control remain limited. |
-| Print concepts | — | No dedicated sequence for directionality, word boundaries, letters-versus-words, sentence features, or book/print features was found. |
+| Print concepts | K and Grade 1 have five-item lessons on directionality, word boundaries, letters-versus-words, and basic book/sentence features. | Coverage is introductory. More book/print features and a later-grade progression are still needed. |
 | Comprehension | Grade 2 includes literal passage questions. Grade 3 adds simple inference and text-evidence questions. | Passages are very short and practice is mostly multiple choice. Vocabulary-in-context, retelling, main idea, and a broader literary/informational text set need development. |
 | Instruction and adaptation | Academy presents a teaching card, two guided questions, and three independent questions. The lesson menu recommends a skill using evidence and mastery. | Recommendations do not change the question set, provide alternate remediation items, or perform diagnostic placement. Guided teaching is brief and largely static. |
 | Assessment and reporting | Attempts, aided status, stars, skill-level weighted mastery, and a readiness indicator are saved and shown to the learner/parent. | The readiness rule is a practice heuristic, not validated assessment. RF labels are organizational tags rather than a verified standards map; oral-reading accuracy is not measured. |
@@ -44,8 +44,8 @@ and rejects unreviewed words rather than assigning them guessed pronunciations.
 
 ## Next coverage priorities
 
-1. Add explicit K–1 print-concept lessons and verify the word-boundary and
-   directionality sequence.
+1. Extend print-concept practice beyond the introductory K–1 lessons and verify
+   the full word-boundary and book/print-feature sequence.
 2. Expand reviewed pronunciations and spelling items per taught pattern without
    inferring pronunciations for unreviewed words.
 3. Add alternate guided/remediation items and diagnostic placement before
