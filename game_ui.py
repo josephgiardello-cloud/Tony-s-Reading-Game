@@ -253,7 +253,9 @@ class ReadingUI:
         if a.stage == "feedback":
             return a.feedback + " Continue to the next question."
         q = a.question
-        options = " ".join(f"Choice {i + 1}: {choice}." for i, choice in enumerate(q.choices))
+        options = " ".join(
+            f"Choice {i + 1}: {choice}."
+            for i, choice in enumerate(a.display_choices))
         hint = " Hint: " + q.hint if self.show_hint else ""
         entry = ""
         if q.kind == "spelling":
@@ -559,7 +561,7 @@ class ReadingUI:
                             self.screen.blit(image, image.get_rect(center=box.center))
                     self.button("Check sounds", (270, 465, 235, 52), self.submit_typed, GREEN)
                 else:
-                    for i, choice in enumerate(q.choices):
+                    for i, choice in enumerate(a.display_choices):
                         self.button(f"{i + 1}. {choice}", (270 + i * 250, 410, 225, 58),
                                     lambda choice=choice: self.answer(choice))
                 hint_label = "Hint" if q.kind in ("spelling", "rhyme") else "Hint (H)"
@@ -624,8 +626,8 @@ class ReadingUI:
                     self.speaker()
                 elif pygame.K_1 <= event.key <= pygame.K_9:
                     index = event.key - pygame.K_1
-                    if index < len(self.activity.question.choices):
-                        self.answer(self.activity.question.choices[index])
+                    if index < len(self.activity.display_choices):
+                        self.answer(self.activity.display_choices[index])
 
 
 def run():

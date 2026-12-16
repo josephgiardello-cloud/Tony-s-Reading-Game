@@ -413,7 +413,7 @@ class UISmokeTests(unittest.TestCase):
                                 key(ord(char), char)
                             key(pygame.K_RETURN)
                         else:
-                            index = question.choices.index(question.answer)
+                            index = ui.activity.display_choices.index(question.answer)
                             key(pygame.K_1 + index)
 
                     key(pygame.K_RETURN)

@@ -33,9 +33,11 @@ Set a local nickname and grade using the reader profile button on the home
 screen. The grade is informational; all worlds remain available.
 
 Use the mouse or Tab / arrow keys and Enter / Space; Shift-Tab moves backward.
-Press 1-3 to answer, H for a hint on multiple-choice questions, F2 to read the
-current screen, and Escape to go back. Local voice is off by default. On Windows,
-choose **Enable local voice** on the home screen to opt in for this session;
+Press 1-3 to answer. Multiple-choice options are shuffled when each question
+appears, so the correct position is not a clue. Press H for a hint on
+multiple-choice questions, F2 to read the current screen, and Escape to go
+back. Local voice is off by default. On Windows, choose **Enable local voice**
+on the home screen to opt in for this session;
 choose **Turn local voice off** to stop speech. The voice uses Windows
 System.Speech locally and sends nothing online. On other platforms it is not
 available; an error is shown instead. Speech errors are shown in the game and

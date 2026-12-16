@@ -1,5 +1,6 @@
 """Display-independent game rules for Story and Reading Academy."""
-from dataclasses import dataclass
+from dataclasses import dataclass, field
+from random import Random
 from curriculum import Lesson, Question, WORLDS
 from learning import LearnerProfile
 from phonics_engine import (WORD_BANK, check_rhyme, check_segmentation,
@@ -18,12 +19,20 @@ class Activity:
     attempted: bool = False
     earned: int = 0
     feedback: str = ""
+    rng: Random = field(default_factory=Random, repr=False, compare=False)
+    display_choices: tuple[str, ...] = field(init=False, default=())
 
     def __post_init__(self):
         if self.mode not in ("story", "academy"):
             raise ValueError("Unknown game mode")
         if self.mode == "academy":
             self.stage = "teaching"
+        self._shuffle_choices()
+
+    def _shuffle_choices(self) -> None:
+        choices = list(self.question.choices)
+        self.rng.shuffle(choices)
+        self.display_choices = tuple(choices)
 
     @property
     def question(self) -> Question:
@@ -106,6 +115,7 @@ class Activity:
                 self.profile.award_stars(self.lesson_id, self.earned)
             return
         self.index += 1
+        self._shuffle_choices()
         self.stage = "question"
         self.aided = self.mode == "academy" and self.index < 2
         self.attempted = False

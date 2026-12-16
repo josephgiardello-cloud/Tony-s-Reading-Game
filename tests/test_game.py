@@ -2,6 +2,8 @@ import json
 import re
 import tempfile
 import unittest
+from collections import Counter
+from random import Random
 from pathlib import Path
 
 from curriculum import WORLDS
@@ -9,7 +11,7 @@ from learning import LearnerProfile, recommended_skill
 from phonics_engine import (SIGHT_WORDS, WORD_BANK, blend, check_rhyme, check_segmentation,
                             check_spelling, generate_word, phonemes,
                             possible_phonemes, rhyming_words, segment_graphemes)
-from reading_adventure import make_activity
+from reading_adventure import Activity, make_activity
 from storage import load_profile, save_profile
 
 
@@ -117,14 +119,49 @@ class PhonicsTests(unittest.TestCase):
 
 
 class GameTests(unittest.TestCase):
+    def test_choice_answer_positions_are_balanced_across_curriculum(self):
+        profile = LearnerProfile()
+        rng = Random(20261216)
+        positions_by_grade = {}
+        for world in WORLDS:
+            positions = positions_by_grade.setdefault(world.grade, Counter())
+            for lesson_index, lesson in enumerate(world.lessons):
+                activity = Activity(lesson, f"{world.grade}:{lesson_index}",
+                                    "story", profile, rng=rng)
+                for question in lesson.questions:
+                    if question.kind == "choice":
+                        self.assertEqual(set(activity.display_choices),
+                                         set(question.choices))
+                        positions[activity.display_choices.index(question.answer)] += 1
+                    answer = question.answer
+                    if question.kind == "segmenting":
+                        answer = " | ".join(phonemes(answer))
+                    elif question.kind == "rhyme":
+                        answer = rhyming_words(answer)[0]
+                    self.assertTrue(activity.answer(answer))
+                    activity.advance()
+
+        for world in WORLDS:
+            positions = positions_by_grade[world.grade]
+            total = sum(positions.values())
+            expected = total / 3
+            tolerance = max(8, total * 0.2)
+            self.assertEqual(total, sum(
+                question.kind == "choice"
+                for lesson in world.lessons for question in lesson.questions))
+            self.assertTrue(all(abs(positions[index] - expected) <= tolerance
+                                for index in range(3)), positions)
+
     def test_wrong_choice_shows_targeted_hint_before_retry(self):
         profile = LearnerProfile()
         activity = make_activity(profile, 0, 0, "story")
         question = activity.question
         wrong = next(choice for choice in question.choices if choice != question.answer)
+        displayed_choices = activity.display_choices
 
         self.assertFalse(activity.answer(wrong))
         self.assertIn(f"Hint: {question.hint}", activity.feedback)
+        self.assertEqual(activity.display_choices, displayed_choices)
         self.assertTrue(activity.answer(question.answer))
         self.assertEqual([attempt.aided for attempt in profile.history], [False, True])
 
