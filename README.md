@@ -40,13 +40,13 @@ Press 1-3 to answer. Multiple-choice options are shuffled when each question
 appears, so the correct position is not a clue. Press H for a hint on
 multiple-choice questions, F2 to read the current screen, and Escape to go
 back. Choose **Skip** if you are stuck; skipped questions earn no star and do
-not add correctness evidence. Local voice is off by default. On Windows, choose
-**Enable local voice**
-on the home screen to opt in for this session;
-choose **Turn local voice off** to stop speech. The voice uses Windows
-System.Speech locally and sends nothing online. On other platforms it is not
-available; an error is shown instead. Speech errors are shown in the game and
-details are printed in the console.
+not add correctness evidence. Local voice is off by default. Choose
+**Enable local voice** on the home screen to opt in for this session; choose
+**Turn local voice off** to stop speech. Windows uses System.Speech, macOS uses
+the built-in `say` engine, and Linux uses installed `espeak-ng` or `espeak`.
+Speech runs locally and sends nothing online. Unsupported or missing engines
+show an error; mobile platforms are not supported. Speech errors are shown in
+the game and details are printed in the console.
 
 When voice is enabled, F2 and the Speaker button read the current content, and
 keyboard focus changes are spoken. These actions during a question count as
@@ -112,7 +112,7 @@ inventory and explicit gaps.
 * `game_ui.py` contains Pygame rendering and input.
 * `visuals.py` loads world artwork and provides drawn fallbacks; the UI caches it.
 * `assets/` contains the world backgrounds, companions, and interface font.
-* `voice.py` provides optional Windows-local text-to-speech.
+* `voice.py` provides optional platform-native local text-to-speech.
 * `phonics_engine.py` contains reviewed phoneme labels, sound and spelling
   checks, curated word generators, rhyming checks and sight-word lists.
 * `learning.py` and `storage.py` manage evidence and local persistence.
