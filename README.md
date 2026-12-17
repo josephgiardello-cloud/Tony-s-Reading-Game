@@ -82,7 +82,8 @@ unaided work. Guided answers, hinted answers, tile use, read-aloud/focus speech
 during a question, and retries count as aided.
 New attempts also store a timestamp, skill, result and activity type. Saves from
 version 1 keep their accumulated counts and stars, but cannot reconstruct old
-individual attempts or timestamps.
+individual attempts or timestamps. Version 1 and 2 saves load without a
+starting-point suggestion and are upgraded on the next save.
 Mastery is a simple weighted accuracy (aided attempts count half); readiness
 requires at least three unaided attempts and 80% weighted accuracy. These
 numbers are practice indicators, not formal assessment. Skills use
@@ -96,6 +97,14 @@ informational view, not a protected parent account or a formal assessment.
 The lesson menu also suggests the weakest practiced skill that is not ready,
 then an unattempted skill; once all skills are ready, it suggests the lowest
 mastery skill. Suggestions never lock lessons or prevent learner choice.
+For another starting point, choose **Find a starting lesson** in a grade's
+lesson menu. Four existing multiple-choice questions sample selected skills;
+a grown-up may read them, and any question can be skipped. The suggestion is
+the lesson linked to the first missed or skipped question, or the last sampled
+lesson if all are correct. Skipping every question gives no new suggestion.
+This brief check is not validated diagnostic placement and does not assess
+every skill. It records no answers, stars, or mastery evidence. Its suggestion
+is saved until a lesson in that grade is started; learners may choose any lesson.
 After a missed or skipped multiple-choice question, the game offers the same
 question with two choices and a hint. This easier review is not scored and
 does not add mastery evidence. In the four lessons with generated questions,
@@ -124,6 +133,7 @@ inventory and explicit gaps.
 * `visuals.py` loads world artwork and provides drawn fallbacks; the UI caches it.
 * `assets/` contains the world backgrounds, companions, and interface font.
 * `voice.py` provides optional platform-native local text-to-speech.
+* `placement.py` contains the brief, unvalidated starting-point checks.
 * `phonics_engine.py` contains reviewed phoneme labels, sound and spelling
   checks, curated word generators, rhyming checks and sight-word lists.
 * `learning.py` and `storage.py` manage evidence and local persistence.

@@ -68,6 +68,7 @@ class LearnerProfile:
     name: str = "Reader"
     grade: str = "K"
     history: list[Evidence] = field(default_factory=list)
+    placement: dict[str, int] = field(default_factory=dict)
 
     def record(self, skill: str, correct: bool, aided: bool, activity: str = "practice") -> None:
         self.evidence.setdefault(skill, SkillEvidence()).record(correct, aided)

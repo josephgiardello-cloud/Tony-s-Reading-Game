@@ -5,6 +5,7 @@ from datetime import datetime
 from pathlib import Path
 import tempfile
 
+from curriculum import WORLDS
 from learning import Evidence, LearnerProfile, SkillEvidence
 
 
@@ -20,7 +21,7 @@ def load_profile(path: Path | None = None) -> LearnerProfile:
     try:
         with path.open(encoding="utf-8") as file:
             data = json.load(file)
-        if not isinstance(data, dict) or type(data.get("version")) is not int or data["version"] not in (1, 2):
+        if not isinstance(data, dict) or type(data.get("version")) is not int or data["version"] not in (1, 2, 3):
             raise ValueError("Unsupported save format")
         evidence, stars = data["evidence"], data["stars"]
         if not isinstance(evidence, dict) or not isinstance(stars, dict):
@@ -56,7 +57,14 @@ def load_profile(path: Path | None = None) -> LearnerProfile:
             if timestamp.utcoffset() is None:
                 raise ValueError("Evidence timestamp must include a timezone")
             history.append(Evidence(**item))
-        return LearnerProfile(parsed, stars, name, grade, history)
+        placement = data["placement"] if data["version"] == 3 else {}
+        worlds = {world.grade: world for world in WORLDS}
+        if not isinstance(placement, dict) or any(
+                grade not in worlds or type(index) is not int or
+                not 0 <= index < len(worlds[grade].lessons)
+                for grade, index in placement.items()):
+            raise ValueError("Invalid placement suggestion")
+        return LearnerProfile(parsed, stars, name, grade, history, placement)
     except (OSError, ValueError, KeyError, TypeError) as exc:
         raise ValueError(f"Could not load progress from {path}: {exc}") from exc
 
@@ -64,9 +72,10 @@ def load_profile(path: Path | None = None) -> LearnerProfile:
 def save_profile(profile: LearnerProfile, path: Path | None = None) -> None:
     path = path or default_path()
     path.parent.mkdir(parents=True, exist_ok=True)
-    data = {"version": 2, "evidence": {k: vars(v) for k, v in profile.evidence.items()},
+    data = {"version": 3, "evidence": {k: vars(v) for k, v in profile.evidence.items()},
             "stars": profile.stars, "name": profile.name, "grade": profile.grade,
-            "history": [vars(item) for item in profile.history]}
+            "history": [vars(item) for item in profile.history],
+            "placement": profile.placement}
     temp_name = None
     try:
         with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=path.parent,

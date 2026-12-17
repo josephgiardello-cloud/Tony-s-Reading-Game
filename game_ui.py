@@ -4,6 +4,7 @@ import pygame
 from curriculum import WORLDS
 from phonics_engine import phonemes
 from learning import recommended_skill
+from placement import PlacementCheck
 from reading_adventure import make_activity
 from storage import load_profile, save_profile
 from voice import LocalVoice
@@ -41,6 +42,7 @@ class ReadingUI:
         self.lesson_page = 0
         self.progress_page = 0
         self.activity = None
+        self.placement_check = None
         self.buttons = []
         self.button_art = {}
         self.selected = 0
@@ -163,11 +165,32 @@ class ReadingUI:
 
     def start_lesson(self, index):
         self.activity = make_activity(self.profile, self.world_index, index, self.mode)
+        grade = WORLDS[self.world_index].grade
+        if grade in self.profile.placement:
+            del self.profile.placement[grade]
+            self.persist()
         self.page = "activity"
         self.selected = 0
         self.show_hint = False
         self.notice = ""
         self.prepare_question_input()
+
+    def start_placement(self):
+        self.voice.stop()
+        self.placement_check = PlacementCheck(WORLDS[self.world_index])
+        self.page = "placement"
+        self.selected = 0
+        self.notice = ""
+
+    def answer_placement(self, choice):
+        self.voice.stop()
+        self.placement_check.answer(choice)
+        self.selected = 0
+        if self.placement_check.complete:
+            suggestion = self.placement_check.suggestion()
+            if suggestion is not None:
+                self.profile.placement[self.placement_check.world.grade] = suggestion
+                self.persist()
 
     def prepare_question_input(self):
         self.typed_answer = ""
@@ -183,7 +206,7 @@ class ReadingUI:
         self.voice.stop()
         self.selected = 0
         self.notice = ""
-        if self.page == "activity":
+        if self.page in ("activity", "placement"):
             self.page = "lessons"
         elif self.page == "lessons":
             self.page = "worlds"
@@ -230,9 +253,13 @@ class ReadingUI:
         if self.page == "worlds":
             return "Choose a world. " + ". ".join(f"Grade {w.grade}, {w.name}" for w in WORLDS)
         if self.page == "lessons":
-            lessons = WORLDS[self.world_index].lessons
+            world = WORLDS[self.world_index]
+            lessons = world.lessons
             start = self.lesson_page * LESSONS_PER_PAGE
-            return "Choose a lesson. " + ". ".join(lesson.title for lesson in lessons[start:start + LESSONS_PER_PAGE])
+            index = self.profile.placement.get(world.grade)
+            suggestion = f" Suggested starting lesson: {lessons[index].title}." if index is not None else ""
+            return ("Choose a lesson." + suggestion + " Find a starting lesson offers an optional check. " +
+                    ". ".join(lesson.title for lesson in lessons[start:start + LESSONS_PER_PAGE]))
         if self.page == "profile":
             return f"Reader profile. Name {self.profile_name}. Grade {self.profile_grade}."
         if self.page == "progress":
@@ -245,6 +272,20 @@ class ReadingUI:
                        for skill, e in items[start:start + SKILLS_PER_PAGE]]
             return (f"Reader progress. {sum(self.profile.stars.values())} best story stars. " +
                     (" ".join(details) if details else "No practice recorded yet."))
+        if self.page == "placement":
+            check = self.placement_check
+            if check.complete:
+                suggestion = check.suggestion()
+                if suggestion is None:
+                    return "No new suggestion. Choose a lesson or try again; any earlier suggestion is unchanged."
+                title = check.world.lessons[suggestion].title
+                return f"Suggested starting lesson: {title}. This is not a diagnosis. You may choose any lesson."
+            question = check.question
+            choices = " ".join(f"Choice {i + 1}: {choice}."
+                               for i, choice in enumerate(check.choices))
+            return (f"Starting-point check, question {len(check.results) + 1} of {len(check.probes)}. "
+                    "This is not a diagnosis. No mastery evidence or stars are recorded. "
+                    f"{question.passage} {question.prompt} {choices} Skip if unsure.")
         a = self.activity
         if a.stage == "teaching":
             return f"{a.lesson.title}. Teaching. {a.lesson.teaching}"
@@ -357,7 +398,7 @@ class ReadingUI:
                 self.notice = "Local voice failed. See the console for details."
             else:
                 self.status = "Local voice failed. See the console for details."
-        scene = self.world_index if self.page in ("activity", "lessons") else 1
+        scene = self.world_index if self.page in ("activity", "lessons", "placement") else 1
         self.screen.blit(self.backgrounds[scene], (0, 0))
         if self.page != "activity":
             self.screen.blit(self.wash, (0, 80))
@@ -416,13 +457,18 @@ class ReadingUI:
             self.button("Back", (60, 540, 160, 55), self.back)
         elif self.page == "lessons":
             world = WORLDS[self.world_index]
-            recommended = recommended_skill(
-                tuple(lesson.skill for lesson in world.lessons), self.profile.evidence)
-            recommended_index = next(
-                index for index, lesson in enumerate(world.lessons)
-                if lesson.skill == recommended)
+            placement_index = self.profile.placement.get(world.grade)
+            if placement_index is None:
+                recommended = recommended_skill(
+                    tuple(lesson.skill for lesson in world.lessons), self.profile.evidence)
+                recommended_index = next(
+                    index for index, lesson in enumerate(world.lessons)
+                    if lesson.skill == recommended)
+            else:
+                recommended_index = placement_index
             self.text(world.name, 60, 103, self.title_font)
-            self.text(f"Next: {world.lessons[recommended_index].title}",
+            prefix = "Start" if placement_index is not None else "Next"
+            self.text(f"{prefix}: {world.lessons[recommended_index].title}",
                       650, 113, self.small, GREEN)
             self.wrap(world.description, 60, 155, 950)
             start = self.lesson_page * LESSONS_PER_PAGE
@@ -445,6 +491,10 @@ class ReadingUI:
                 self.button("Next", (500, 575, 170, 55), lambda: self.change_lesson_page(1))
             self.button("Start recommended", (690, 575, 330, 55),
                         lambda i=recommended_index: self.start_lesson(i), GREEN)
+            self.button("Find a starting lesson", (690, 510, 330, 55),
+                        self.start_placement, GREEN)
+        elif self.page == "placement":
+            self.render_placement()
         else:
             self.render_activity()
         self.draw_buttons()
@@ -486,6 +536,39 @@ class ReadingUI:
             self.button("Previous", (280, 590, 170, 50), lambda: self.change_progress_page(-1))
         if self.progress_page + 1 < pages:
             self.button("Next", (500, 590, 170, 50), lambda: self.change_progress_page(1))
+
+    def render_placement(self):
+        check = self.placement_check
+        self.text(f"Grade {check.world.grade}: starting-point check", 60, 105, self.title_font)
+        if check.complete:
+            suggestion = check.suggestion()
+            if suggestion is None:
+                self.wrap("No new suggestion because every question was skipped. "
+                          "Any earlier suggestion is unchanged. Choose any lesson or try again.",
+                          60, 225, 950)
+            else:
+                title = check.world.lessons[suggestion].title
+                self.wrap(f"Suggested starting lesson: {title}", 60, 225, 950, self.title_font)
+                self.wrap("This is a quick check, not a diagnosis. You may choose any lesson.",
+                          60, 310, 950)
+            self.button("Back to lessons", (60, 540, 300, 58), self.back, GREEN)
+            self.button("Try again", (390, 540, 220, 58), self.start_placement)
+            return
+        self.wrap("Four questions. A grown-up may read them. Skip if unsure. "
+                  "No mastery evidence or stars are recorded.", 60, 165, 950)
+        self.text(f"Question {len(check.results) + 1} of {len(check.probes)}",
+                  60, 250, self.small)
+        question = check.question
+        y = 285
+        if question.passage:
+            y = self.wrap(question.passage, 60, y, 950) + 8
+        self.wrap(question.prompt, 60, y, 950)
+        for i, choice in enumerate(check.choices):
+            self.button(f"{i + 1}. {choice}", (60 + i * 320, 420, 290, 58),
+                        lambda choice=choice: self.answer_placement(choice))
+        self.button("Skip", (60, 540, 150, 58), lambda: self.answer_placement(None), GREEN)
+        self.button("Speaker (F2)", (240, 540, 220, 58), self.speaker, GREEN)
+        self.button("Cancel", (490, 540, 180, 58), self.back)
 
     def render_activity(self):
         a = self.activity
@@ -648,6 +731,11 @@ class ReadingUI:
                     self.profile_name = self.profile_name[:-1]
                 elif len(self.profile_name) < 24 and getattr(event, "unicode", "") in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789 -'":
                     self.profile_name += getattr(event, "unicode", "")
+            elif (self.page == "placement" and not self.placement_check.complete and
+                  event.key in (pygame.K_1, pygame.K_2, pygame.K_3)):
+                index = event.key - pygame.K_1
+                if index < len(self.placement_check.choices):
+                    self.answer_placement(self.placement_check.choices[index])
             elif self.page == "activity" and self.activity.stage == "question":
                 if self.activity.question.kind in ("spelling", "segmenting", "rhyme"):
                     if self.tile_mode and event.key == pygame.K_BACKSPACE:

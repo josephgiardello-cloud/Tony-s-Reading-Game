@@ -38,6 +38,89 @@ class UISmokeTests(unittest.TestCase):
         finally:
             pygame.quit()
 
+    def test_placement_check_saves_and_starts_suggested_lesson(self):
+        pygame.init()
+        try:
+            with tempfile.TemporaryDirectory() as directory:
+                path = Path(directory) / "progress.json"
+                profile = LearnerProfile()
+                ui = ReadingUI(pygame.display.set_mode((WIDTH, HEIGHT)), profile)
+                ui.choose_world(1)
+                with patch("game_ui.save_profile", side_effect=lambda p: save_profile(p, path)):
+                    ui.render()
+                    action = next(action for _, action, label, _ in ui.buttons
+                                  if label == "Find a starting lesson")
+                    action()
+                    for index in range(4):
+                        ui.render()
+                        question = ui.placement_check.question
+                        answer = (next(choice for choice in question.choices
+                                       if choice != question.answer)
+                                  if index == 2 else question.answer)
+                        key = pygame.K_1 + ui.placement_check.choices.index(answer)
+                        ui.handle(pygame.event.Event(pygame.KEYDOWN, key=key, unicode=""))
+                    self.assertTrue(ui.placement_check.complete)
+                    self.assertEqual(profile.placement, {"1": 12})
+                    self.assertEqual(load_profile(path).placement, {"1": 12})
+                    self.assertEqual(profile.history, [])
+                    self.assertEqual(profile.evidence, {})
+                    self.assertEqual(profile.stars, {})
+                    self.assertIn("not a diagnosis", ui.screen_text())
+                    ui.render()
+                    ui = ReadingUI(pygame.display.set_mode((WIDTH, HEIGHT)), load_profile(path))
+                    ui.choose_world(1)
+                    self.assertIn("Common vowel teams", ui.screen_text())
+                    ui.render()
+                    action = next(action for _, action, label, _ in ui.buttons
+                                  if label == "Start recommended")
+                    action()
+                    self.assertEqual(ui.activity.lesson_id, "1:12")
+                    self.assertEqual(load_profile(path).placement, {})
+        finally:
+            pygame.quit()
+
+    def test_placement_can_be_cancelled_or_skipped_without_a_new_suggestion(self):
+        pygame.init()
+        try:
+            profile = LearnerProfile(placement={"K": 8})
+            ui = ReadingUI(pygame.display.set_mode((WIDTH, HEIGHT)), profile)
+            ui.choose_world(0)
+            ui.start_placement()
+            ui.answer_placement(None)
+            ui.back()
+            self.assertEqual(profile.placement, {"K": 8})
+            ui.start_placement()
+            for _ in range(4):
+                ui.answer_placement(None)
+            self.assertIsNone(ui.placement_check.suggestion())
+            self.assertEqual(profile.placement, {"K": 8})
+            self.assertEqual(profile.history, [])
+            self.assertIn("earlier suggestion is unchanged", ui.screen_text())
+        finally:
+            pygame.quit()
+
+    def test_placement_questions_fit_the_screen(self):
+        pygame.init()
+        try:
+            ui = ReadingUI(pygame.display.set_mode((WIDTH, HEIGHT)), LearnerProfile())
+            for world_index, world in enumerate(WORLDS):
+                ui.choose_world(world_index)
+                ui.start_placement()
+                while not ui.placement_check.complete:
+                    question = ui.placement_check.question
+                    y = 285
+                    if question.passage:
+                        y = ui.wrap(question.passage, 60, y, 950) + 8
+                    y = ui.wrap(question.prompt, 60, y, 950)
+                    self.assertLessEqual(y, 410)
+                    for i, choice in enumerate(ui.placement_check.choices):
+                        label = f"{i + 1}. {choice}"
+                        font = ui.button_font if ui.button_font.size(label)[0] <= 274 else ui.small
+                        self.assertLessEqual(font.size(label)[0], 274)
+                    ui.answer_placement(None)
+        finally:
+            pygame.quit()
+
     def test_world_art_loads_and_matches_world_selection(self):
         pygame.init()
         try:

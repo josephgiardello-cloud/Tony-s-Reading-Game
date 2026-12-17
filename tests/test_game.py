@@ -8,6 +8,7 @@ from pathlib import Path
 
 from curriculum import WORLDS
 from learning import LearnerProfile, recommended_skill
+from placement import PlacementCheck
 from phonics_engine import (SIGHT_WORDS, WORD_BANK, blend, check_rhyme, check_segmentation,
                             check_spelling, generate_word, phonemes,
                             possible_phonemes, rhyming_words, segment_graphemes)
@@ -186,6 +187,43 @@ class GameTests(unittest.TestCase):
         self.assertEqual(
             recommended_skill(("ready", "weak", "unseen"), profile.evidence),
             "weak")
+
+    def test_placement_check_uses_first_unproven_probe(self):
+        for world in WORLDS:
+            for first_unproven in range(4):
+                for skipped in (False, True):
+                    with self.subTest(grade=world.grade, index=first_unproven, skipped=skipped):
+                        check = PlacementCheck(world, rng=Random(3))
+                        with self.assertRaises(ValueError):
+                            check.suggestion()
+                        for index in range(len(check.probes)):
+                            question = check.question
+                            self.assertEqual(set(check.choices), set(question.choices))
+                            if index == first_unproven:
+                                answer = (None if skipped else next(
+                                    choice for choice in question.choices
+                                    if choice != question.answer))
+                            else:
+                                answer = question.answer
+                            check.answer(answer)
+                        self.assertEqual(check.suggestion(), check.probes[first_unproven][0])
+                        with self.assertRaises(ValueError):
+                            check.answer(None)
+
+    def test_placement_check_handles_all_correct_all_skipped_and_invalid_answers(self):
+        for world in WORLDS:
+            with self.subTest(grade=world.grade):
+                check = PlacementCheck(world, rng=Random(1))
+                with self.assertRaises(ValueError):
+                    check.answer("not a choice")
+                self.assertEqual(check.results, [])
+                for _ in check.probes:
+                    check.answer(check.question.answer)
+                self.assertEqual(check.suggestion(), check.probes[-1][0])
+                check = PlacementCheck(world, rng=Random(1))
+                for _ in check.probes:
+                    check.answer(None)
+                self.assertIsNone(check.suggestion())
 
     def test_existing_lesson_ids_still_point_to_same_lessons(self):
         originals = (
@@ -680,6 +718,7 @@ class GameTests(unittest.TestCase):
             profile = LearnerProfile()
             profile.record("RF.K.3a", True, False)
             profile.award_stars("K:0", 3)
+            profile.placement["2"] = 8
             save_profile(profile, path)
             self.assertEqual(load_profile(path), profile)
             path.write_text(json.dumps({"version": 1, "stars": {"K:0": -1},
@@ -687,6 +726,24 @@ class GameTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 load_profile(path)
             self.assertTrue(path.exists())
+
+    def test_placement_save_migration_and_validation(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "progress.json"
+            old_save = {"version": 2, "evidence": {}, "stars": {}, "name": "Reader",
+                        "grade": "K", "history": []}
+            path.write_text(json.dumps(old_save), encoding="utf-8")
+            profile = load_profile(path)
+            self.assertEqual(profile.placement, {})
+            profile.placement["1"] = 12
+            save_profile(profile, path)
+            self.assertEqual(load_profile(path).placement, {"1": 12})
+            saved = json.loads(path.read_text(encoding="utf-8"))
+            for invalid in ({"1": -1}, {"1": 100}, {"4": 0}, {"1": True}):
+                saved["placement"] = invalid
+                path.write_text(json.dumps(saved), encoding="utf-8")
+                with self.subTest(placement=invalid), self.assertRaises(ValueError):
+                    load_profile(path)
 
     def test_typed_spelling_evidence_and_existing_save_migration(self):
         with tempfile.TemporaryDirectory() as directory:
