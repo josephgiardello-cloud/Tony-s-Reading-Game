@@ -5,6 +5,7 @@ import unittest
 from collections import Counter
 from random import Random
 from pathlib import Path
+from unittest.mock import patch
 
 from curriculum import WORLDS
 from learning import LearnerProfile, recommended_skill
@@ -339,6 +340,32 @@ class GameTests(unittest.TestCase):
                                             for word in distractors))
             for generator_targets in targets.values():
                 self.assertGreater(len(generator_targets), 1)
+
+    def test_kindergarten_generated_questions_show_real_words_and_clear_language(self):
+        lesson = WORLDS[0].lessons[0]
+        for word in WORD_BANK["cvc"]:
+            with self.subTest(word=word), patch("reading_adventure.generate_word", return_value=word):
+                activity = Activity(lesson, "K:0", "story", LearnerProfile(), rng=Random(1))
+                question = next(q for q in activity.questions if q.generator == "initial_sound")
+                sound = phonemes(word)[0]
+                self.assertIn(f"/{sound}/", question.prompt)
+                self.assertNotIn("CVC", question.prompt)
+                self.assertNotIn("reviewed", question.prompt)
+                self.assertIn(word, question.choices)
+                self.assertTrue(set(question.choices).issubset(WORD_BANK["cvc"]))
+                self.assertEqual(sum(phonemes(choice)[0] == sound for choice in question.choices), 1)
+                self.assertNotIn("{", question.prompt)
+
+    def test_skipping_after_a_wrong_answer_describes_recorded_evidence(self):
+        profile = LearnerProfile()
+        activity = Activity(WORLDS[0].lessons[0], "K:0", "story", profile, rng=Random(0))
+        wrong = next(choice for choice in activity.question.choices
+                     if choice != activity.question.answer)
+        self.assertFalse(activity.answer(wrong))
+        activity.skip()
+        self.assertEqual(len(profile.history), 1)
+        self.assertFalse(profile.history[0].correct)
+        self.assertIn("No additional", activity.feedback)
 
     def test_previously_repeated_curriculum_prompts_are_distinct(self):
         k_rhymes = next(lesson for lesson in WORLDS[0].lessons

@@ -14,6 +14,7 @@ WIDTH, HEIGHT = 1100, 720
 INK = (35, 54, 80)
 BLUE = (31, 94, 157)
 GREEN = (31, 112, 61)
+RED = (153, 43, 43)
 TILE_COLORS = (BLUE, (165, 44, 80), GREEN, (112, 65, 151))
 WHITE = (255, 255, 255)
 PALE = (236, 247, 252)
@@ -90,16 +91,21 @@ class ReadingUI:
     def draw_buttons(self):
         if self.buttons:
             self.selected %= len(self.buttons)
+        mouse = pygame.mouse.get_pos()
         for i, (rect, _, label, color) in enumerate(self.buttons):
-            pygame.draw.rect(self.screen, (36, 75, 96), rect.move(0, 3), border_radius=15)
+            hovered = rect.collidepoint(mouse) and pygame.mouse.get_focused()
+            pygame.draw.rect(self.screen, (36, 75, 96), rect.move(0, 5), border_radius=15)
             if i in self.button_art:
                 self.screen.blit(self.button_art[i], rect)
                 pygame.draw.rect(self.screen, WHITE, rect, 2, border_radius=15)
             else:
-                pygame.draw.rect(self.screen, color, rect, border_radius=15)
-                highlight = tuple(min(255, component + 16) for component in color)
+                fill = tuple(min(255, component + 18) for component in color) if hovered else color
+                pygame.draw.rect(self.screen, fill, rect, border_radius=15)
+                highlight = tuple(min(255, component + 40) for component in fill)
                 pygame.draw.line(self.screen, highlight, (rect.x + 18, rect.y + 4),
                                  (rect.right - 18, rect.y + 4), 2)
+            if hovered:
+                pygame.draw.rect(self.screen, WHITE, rect.inflate(2, 2), 2, border_radius=15)
             if i == self.selected:
                 pygame.draw.rect(self.screen, YELLOW, rect.inflate(6, 6), 4, border_radius=14)
                 pygame.draw.rect(self.screen, INK, rect.inflate(10, 10), 2, border_radius=17)
@@ -220,7 +226,8 @@ class ReadingUI:
         self.selected = 0
 
     def hint(self):
-        self.notice = self.activity.hint()
+        self.activity.hint()
+        self.notice = ""
         self.show_hint = True
 
     def toggle_voice(self):
@@ -324,6 +331,9 @@ class ReadingUI:
             self.notice = str(exc)
             return
         self.notice = self.activity.feedback
+        if (self.show_hint and self.activity.stage == "question" and
+                self.activity.question.kind == "choice"):
+            self.notice = "Not quite. Try again!"
         self.persist()
         self.selected = 0
         if self.voice.enabled:
@@ -419,13 +429,15 @@ class ReadingUI:
         else:
             self.text("Local adventure", 835, 26, self.small)
         if self.page == "home":
+            pygame.draw.rect(self.screen, (197, 216, 222), (44, 111, 1000, 130), border_radius=22)
             pygame.draw.rect(self.screen, WHITE, (40, 105, 1000, 130), border_radius=22)
+            pygame.draw.rect(self.screen, (197, 216, 222), (84, 411, 940, 90), border_radius=20)
             pygame.draw.rect(self.screen, WHITE, (80, 405, 940, 90), border_radius=20)
             pygame.draw.rect(self.screen, WHITE, (410, 602, 400, 45), border_radius=14)
             self.text("Choose your reading adventure!", 60, 120, self.title_font)
             self.wrap(f"Tony says: {self.profile.name}, every try helps your brain grow!", 60, 185, 900)
             self.button("Story Mode", (100, 280, 400, 90), lambda: self.choose_mode("story"))
-            self.button("Reading Academy", (600, 280, 400, 90), lambda: self.choose_mode("academy"))
+            self.button("Reading Academy", (600, 280, 400, 90), lambda: self.choose_mode("academy"), GREEN)
             self.wrap("Story: explore worlds and earn stars. Academy: learn, practice together, then try on your own.",
                       100, 420, 900)
             self.button(f"Reader: {self.profile.name} | Grade {self.profile.grade}",
@@ -433,7 +445,7 @@ class ReadingUI:
             self.button("Parent progress", (625, 525, 350, 60), self.show_progress)
             voice_label = "Turn local voice off" if self.voice.enabled else "Enable local voice"
             self.button(voice_label, (100, 600, 300, 50), self.toggle_voice, GREEN)
-            self.text("Optional Windows voice; no internet.", 425, 612, self.small)
+            self.text("Optional local voice; no internet.", 425, 612, self.small)
         elif self.page == "profile":
             self.text("Your reader profile", 60, 120, self.title_font)
             self.text("Type a name or nickname (24 characters):", 60, 205)
@@ -596,11 +608,11 @@ class ReadingUI:
         else:
             q = a.question
             if a.unscored_review:
-                label = f"Easier practice (not scored)  |  {q.skill}"
+                label = "Easier practice (not scored)"
             elif a.extra_question:
-                label = f"Extra practice (no star)  |  {q.skill}"
+                label = "Extra practice (no star)"
             else:
-                label = f"Question {a.index + 1} of {a.question_count}  |  {q.skill}"
+                label = f"Question {a.index + 1} of {a.question_count}"
             self.text(label, 270, 205, self.small)
             y = 240
             if q.passage:
@@ -692,7 +704,9 @@ class ReadingUI:
             if self.notice:
                 notice_x = 520 if q.kind == "segmenting" else 270
                 notice_width = 500 if q.kind == "segmenting" else 755
-                self.wrap(self.notice, notice_x, 477, notice_width, self.small, (35, 103, 70))
+                notice_color = RED if a.stage == "question" else (
+                    BLUE if self.notice.startswith("Skipped.") else GREEN)
+                self.wrap(self.notice, notice_x, 477, notice_width, self.small, notice_color)
         self.button("Back", (860, 615, 170, 50), self.back)
 
     def _activate_button_at(self, position):
@@ -744,8 +758,12 @@ class ReadingUI:
                         return
                     elif event.key == pygame.K_BACKSPACE:
                         self.typed_answer = self.typed_answer[:-1]
+                        self.selected = next((i for i, (_, action, _, _) in enumerate(self.buttons)
+                                              if action == self.submit_typed), self.selected)
                     elif len(self.typed_answer) < 24 and getattr(event, "unicode", "").isascii() and getattr(event, "unicode", "").isalpha():
                         self.typed_answer += event.unicode
+                        self.selected = next((i for i, (_, action, _, _) in enumerate(self.buttons)
+                                              if action == self.submit_typed), self.selected)
                 elif event.key == pygame.K_h:
                     self.hint()
                 elif event.key == pygame.K_r:

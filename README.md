@@ -42,8 +42,8 @@ Shift-Tab moves backward.
 Press 1-3 to answer. Multiple-choice options are shuffled when each question
 appears, so the correct position is not a clue. Press H for a hint on
 multiple-choice questions, F2 to read the current screen, and Escape to go
-back. Choose **Skip** if you are stuck; skipped questions earn no star and do
-not add correctness evidence. Local voice is off by default. Choose
+back. Choose **Skip** if you are stuck; skipping adds no attempt or star, but
+any earlier incorrect attempts remain recorded. Local voice is off by default. Choose
 **Enable local voice** on the home screen to opt in for this session; choose
 **Turn local voice off** to stop speech. Windows uses System.Speech, macOS uses
 the built-in `say` engine, and Linux uses installed `espeak-ng` or `espeak`.

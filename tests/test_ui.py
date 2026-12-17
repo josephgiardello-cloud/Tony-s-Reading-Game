@@ -577,6 +577,49 @@ class UISmokeTests(unittest.TestCase):
         finally:
             pygame.quit()
 
+    def test_typing_after_using_hint_returns_enter_to_check_answer(self):
+        pygame.init()
+        try:
+            ui = ReadingUI(pygame.display.set_mode((WIDTH, HEIGHT)), LearnerProfile())
+            with patch("game_ui.save_profile"):
+                ui.choose_world(1)
+                ui.start_lesson(3)
+                ui.render()
+                ui.selected = next(i for i, button in enumerate(ui.buttons) if button[2] == "Hint")
+                ui.handle(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_RETURN, unicode=""))
+                self.assertTrue(ui.show_hint)
+                for char in ui.activity.question.answer:
+                    ui.render()
+                    ui.handle(pygame.event.Event(pygame.KEYDOWN, key=ord(char), unicode=char))
+                ui.render()
+                ui.handle(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_RETURN, unicode=""))
+                self.assertEqual(ui.activity.stage, "feedback")
+        finally:
+            pygame.quit()
+
+    def test_hint_is_not_repeated_in_feedback(self):
+        pygame.init()
+        try:
+            profile = LearnerProfile()
+            ui = ReadingUI(pygame.display.set_mode((WIDTH, HEIGHT)), profile)
+            ui.choose_world(0)
+            ui.start_lesson(0)
+            ui.activity = Activity(WORLDS[0].lessons[0], "K:0", "story",
+                                   profile, rng=Random(0))
+            question = ui.activity.question
+            ui.hint()
+            wrong = next(choice for choice in question.choices if choice != question.answer)
+            with patch("game_ui.save_profile"):
+                ui.answer(wrong)
+            with patch.object(ui, "wrap", wraps=ui.wrap) as wrap:
+                ui.render()
+            hints = [call.args[0] for call in wrap.call_args_list
+                     if question.hint in call.args[0]]
+            self.assertEqual(hints, ["Hint: " + question.hint])
+            self.assertEqual(ui.notice, "Not quite. Try again!")
+        finally:
+            pygame.quit()
+
     def test_story_and_academy_keyboard_flow(self):
         pygame.init()
         try:

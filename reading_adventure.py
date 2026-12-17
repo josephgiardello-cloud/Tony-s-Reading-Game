@@ -161,7 +161,7 @@ class Activity:
         if self.stage != "question":
             raise ValueError("Only an unanswered question can be skipped")
         self._request_extra_practice()
-        self.feedback = "Skipped. No correctness evidence or star was earned for this question."
+        self.feedback = "Skipped. No additional attempt or star was recorded."
         self.stage = "feedback"
 
     def _request_extra_practice(self) -> None:

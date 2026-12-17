@@ -8,7 +8,7 @@ LESSONS = (
         ("Which letter begins top?", ("t", "p", "b"), "t", "Top starts with /t/.", ("t", "o", "p")),
         ("Which letter begins hen?", ("h", "m", "t"), "h", "Say /h/ at the start of hen."),
         ("Which letter ends map?", ("p", "m", "t"), "p", "Stretch ma-p and listen at the end."),
-        ("Which reviewed CVC word starts with /{sound}/?", (), "", "Say the first sound in each word.", (), "", "generated", "cvc", "initial_sound"),
+        ("Which word begins with the /{sound}/ sound?", (), "", "Say the first sound in each word.", (), "", "generated", "cvc", "initial_sound"),
     )),
     ("Rhymes and beats", "RF.K.2", "Rhyming words end with the same sounds. A syllable is a beat in a word.", (
         ("Which word rhymes with cat?", ("dog", "hat", "sun"), "hat", "Cat and hat end in /at/."),
