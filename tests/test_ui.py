@@ -138,6 +138,8 @@ class UISmokeTests(unittest.TestCase):
             ui = ReadingUI(pygame.display.set_mode((WIDTH, HEIGHT)), profile)
             ui.choose_world(0)
             ui.start_lesson(0)
+            ui.activity = Activity(WORLDS[0].lessons[0], "K:0", "story",
+                                   profile, rng=Random(0))
             ui.render()
             skip = next(rect for rect, _, label, _ in ui.buttons if label == "Skip")
             ui.handle(pygame.event.Event(
@@ -157,6 +159,29 @@ class UISmokeTests(unittest.TestCase):
                                          pos=continue_button.center))
             self.assertEqual(ui.activity.index, 1)
             self.assertEqual(profile.history, [])
+        finally:
+            pygame.quit()
+
+    def test_extra_practice_is_labeled_and_shows_hint(self):
+        pygame.init()
+        try:
+            profile = LearnerProfile()
+            ui = ReadingUI(pygame.display.set_mode((WIDTH, HEIGHT)), profile)
+            ui.choose_world(0)
+            ui.start_lesson(0)
+            ui.activity = Activity(WORLDS[0].lessons[0], "K:0", "story",
+                                   profile, rng=Random(6))
+            ui.skip()
+            ui.advance()
+            self.assertEqual(ui.activity.stage_name, "Extra practice")
+            self.assertTrue(ui.show_hint)
+            self.assertIn("Extra practice", ui.screen_text())
+            self.assertIn("earns no star", ui.screen_text())
+            self.assertIn(ui.activity.question.hint, ui.screen_text())
+            with patch.object(ui, "text", wraps=ui.text) as text:
+                ui.render()
+            self.assertTrue(any("Extra practice (no star)" in call.args[0]
+                                for call in text.call_args_list))
         finally:
             pygame.quit()
 

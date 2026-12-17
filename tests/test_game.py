@@ -154,7 +154,7 @@ class GameTests(unittest.TestCase):
 
     def test_wrong_choice_shows_targeted_hint_before_retry(self):
         profile = LearnerProfile()
-        activity = make_activity(profile, 0, 0, "story")
+        activity = make_activity(profile, 0, 0, "story", rng=Random(0))
         question = activity.question
         wrong = next(choice for choice in question.choices if choice != question.answer)
         displayed_choices = activity.display_choices
@@ -438,7 +438,7 @@ class GameTests(unittest.TestCase):
 
     def test_story_evidence_stars_and_retry(self):
         profile = LearnerProfile()
-        a = make_activity(profile, 0, 0, "story")
+        a = make_activity(profile, 0, 0, "story", rng=Random(0))
         wrong = next(c for c in a.question.choices if c != a.question.answer)
         self.assertFalse(a.answer(wrong))
         self.assertTrue(a.answer(a.question.answer))
@@ -480,6 +480,110 @@ class GameTests(unittest.TestCase):
         self.assertEqual(profile.stars["K:0"], 4)
         self.assertEqual(profile.evidence[skill].correct, 4)
         self.assertEqual(len(profile.history), 4)
+
+    def test_generated_misses_and_skips_offer_one_aided_alternate(self):
+        examples = (
+            (0, "Letter sounds", "initial_sound"),
+            (1, "Consonant blends", "initial_blend"),
+            (2, "Complex vowel teams", "spelling"),
+            (3, "Multisyllabic decoding", "segmenting"),
+        )
+        for world_index, title, generator in examples:
+            for mode in ("story", "academy"):
+                for skip in (False, True):
+                    with self.subTest(grade=world_index, mode=mode, skip=skip):
+                        world = WORLDS[world_index]
+                        lesson = next(lesson for lesson in world.lessons
+                                      if lesson.title == title)
+                        profile = LearnerProfile()
+                        activity = Activity(lesson, "test", mode, profile, rng=Random(4))
+                        if mode == "academy":
+                            activity.begin()
+                        activity.index = next(
+                            i for i, q in enumerate(activity.questions)
+                            if q.generator == generator)
+                        activity._shuffle_choices()
+                        original = activity.question
+                        if skip:
+                            activity.skip()
+                        else:
+                            if original.kind == "choice":
+                                wrong = next(c for c in original.choices if c != original.answer)
+                            elif original.kind == "segmenting":
+                                wrong = original.tiles[0]
+                            else:
+                                wrong = "wrong"
+                            self.assertFalse(activity.answer(wrong))
+                            answer = (" | ".join(phonemes(original.answer))
+                                      if original.kind == "segmenting" else original.answer)
+                            self.assertTrue(activity.answer(answer))
+                        original_index = activity.index
+                        attempts_before_extra = len(profile.history)
+                        activity.advance()
+                        self.assertEqual(activity.index, original_index)
+                        self.assertEqual(activity.stage_name, "Extra practice")
+                        self.assertEqual(activity.question.generator, generator)
+                        self.assertNotEqual(activity.question.answer, original.answer)
+                        self.assertIn(activity.question.answer, WORD_BANK[original.pattern])
+                        self.assertTrue(activity.aided)
+                        extra = activity.question
+                        answer = (" | ".join(phonemes(extra.answer))
+                                  if extra.kind == "segmenting" else extra.answer)
+                        self.assertTrue(activity.answer(answer))
+                        self.assertEqual(len(profile.history), attempts_before_extra + 1)
+                        self.assertTrue(profile.history[-1].aided)
+                        self.assertIn("extra_practice", profile.history[-1].activity)
+                        self.assertEqual(activity.earned, 0)
+                        activity.advance()
+                        self.assertIsNone(activity.extra_question)
+                        self.assertEqual(activity.stage, "complete" if original_index == 4 else "question")
+
+    def test_extra_practice_can_be_skipped_without_looping(self):
+        lesson = WORLDS[0].lessons[0]
+        activity = Activity(lesson, "K:0", "story", LearnerProfile(), rng=Random(6))
+        self.assertTrue(activity.question.generator)
+        activity.skip()
+        activity.advance()
+        activity.skip()
+        activity.advance()
+        self.assertEqual(activity.index, 1)
+        self.assertIsNone(activity.extra_question)
+        self.assertEqual(activity.profile.history, [])
+        self.assertEqual(activity.earned, 0)
+
+    def test_only_one_extra_practice_is_offered_per_run(self):
+        lesson = next(lesson for lesson in WORLDS[2].lessons
+                      if lesson.title == "Complex vowel teams")
+        activity = Activity(lesson, "2:practice", "story", LearnerProfile(), rng=Random(3))
+        activity.questions = tuple(sorted(activity.questions, key=lambda q: not bool(q.generator)))
+        activity.skip()
+        activity.advance()
+        activity.skip()
+        activity.advance()
+        self.assertTrue(activity.question.generator)
+        activity.skip()
+        activity.advance()
+        self.assertEqual(activity.index, 2)
+        self.assertIsNone(activity.extra_question)
+        self.assertEqual(activity.profile.history, [])
+
+    def test_extra_practice_after_last_question_keeps_five_star_scale(self):
+        profile = LearnerProfile()
+        activity = Activity(WORLDS[0].lessons[0], "K:0", "story", profile, rng=Random(0))
+        self.assertTrue(activity.questions[-1].generator)
+        for _ in range(4):
+            self.assertTrue(activity.answer(activity.question.answer))
+            activity.advance()
+        activity.skip()
+        activity.advance()
+        self.assertEqual(activity.stage_name, "Extra practice")
+        self.assertTrue(activity.answer(activity.question.answer))
+        activity.advance()
+        self.assertEqual(activity.stage, "complete")
+        self.assertEqual(activity.question_count, 5)
+        self.assertEqual(profile.stars["K:0"], 4)
+        self.assertEqual(profile.evidence[activity.lesson.skill].correct, 4)
+        self.assertEqual(profile.evidence[activity.lesson.skill].aided_correct, 1)
 
     def test_academy_guided_independent_and_no_story_stars(self):
         profile = LearnerProfile()

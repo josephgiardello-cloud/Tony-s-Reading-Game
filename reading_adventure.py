@@ -25,6 +25,9 @@ class Activity:
     rng: Random = field(default_factory=Random, repr=False, compare=False)
     questions: tuple[Question, ...] = field(init=False, default=())
     display_choices: tuple[str, ...] = field(init=False, default=())
+    extra_question: Question | None = field(init=False, default=None)
+    extra_pending: bool = field(init=False, default=False)
+    extra_used: bool = field(init=False, default=False)
 
     def __post_init__(self):
         if self.mode not in ("story", "academy"):
@@ -50,13 +53,19 @@ class Activity:
         return tuple(self._generate_question(question) for question in
                      self.rng.sample(selected, len(selected)))
 
-    def _generate_question(self, question: Question) -> Question:
+    def _generate_question(self, question: Question, exclude: str = "") -> Question:
         if not question.generator:
             return question
         if question.kind != "generated":
             raise ValueError("Generated question templates must use the generated kind.")
 
-        target = generate_word(question.pattern, self.rng)
+        if exclude:
+            targets = [word for word in WORD_BANK[question.pattern] if word != exclude]
+            if not targets:
+                raise ValueError(f"No alternate reviewed words for {question.pattern}.")
+            target = self.rng.choice(targets)
+        else:
+            target = generate_word(question.pattern, self.rng)
         if question.generator == "initial_sound":
             sound = phonemes(target)[0]
             distractors = [word for word in WORD_BANK[question.pattern]
@@ -109,7 +118,7 @@ class Activity:
 
     @property
     def question(self) -> Question:
-        return self.questions[self.index]
+        return self.extra_question if self.extra_question is not None else self.questions[self.index]
 
     @property
     def question_count(self) -> int:
@@ -117,6 +126,8 @@ class Activity:
 
     @property
     def stage_name(self) -> str:
+        if self.extra_question is not None:
+            return "Extra practice"
         if self.mode == "story":
             return "Story adventure"
         if self.stage == "teaching":
@@ -145,8 +156,13 @@ class Activity:
     def skip(self) -> None:
         if self.stage != "question":
             raise ValueError("Only an unanswered question can be skipped")
+        self._request_extra_practice()
         self.feedback = "Skipped. No correctness evidence or star was earned for this question."
         self.stage = "feedback"
+
+    def _request_extra_practice(self) -> None:
+        if self.question.generator and self.extra_question is None and not self.extra_used:
+            self.extra_pending = True
 
     def answer(self, answer: str) -> bool:
         if self.stage != "question":
@@ -186,12 +202,28 @@ class Activity:
             self.stage = "feedback"
         else:
             self.attempted = True
+            self._request_extra_practice()
             self.feedback = feedback
         return correct
 
     def advance(self) -> None:
         if self.stage != "feedback":
             raise ValueError("Answer correctly or skip before continuing")
+        if self.extra_pending:
+            original = self.question
+            template = next(question for question in self.lesson.questions
+                            if question.generator == original.generator
+                            and question.pattern == original.pattern)
+            self.extra_question = self._generate_question(template, exclude=original.answer)
+            self.extra_pending = False
+            self.extra_used = True
+            self.aided = True
+            self.attempted = False
+            self.feedback = ""
+            self.stage = "question"
+            self._shuffle_choices()
+            return
+        self.extra_question = None
         if self.index + 1 == self.question_count:
             self.stage = "complete"
             if self.mode == "story":

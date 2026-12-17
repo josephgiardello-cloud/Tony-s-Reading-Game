@@ -22,9 +22,10 @@ require an internet connection.
 ## How to play
 
 Choose Story or Academy, a grade world, then a lesson. Read the prompt and
-choose an answer. In Story, answer five questions to finish an adventure; earn
-one star for each correct first answer without a hint. Your best score for each
-lesson is saved. In Academy, read the teaching card, answer two guided
+choose an answer. In Story, finish five questions to complete an adventure;
+earn one star for each correct first answer without a hint. An extra practice
+question may also be offered. Your best score for each lesson is saved. In
+Academy, read the teaching card, answer two guided
 questions, then try three independent questions. Lessons can be replayed in
 any order. Kindergarten has sixteen lessons, Grade 1 has sixteen, Grade 2 has
 fifteen, and Grade 3 has sixteen, including informational comprehension and
@@ -95,6 +96,11 @@ informational view, not a protected parent account or a formal assessment.
 The lesson menu also suggests the weakest practiced skill that is not ready,
 then an unattempted skill; once all skills are ready, it suggests the lowest
 mastery skill. Suggestions never lock lessons or prevent learner choice.
+In the four lessons with generated questions, a missed or skipped generated
+item triggers one extra question using a different reviewed word. The hint is
+shown automatically; this practice is aided, earns no star, and can be skipped.
+Only one extra question is offered per run. Other items do not yet trigger
+adaptive practice, and this is not diagnostic placement.
 
 ## Saves and privacy
 
