@@ -131,7 +131,7 @@ class UISmokeTests(unittest.TestCase):
         finally:
             pygame.quit()
 
-    def test_skip_button_allows_continuing_without_recording_an_answer(self):
+    def test_touch_can_skip_without_recording_an_answer(self):
         pygame.init()
         try:
             profile = LearnerProfile()
@@ -140,11 +140,15 @@ class UISmokeTests(unittest.TestCase):
             ui.start_lesson(0)
             ui.render()
             skip = next(rect for rect, _, label, _ in ui.buttons if label == "Skip")
-            ui.handle(pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1,
-                                         pos=skip.center))
+            ui.handle(pygame.event.Event(
+                pygame.FINGERDOWN, touch_id=1, finger_id=1,
+                x=skip.centerx / WIDTH, y=skip.centery / HEIGHT))
             self.assertEqual(ui.activity.stage, "feedback")
             self.assertIn("Skipped", ui.notice)
             self.assertEqual(profile.history, [])
+            ui.handle(pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1,
+                                         pos=skip.center, touch=True))
+            self.assertEqual(ui.activity.stage, "feedback")
 
             ui.render()
             continue_button = next(

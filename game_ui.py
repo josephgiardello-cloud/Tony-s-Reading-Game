@@ -594,12 +594,20 @@ class ReadingUI:
                 self.wrap(self.notice, notice_x, 477, notice_width, self.small, (35, 103, 70))
         self.button("Back", (860, 615, 170, 50), self.back)
 
+    def _activate_button_at(self, position):
+        for rect, action, _, _ in self.buttons:
+            if rect.collidepoint(position):
+                action()
+                return
+
     def handle(self, event):
         if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
-            for rect, action, _, _ in self.buttons:
-                if rect.collidepoint(event.pos):
-                    action()
-                    break
+            if not getattr(event, "touch", False):
+                self._activate_button_at(event.pos)
+        elif event.type == pygame.FINGERDOWN:
+            position = (int(event.x * self.screen.get_width()),
+                        int(event.y * self.screen.get_height()))
+            self._activate_button_at(position)
         elif event.type == pygame.KEYDOWN:
             if event.key == pygame.K_F2:
                 self.speaker()
