@@ -416,6 +416,29 @@ class GameTests(unittest.TestCase):
                           evidence.aided_correct, evidence.aided_incorrect), (3, 1, 2, 0))
         self.assertAlmostEqual(evidence.mastery, 0.8)
 
+    def test_skip_advances_without_creating_evidence_or_stars(self):
+        profile = LearnerProfile()
+        activity = make_activity(profile, 0, 0, "story", rng=Random(10))
+        skill = activity.question.skill
+        activity.skip()
+        self.assertEqual(activity.stage, "feedback")
+        self.assertIn("Skipped", activity.feedback)
+        self.assertEqual(activity.earned, 0)
+        self.assertEqual(profile.history, [])
+        with self.assertRaises(ValueError):
+            activity.skip()
+
+        activity.advance()
+        self.assertEqual(activity.index, 1)
+        while activity.stage == "question":
+            self.assertTrue(activity.answer(activity.question.answer))
+            activity.advance()
+        self.assertEqual(activity.stage, "complete")
+        self.assertEqual(activity.earned, 4)
+        self.assertEqual(profile.stars["K:0"], 4)
+        self.assertEqual(profile.evidence[skill].correct, 4)
+        self.assertEqual(len(profile.history), 4)
+
     def test_academy_guided_independent_and_no_story_stars(self):
         profile = LearnerProfile()
         a = make_activity(profile, 1, 0, "academy")

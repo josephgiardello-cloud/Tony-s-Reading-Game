@@ -128,6 +128,12 @@ class Activity:
         self.aided = True
         return tuple(sorted(self.question.answer.lower()))
 
+    def skip(self) -> None:
+        if self.stage != "question":
+            raise ValueError("Only an unanswered question can be skipped")
+        self.feedback = "Skipped. No correctness evidence or star was earned for this question."
+        self.stage = "feedback"
+
     def answer(self, answer: str) -> bool:
         if self.stage != "question":
             raise ValueError("No question is awaiting an answer")
@@ -171,7 +177,7 @@ class Activity:
 
     def advance(self) -> None:
         if self.stage != "feedback":
-            raise ValueError("Answer correctly before continuing")
+            raise ValueError("Answer correctly or skip before continuing")
         if self.index + 1 == self.question_count:
             self.stage = "complete"
             if self.mode == "story":

@@ -285,6 +285,17 @@ class ReadingUI:
     def submit_typed(self):
         self.answer(self.typed_answer)
 
+    def skip(self):
+        self.voice.stop()
+        try:
+            self.activity.skip()
+        except ValueError as exc:
+            self.notice = str(exc)
+            return
+        self.notice = self.activity.feedback
+        self.show_hint = False
+        self.selected = 0
+
     def toggle_tiles(self):
         if self.tile_mode:
             self.tile_mode = False
@@ -574,6 +585,7 @@ class ReadingUI:
                         self.button("Undo tile", (795, 535, 170, 52), self.undo_tile, GREEN)
                 elif q.kind == "segmenting":
                     self.button("Undo sound", (795, 535, 170, 52), self.undo_tile, GREEN)
+                self.button("Skip", (970, 535, 90, 52), self.skip, GREEN)
             else:
                 self.button("Continue", (270, 535, 200, 52), self.advance, GREEN)
             if self.notice:

@@ -131,6 +131,31 @@ class UISmokeTests(unittest.TestCase):
         finally:
             pygame.quit()
 
+    def test_skip_button_allows_continuing_without_recording_an_answer(self):
+        pygame.init()
+        try:
+            profile = LearnerProfile()
+            ui = ReadingUI(pygame.display.set_mode((WIDTH, HEIGHT)), profile)
+            ui.choose_world(0)
+            ui.start_lesson(0)
+            ui.render()
+            skip = next(rect for rect, _, label, _ in ui.buttons if label == "Skip")
+            ui.handle(pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1,
+                                         pos=skip.center))
+            self.assertEqual(ui.activity.stage, "feedback")
+            self.assertIn("Skipped", ui.notice)
+            self.assertEqual(profile.history, [])
+
+            ui.render()
+            continue_button = next(
+                rect for rect, _, label, _ in ui.buttons if label == "Continue")
+            ui.handle(pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1,
+                                         pos=continue_button.center))
+            self.assertEqual(ui.activity.index, 1)
+            self.assertEqual(profile.history, [])
+        finally:
+            pygame.quit()
+
     def test_build_tiles_with_keyboard_only(self):
         pygame.init()
         try:
