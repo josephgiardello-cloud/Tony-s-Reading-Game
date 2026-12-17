@@ -27,11 +27,12 @@ one star for each correct first answer without a hint. Your best score for each
 lesson is saved. In Academy, read the teaching card, answer two guided
 questions, then try three independent questions. Lessons can be replayed in
 any order. Kindergarten has sixteen lessons, Grade 1 has sixteen, Grade 2 has
-fourteen, and Grade 3 has fourteen. Each run presents five questions selected
-from a lesson's candidate bank. Questions are sampled without replacement;
-four lessons include generated questions from reviewed word patterns, so
-targets can vary between runs. Many lessons still have only five candidates.
-Use Next and Previous to browse lessons and skills.
+fifteen, and Grade 3 has sixteen, including informational comprehension and
+story-retelling lessons in Grades 2–3. Each run presents five questions
+selected from a lesson's candidate bank. Questions are sampled without
+replacement; four lessons include generated questions from reviewed word
+patterns, so targets can vary between runs. Many lessons still have only five
+candidates. Use Next and Previous to browse lessons and skills.
 Set a local nickname and grade using the reader profile button on the home
 screen. The grade is informational; all worlds remain available.
 

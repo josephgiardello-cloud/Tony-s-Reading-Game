@@ -104,4 +104,18 @@ LESSONS = (
         ("At last, we ___ found the key.", ("finally", "always", "different"), "finally", "At last means after some time."),
         ("Which word ends in -tion?", ("question", "important", "said"), "question", "Look at the ending of the word."),
     )),
+    ("Retell a story", "RL.3.2", "A retelling names the important events in order and explains how they connect.", (
+        ("Which choice best retells the events?", ("Hung a feeder", "Collected bird eggs", "Planted a tree"), "Hung a feeder", "Use the actions in the order they happened.", (), "Mina rolled a seed-covered pinecone and tied it to a branch. Soon, birds came to eat."),
+        ("What did Theo do next?", ("Asked for help", "Left it stuck", "Ran away"), "Asked for help", "Find what Theo did after the kite got stuck.", (), "Theo's kite caught on a low branch. He asked a neighbor to help bring it down with a long pole."),
+        ("Which event happened first?", ("Saw dry soil", "Picked tomatoes", "Watered plants"), "Saw dry soil", "Retell the story from its beginning.", (), "Rae saw dry soil and watered the garden. A week later, she picked ripe tomatoes."),
+        ("What is the main lesson of the story?", ("Practice helps", "Speed wins", "Maps are tricky"), "Practice helps", "Use the character's actions and the ending.", (), "Jules missed the basket at first. He practiced after school and made the shot by Friday."),
+        ("Where did Ava put the shell?", ("By the water", "In her bag", "Under a tree"), "By the water", "Look at what Ava did before leaving.", (), "Ava found a striped shell and sketched it. Before leaving, she returned it to the water."),
+    )),
+    ("Informational texts", "RI.3.2", "Informational texts explain a topic. Find the main idea and notice which details support it.", (
+        ("What is the passage mostly about?", ("Tree rings give clues", "Leaves change color", "Forests need rain"), "Tree rings give clues", "Look for what the rings can tell us.", (), "A tree forms a ring each year. Wide rings often mean it had enough water and sunlight."),
+        ("How do bees help plants?", ("Pollen moves", "Bees sleep", "Flowers freeze"), "Pollen moves", "Look for what bees carry from flower to flower.", (), "Bees carry pollen from flower to flower. This helps many plants make seeds."),
+        ("What does camouflage mean here?", ("Blends in to hide", "A place to sleep", "A bird's call"), "Blends in to hide", "Use the clue about the frog blending with leaves.", (), "A tree frog's green skin blends with leaves. This camouflage can hide it from predators."),
+        ("Why do seeds have light, feathery parts?", ("Carried by wind", "Swim underground", "They make sunlight"), "Carried by wind", "Think about what the passage says the wind does.", (), "Wind lifts light seeds and carries them away from a parent plant. A seed may land where it can grow."),
+        ("Which sentence states the main idea?", ("Beavers change land", "Beavers eat leaves", "Rivers never move"), "Beavers change land", "Look for the idea shared by the details.", (), "Beavers build dams that slow water and form ponds. Ponds become homes for fish, frogs, and other animals."),
+    )),
 )

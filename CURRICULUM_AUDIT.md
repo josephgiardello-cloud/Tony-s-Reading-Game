@@ -23,9 +23,9 @@ and segmentation templates remain in the generated-template column.
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | K | 16 | 80 | 82 | 59 | 1 | 15 | 2 | 5 |
 | 1 | 16 | 80 | 81 | 56 | 1 | 19 | 0 | 5 |
-| 2 | 14 | 70 | 73 | 56 | 3 | 14 | 0 | 0 |
-| 3 | 14 | 70 | 74 | 66 | 3 | 5 | 0 | 0 |
-| **Total** | **60** | **300** | **310** | **237** | **8** | **53** | **2** | **10** |
+| 2 | 15 | 75 | 78 | 61 | 3 | 14 | 0 | 0 |
+| 3 | 16 | 80 | 84 | 76 | 3 | 5 | 0 | 0 |
+| **Total** | **63** | **315** | **325** | **252** | **8** | **53** | **2** | **10** |
 
 Generated templates are counted as one candidate record each, not as every
 possible target/distractor combination. Most lessons still have exactly five
@@ -49,7 +49,7 @@ and rejects unreviewed words rather than assigning them guessed pronunciations.
 | High-frequency and irregular words | Each grade has a short grade-banded recognition set. Lessons explain that frequent words are not automatically irregular and prompt learners to notice unexpected spelling parts. | The lists are starter selections, not complete research-based lists. Decodable versus irregular word-part analysis is introductory, and cumulative mixed review is limited. |
 | Connected text and fluency | K–1 have short repeated passages; Grades 2–3 have short passage questions, including expression and rereading prompts. | Progress records question answers, not oral-reading miscues or words per minute. There is no speech recording, automated oral accuracy scoring, or timed fluency assessment. Text quantity, genres, and pattern control remain limited. |
 | Print concepts | K and Grade 1 have five-item lessons on directionality, word boundaries, letters-versus-words, and basic book/sentence features. | Coverage is introductory. More book/print features and a later-grade progression are still needed. |
-| Comprehension | Grade 2 includes literal passage questions. Grade 3 adds simple inference and text-evidence questions. | Passages are very short and practice is mostly multiple choice. Vocabulary-in-context, retelling, main idea, and a broader literary/informational text set need development. |
+| Comprehension | Grade 2 includes informational main idea, detail/sequence, and vocabulary-in-context questions. Grade 3 adds story retelling, informational main idea, and vocabulary-in-context; earlier lessons include literal, inference, and text-evidence questions. | Passages are very short and practice is mostly multiple choice. The new comprehension lessons are small sets, not a broad or fully controlled literary/informational text sequence; vocabulary and retelling practice need expansion. |
 | Instruction and adaptation | Academy presents a teaching card, two guided questions, and three independent questions. The lesson menu recommends a skill using evidence and mastery. | Recommendations do not change the question set, provide alternate remediation items, or perform diagnostic placement. Guided teaching is brief and largely static. |
 | Assessment and reporting | Attempts, aided status, stars, skill-level weighted mastery, and a readiness indicator are saved and shown to the learner/parent. Choice positions are shuffled and their balance is regression-tested by grade. | The readiness rule is a practice heuristic, not validated assessment. RF labels are organizational tags rather than a verified standards map; oral-reading accuracy is not measured. |
 | Accessibility and delivery | Mouse, keyboard and touch input; interactive spelling tiles and selected K–3 sound boxes; and opt-in local platform-native text-to-speech are present. | Text-to-speech reads written prompts, not verified phoneme models. There is no native screen-reader accessibility tree or speech recording. |

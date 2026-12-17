@@ -103,4 +103,11 @@ LESSONS = (
         ("___ is the library?", ("when", "where", "why"), "where", "Ask about a place."),
         ("The book is about animals. How ___ animals do we see?", ("which", "many", "the"), "many", "Ask about the number of animals."),
     )),
+    ("Informational texts", "RI.2.2", "Informational texts teach about real topics. Find the main idea, use details, and use nearby words to work out meaning.", (
+        ("What is the passage mostly about?", ("Cacti save water", "Birds build nests", "The moon shines"), "Cacti save water", "Look for what helps cacti live in dry places.", (), "Cacti grow in dry places. Their thick stems store water, and wide roots quickly take in rain."),
+        ("What grows down first?", ("A small root", "A flower", "A wide leaf"), "A small root", "Look at what happens after the seed coat opens.", (), "A seed needs water and warmth to grow. First, its coat opens, then a small root grows down into soil."),
+        ("What does migrate mean here?", ("Seasonal travel", "Build a twig nest", "Sleep all winter"), "Seasonal travel", "Use the clues about seasons and travel.", (), "Some birds migrate when seasons change. They travel to warmer places with more food, then return in spring."),
+        ("What do tunnels let reach plant roots?", ("Air and water", "Seeds and leaves", "Sunlight and snow"), "Air and water", "Find what moves through the tunnels.", (), "Earthworms make tunnels in soil. These let air and water reach plant roots."),
+        ("What makes the moon look bright?", ("Reflected sunlight", "Its own light", "Nearby stars"), "Reflected sunlight", "Look for where the moon's light comes from.", (), "The moon makes no light of its own. Sunlight reflects from its surface and travels to Earth."),
+    )),
 )

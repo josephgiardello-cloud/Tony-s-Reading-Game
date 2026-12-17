@@ -366,6 +366,36 @@ class GameTests(unittest.TestCase):
             self.assertGreaterEqual(
                 max(passages.count(passage) for passage in set(passages)), 2)
 
+    def test_comprehension_lessons_cover_distinct_passages_and_skills(self):
+        lesson_specs = (
+            ("2", "Informational texts", "RI.2.2", {
+                "What is the passage mostly about?",
+                "What does migrate mean here?",
+            }),
+            ("3", "Retell a story", "RL.3.2", {
+                "Which choice best retells the events?",
+                "Which event happened first?",
+            }),
+            ("3", "Informational texts", "RI.3.2", {
+                "What is the passage mostly about?",
+                "What does camouflage mean here?",
+                "Which sentence states the main idea?",
+            }),
+        )
+        for grade, title, skill, required_prompts in lesson_specs:
+            world = next(world for world in WORLDS if world.grade == grade)
+            lesson = next(lesson for lesson in world.lessons
+                          if lesson.title == title)
+            with self.subTest(grade=grade, lesson=title):
+                self.assertEqual(lesson.skill, skill)
+                self.assertEqual(len(lesson.questions), 5)
+                passages = [question.passage for question in lesson.questions]
+                self.assertTrue(all(passages))
+                self.assertEqual(len(passages), len(set(passages)))
+                self.assertTrue(required_prompts <= {
+                    question.prompt for question in lesson.questions
+                })
+
     def test_print_concept_lessons_cover_basic_print_features(self):
         lesson_titles = {"K": "Print concepts", "1": "Print concepts and sentences"}
         expected_answers = {
