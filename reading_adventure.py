@@ -125,6 +125,10 @@ class Activity:
         return len(self.questions)
 
     @property
+    def unscored_review(self) -> bool:
+        return self.extra_question is not None and not self.extra_question.generator
+
+    @property
     def stage_name(self) -> str:
         if self.extra_question is not None:
             return "Extra practice"
@@ -161,7 +165,10 @@ class Activity:
         self.stage = "feedback"
 
     def _request_extra_practice(self) -> None:
-        if self.question.generator and self.extra_question is None and not self.extra_used:
+        question = self.question
+        if (self.extra_question is None and not self.extra_used and
+                (question.generator or
+                 (question.kind == "choice" and len(question.choices) > 2))):
             self.extra_pending = True
 
     def answer(self, answer: str) -> bool:
@@ -185,8 +192,9 @@ class Activity:
         else:
             raise ValueError(f"Unknown question kind: {question.kind}")
         # Repeated attempts are supported, but not independent evidence.
-        self.profile.record(question.skill, correct, self.aided or self.attempted,
-                            f"{self.mode}:{self.stage_name.lower().replace(' ', '_')}:{question.kind}")
+        if not self.unscored_review:
+            self.profile.record(question.skill, correct, self.aided or self.attempted,
+                                f"{self.mode}:{self.stage_name.lower().replace(' ', '_')}:{question.kind}")
         if correct:
             if not self.aided and not self.attempted:
                 self.earned += 1
@@ -211,10 +219,17 @@ class Activity:
             raise ValueError("Answer correctly or skip before continuing")
         if self.extra_pending:
             original = self.question
-            template = next(question for question in self.lesson.questions
-                            if question.generator == original.generator
-                            and question.pattern == original.pattern)
-            self.extra_question = self._generate_question(template, exclude=original.answer)
+            if original.generator:
+                template = next(question for question in self.lesson.questions
+                                if question.generator == original.generator
+                                and question.pattern == original.pattern)
+                self.extra_question = self._generate_question(template, exclude=original.answer)
+            else:
+                distractors = [choice for choice in original.choices if choice != original.answer]
+                if original.answer not in original.choices or not distractors:
+                    raise ValueError("A review question needs a correct answer and a distractor.")
+                self.extra_question = replace(
+                    original, choices=(original.answer, self.rng.choice(distractors)))
             self.extra_pending = False
             self.extra_used = True
             self.aided = True

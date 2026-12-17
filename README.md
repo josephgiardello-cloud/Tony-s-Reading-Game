@@ -96,11 +96,14 @@ informational view, not a protected parent account or a formal assessment.
 The lesson menu also suggests the weakest practiced skill that is not ready,
 then an unattempted skill; once all skills are ready, it suggests the lowest
 mastery skill. Suggestions never lock lessons or prevent learner choice.
-In the four lessons with generated questions, a missed or skipped generated
-item triggers one extra question using a different reviewed word. The hint is
-shown automatically; this practice is aided, earns no star, and can be skipped.
-Only one extra question is offered per run. Other items do not yet trigger
-adaptive practice, and this is not diagnostic placement.
+After a missed or skipped multiple-choice question, the game offers the same
+question with two choices and a hint. This easier review is not scored and
+does not add mastery evidence. In the four lessons with generated questions,
+a missed or skipped generated item instead triggers a question using a
+different reviewed word. That practice counts as aided evidence. Neither kind
+earns a star, and both can be skipped. At most one extra question is offered
+per run. Fixed spelling, rhyme, and sound-box items do not yet trigger extra
+practice, and this is not diagnostic placement.
 
 ## Saves and privacy
 

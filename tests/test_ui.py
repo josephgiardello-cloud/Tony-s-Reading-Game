@@ -157,6 +157,16 @@ class UISmokeTests(unittest.TestCase):
                 rect for rect, _, label, _ in ui.buttons if label == "Continue")
             ui.handle(pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1,
                                          pos=continue_button.center))
+            self.assertTrue(ui.activity.unscored_review)
+            self.assertTrue(ui.show_hint)
+            self.assertIn("Same question, fewer choices", ui.screen_text())
+            self.assertIn("No star or evidence", ui.screen_text())
+            ui.render()
+            self.assertEqual(len(ui.activity.display_choices), 2)
+            ui.handle(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_3, unicode="3"))
+            self.assertEqual(ui.activity.stage, "question")
+            ui.skip()
+            ui.advance()
             self.assertEqual(ui.activity.index, 1)
             self.assertEqual(profile.history, [])
         finally:

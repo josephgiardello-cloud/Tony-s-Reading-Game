@@ -264,7 +264,12 @@ class ReadingUI:
             entry = " Your sound boxes: " + (self.typed_answer or "empty") + "."
         elif q.kind == "rhyme":
             entry = " Your rhyme: " + (self.typed_answer or "empty") + "."
-        prefix = "Extra practice. This question counts as help and earns no star. " if a.extra_question else ""
+        if a.unscored_review:
+            prefix = "Easier practice. Same question, fewer choices. No star or evidence is recorded. "
+        elif a.extra_question:
+            prefix = "Extra practice. This question counts as help and earns no star. "
+        else:
+            prefix = ""
         return f"{prefix}{q.passage} {q.prompt} {options}{hint}{entry}"
 
     def speaker(self):
@@ -507,8 +512,12 @@ class ReadingUI:
             self.button("Choose another lesson", (270, 525, 360, 58), self.back, GREEN)
         else:
             q = a.question
-            label = (f"Extra practice (no star)  |  {q.skill}" if a.extra_question
-                     else f"Question {a.index + 1} of {a.question_count}  |  {q.skill}")
+            if a.unscored_review:
+                label = f"Easier practice (not scored)  |  {q.skill}"
+            elif a.extra_question:
+                label = f"Extra practice (no star)  |  {q.skill}"
+            else:
+                label = f"Question {a.index + 1} of {a.question_count}  |  {q.skill}"
             self.text(label, 270, 205, self.small)
             y = 240
             if q.passage:

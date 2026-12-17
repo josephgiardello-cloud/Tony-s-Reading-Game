@@ -443,6 +443,9 @@ class GameTests(unittest.TestCase):
         self.assertFalse(a.answer(wrong))
         self.assertTrue(a.answer(a.question.answer))
         a.advance()
+        self.assertTrue(a.unscored_review)
+        self.assertTrue(a.answer(a.question.answer))
+        a.advance()
         a.hint()
         a.answer(a.question.answer)
         a.advance()
@@ -471,6 +474,10 @@ class GameTests(unittest.TestCase):
             activity.skip()
 
         activity.advance()
+        self.assertTrue(activity.unscored_review)
+        self.assertEqual(activity.index, 0)
+        activity.skip()
+        activity.advance()
         self.assertEqual(activity.index, 1)
         while activity.stage == "question":
             self.assertTrue(activity.answer(activity.question.answer))
@@ -480,6 +487,68 @@ class GameTests(unittest.TestCase):
         self.assertEqual(profile.stars["K:0"], 4)
         self.assertEqual(profile.evidence[skill].correct, 4)
         self.assertEqual(len(profile.history), 4)
+
+    def test_every_fixed_choice_offers_unscored_two_choice_review(self):
+        count = 0
+        for world in WORLDS:
+            for lesson in world.lessons:
+                activity = Activity(lesson, "review", "story", LearnerProfile(), rng=Random(0))
+                for question in lesson.questions:
+                    if question.kind != "choice":
+                        continue
+                    with self.subTest(grade=world.grade, lesson=lesson.title,
+                                      question=question.prompt):
+                        activity.questions = (question,)
+                        activity.index = 0
+                        activity.stage = "question"
+                        activity.extra_used = False
+                        activity.skip()
+                        self.assertEqual(activity.profile.history, [])
+                        activity.advance()
+                        review = activity.question
+                        self.assertTrue(activity.unscored_review)
+                        self.assertEqual(review.prompt, question.prompt)
+                        self.assertEqual(review.passage, question.passage)
+                        self.assertEqual(review.hint, question.hint)
+                        self.assertEqual(review.answer, question.answer)
+                        self.assertEqual(len(review.choices), 2)
+                        self.assertIn(question.answer, review.choices)
+                        self.assertTrue(set(review.choices) <= set(question.choices))
+                        self.assertEqual(set(activity.display_choices), set(review.choices))
+                        self.assertTrue(activity.aided)
+                        self.assertTrue(activity.answer(review.answer))
+                        self.assertEqual(activity.profile.history, [])
+                        self.assertEqual(activity.earned, 0)
+                        activity.advance()
+                        self.assertEqual(activity.stage, "complete")
+                        count += 1
+        self.assertGreater(count, 0)
+
+    def test_fixed_choice_miss_adds_review_without_double_counting(self):
+        for mode in ("story", "academy"):
+            with self.subTest(mode=mode):
+                profile = LearnerProfile()
+                activity = Activity(WORLDS[0].lessons[0], "K:0", mode,
+                                    profile, rng=Random(0))
+                if mode == "academy":
+                    activity.begin()
+                original = activity.question
+                wrong = next(choice for choice in original.choices
+                             if choice != original.answer)
+                self.assertFalse(activity.answer(wrong))
+                self.assertTrue(activity.answer(original.answer))
+                self.assertEqual(len(profile.history), 2)
+                activity.advance()
+                self.assertTrue(activity.unscored_review)
+                wrong = next(choice for choice in activity.question.choices
+                             if choice != activity.question.answer)
+                self.assertFalse(activity.answer(wrong))
+                self.assertTrue(activity.answer(activity.question.answer))
+                self.assertEqual(len(profile.history), 2)
+                self.assertEqual(activity.earned, 0)
+                activity.advance()
+                self.assertEqual(activity.index, 1)
+                self.assertFalse(activity.unscored_review)
 
     def test_generated_misses_and_skips_offer_one_aided_alternate(self):
         examples = (
