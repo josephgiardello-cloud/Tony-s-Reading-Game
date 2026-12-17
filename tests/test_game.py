@@ -3,9 +3,9 @@ import re
 import tempfile
 import unittest
 from collections import Counter
+from dataclasses import replace
 from random import Random
 from pathlib import Path
-from unittest.mock import patch
 
 from curriculum import WORLDS
 from learning import LearnerProfile, recommended_skill
@@ -13,7 +13,8 @@ from placement import PlacementCheck
 from phonics_engine import (SIGHT_WORDS, WORD_BANK, blend, check_rhyme, check_segmentation,
                             check_spelling, generate_word, phonemes,
                             possible_phonemes, rhyming_words, segment_graphemes)
-from reading_adventure import Activity, make_activity
+from reading_adventure import (Activity, lesson_items, lesson_progress, make_activity,
+                               question_id, recommended_lesson)
 from storage import load_profile, save_profile
 
 
@@ -133,6 +134,130 @@ class PhonicsTests(unittest.TestCase):
 
 
 class GameTests(unittest.TestCase):
+    def test_choice_hints_do_not_repeat_unstated_answers(self):
+        for world in WORLDS:
+            for lesson in world.lessons:
+                for question in lesson.questions:
+                    answer = question.answer
+                    if question.kind != "choice" or not answer.isalpha() or len(answer) < 4:
+                        continue
+                    pattern = r"(?<!\w)" + re.escape(answer) + r"(?!\w)"
+                    if re.search(pattern, question.prompt, re.IGNORECASE):
+                        continue
+                    with self.subTest(grade=world.grade, prompt=question.prompt):
+                        self.assertIsNone(re.search(pattern, question.hint, re.IGNORECASE))
+
+    def test_practice_identity_ignores_hint_and_choice_order(self):
+        lesson = WORLDS[0].lessons[0]
+        question = lesson.questions[0]
+        self.assertEqual(question_id(question), question_id(
+            replace(question, hint="A different hint", choices=tuple(reversed(question.choices)))))
+        self.assertNotEqual(question_id(question), question_id(replace(question, answer="different")))
+        template = next(q for q in lesson.questions if q.generator)
+        activity = Activity(lesson, "K:0", "story", LearnerProfile(), rng=Random(1))
+        generated = activity._generate_question(template, target="cat")
+        self.assertEqual(question_id(template, "cat"), question_id(generated))
+        self.assertNotEqual(question_id(template, "cat"), question_id(template, "sun"))
+
+    def test_first_try_progress_retries_and_survives_reload(self):
+        lesson = WORLDS[1].lessons[4]
+        profile = LearnerProfile()
+        activity = Activity(lesson, "1:4", "story", profile, rng=Random(1))
+        question = activity.question
+        missed = question_id(question)
+        wrong = next(choice for choice in question.choices if choice != question.answer)
+        self.assertFalse(activity.answer(wrong))
+        self.assertTrue(activity.answer(question.answer))
+        self.assertNotIn(missed, profile.completed_items.get("1:4", set()))
+        self.assertEqual(profile.retry_items["1:4"], {missed})
+        activity.advance()
+        self.assertTrue(activity.unscored_review)
+        activity.skip()
+        activity.advance()
+        while activity.stage == "question":
+            activity.hint()
+            self.assertTrue(activity.answer(activity.question.answer))
+            activity.advance()
+        already_done = set(profile.completed_items["1:4"])
+        self.assertEqual(len(already_done), 4)
+
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "progress.json"
+            save_profile(profile, path)
+            restored = load_profile(path)
+        retry = Activity(lesson, "1:4", "academy", restored, rng=Random(2))
+        self.assertIn(missed, {question_id(q) for q in retry.questions})
+        self.assertFalse(already_done & {question_id(q) for q in retry.questions})
+        retry.begin()
+        retry.index = next(i for i, q in enumerate(retry.questions) if question_id(q) == missed)
+        retry.hint()
+        self.assertTrue(retry.answer(retry.question.answer))
+        self.assertIn(missed, restored.completed_items["1:4"])
+        self.assertNotIn("1:4", restored.retry_items)
+
+    def test_skipped_question_returns_until_first_try_success(self):
+        profile = LearnerProfile()
+        lesson = WORLDS[1].lessons[4]
+        activity = Activity(lesson, "1:4", "story", profile, rng=Random(3))
+        skipped = question_id(activity.question)
+        activity.skip()
+        self.assertIn(skipped, profile.retry_items["1:4"])
+        self.assertEqual(profile.history, [])
+        again = Activity(lesson, "1:4", "story", profile, rng=Random(4))
+        self.assertIn(skipped, {question_id(q) for q in again.questions})
+
+    def test_all_generated_variants_finish_without_repeating_completed_items(self):
+        lesson = next(lesson for lesson in WORLDS[2].lessons
+                      if lesson.title == "Complex vowel teams")
+        profile = LearnerProfile()
+        lesson_id = "2:10"
+        total = len(lesson_items(lesson))
+        seen = set()
+        for seed in range(total):
+            activity = Activity(lesson, lesson_id, "story", profile, rng=Random(seed))
+            current = {question_id(question) for question in activity.questions}
+            self.assertEqual(len(current), activity.question_count)
+            self.assertFalse(current & seen)
+            seen.update(current)
+            while activity.stage == "question":
+                question = activity.question
+                answer = (" | ".join(phonemes(question.answer))
+                          if question.kind == "segmenting" else question.answer)
+                self.assertTrue(activity.answer(answer))
+                activity.advance()
+            if lesson_progress(profile, lesson_id, lesson) == (total, total):
+                break
+        self.assertEqual(lesson_progress(profile, lesson_id, lesson), (total, total))
+        self.assertEqual(len(seen), total)
+        review = Activity(lesson, lesson_id, "story", profile, rng=Random(1))
+        self.assertTrue({question_id(q) for q in review.questions} <= seen)
+        wrong = next(c for c in review.question.choices if c != review.question.answer) \
+            if review.question.kind == "choice" else "wrong"
+        self.assertFalse(review.answer(wrong))
+        self.assertEqual(lesson_progress(profile, lesson_id, lesson), (total, total))
+        self.assertNotIn(lesson_id, profile.retry_items)
+
+    def test_recommendations_skip_completed_lessons_and_finish_grade(self):
+        world = WORLDS[0]
+        profile = LearnerProfile()
+        for index, lesson in enumerate(world.lessons):
+            self.assertEqual(recommended_lesson(profile, world), index)
+            lesson_id = f"{world.grade}:{index}"
+            profile.completed_items[lesson_id] = {item_id for _, _, item_id in lesson_items(lesson)}
+        profile.placement[world.grade] = 0
+        self.assertIsNone(recommended_lesson(profile, world))
+
+    def test_recommendation_continues_last_unfinished_selected_lesson(self):
+        world = WORLDS[1]
+        profile = LearnerProfile(active_lessons={"1": 7})
+        self.assertEqual(recommended_lesson(profile, world), 7)
+        profile.placement["1"] = 12
+        self.assertEqual(recommended_lesson(profile, world), 12)
+        del profile.placement["1"]
+        profile.completed_items["1:7"] = {
+            item_id for _, _, item_id in lesson_items(world.lessons[7])}
+        self.assertEqual(recommended_lesson(profile, world), 0)
+
     def test_choice_answer_positions_are_balanced_across_curriculum(self):
         profile = LearnerProfile()
         rng = Random(20261216)
@@ -369,10 +494,11 @@ class GameTests(unittest.TestCase):
 
     def test_kindergarten_generated_questions_show_real_words_and_clear_language(self):
         lesson = WORLDS[0].lessons[0]
+        activity = Activity(lesson, "K:0", "story", LearnerProfile(), rng=Random(1))
+        template = next(q for q in lesson.questions if q.generator == "initial_sound")
         for word in WORD_BANK["cvc"]:
-            with self.subTest(word=word), patch("reading_adventure.generate_word", return_value=word):
-                activity = Activity(lesson, "K:0", "story", LearnerProfile(), rng=Random(1))
-                question = next(q for q in activity.questions if q.generator == "initial_sound")
+            with self.subTest(word=word):
+                question = activity._generate_question(template, target=word)
                 sound = phonemes(word)[0]
                 self.assertIn(f"/{sound}/", question.prompt)
                 self.assertNotIn("CVC", question.prompt)
@@ -385,12 +511,13 @@ class GameTests(unittest.TestCase):
     def test_generated_vowel_team_spelling_provides_the_spelling_clue(self):
         lesson = next(lesson for lesson in WORLDS[2].lessons
                       if lesson.title == "Complex vowel teams")
+        activity = Activity(lesson, "2:10", "story", LearnerProfile(), rng=Random(1))
+        template = next(q for q in lesson.questions if q.generator == "spelling")
         for word, team in (("mail", "ai"), ("tail", "ai"), ("week", "ee"),
                            ("right", "igh"), ("night", "igh"),
                            ("soap", "oa"), ("cow", "ow")):
-            with self.subTest(word=word), patch("reading_adventure.generate_word", return_value=word):
-                activity = Activity(lesson, "2:10", "story", LearnerProfile(), rng=Random(1))
-                question = next(q for q in activity.questions if q.generator == "spelling")
+            with self.subTest(word=word):
+                question = activity._generate_question(template, target=word)
                 self.assertEqual(question.answer, word)
                 self.assertIn(f"Use {team}.", question.prompt)
                 if word == "night":
@@ -601,6 +728,8 @@ class GameTests(unittest.TestCase):
     def test_story_evidence_stars_and_retry(self):
         profile = LearnerProfile()
         a = make_activity(profile, 0, 0, "story", rng=Random(0))
+        a.questions = tuple(sorted(a.questions, key=lambda question: bool(question.generator)))
+        a._shuffle_choices()
         wrong = next(c for c in a.question.choices if c != a.question.answer)
         self.assertFalse(a.answer(wrong))
         self.assertTrue(a.answer(a.question.answer))
@@ -626,6 +755,8 @@ class GameTests(unittest.TestCase):
     def test_skip_advances_without_creating_evidence_or_stars(self):
         profile = LearnerProfile()
         activity = make_activity(profile, 0, 0, "story", rng=Random(0))
+        activity.questions = tuple(sorted(activity.questions, key=lambda question: bool(question.generator)))
+        activity._shuffle_choices()
         skill = activity.question.skill
         activity.skip()
         self.assertEqual(activity.stage, "feedback")
@@ -692,6 +823,8 @@ class GameTests(unittest.TestCase):
                 profile = LearnerProfile()
                 activity = Activity(WORLDS[0].lessons[0], "K:0", mode,
                                     profile, rng=Random(0))
+                activity.questions = tuple(sorted(activity.questions, key=lambda question: bool(question.generator)))
+                activity._shuffle_choices()
                 if mode == "academy":
                     activity.begin()
                 original = activity.question
@@ -772,6 +905,8 @@ class GameTests(unittest.TestCase):
     def test_extra_practice_can_be_skipped_without_looping(self):
         lesson = WORLDS[0].lessons[0]
         activity = Activity(lesson, "K:0", "story", LearnerProfile(), rng=Random(6))
+        activity.questions = tuple(sorted(activity.questions, key=lambda question: not bool(question.generator)))
+        activity._shuffle_choices()
         self.assertTrue(activity.question.generator)
         activity.skip()
         activity.advance()
@@ -801,6 +936,8 @@ class GameTests(unittest.TestCase):
     def test_extra_practice_after_last_question_keeps_five_star_scale(self):
         profile = LearnerProfile()
         activity = Activity(WORLDS[0].lessons[0], "K:0", "story", profile, rng=Random(0))
+        activity.questions = tuple(sorted(activity.questions, key=lambda question: bool(question.generator)))
+        activity._shuffle_choices()
         self.assertTrue(activity.questions[-1].generator)
         for _ in range(4):
             self.assertTrue(activity.answer(activity.question.answer))
@@ -868,6 +1005,38 @@ class GameTests(unittest.TestCase):
                 path.write_text(json.dumps(saved), encoding="utf-8")
                 with self.subTest(placement=invalid), self.assertRaises(ValueError):
                     load_profile(path)
+
+    def test_progress_save_migrates_old_saves_and_rejects_bad_items(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "progress.json"
+            old = {"version": 3, "evidence": {}, "stars": {"K:0": 5},
+                   "name": "Reader", "grade": "K", "history": [], "placement": {}}
+            path.write_text(json.dumps(old), encoding="utf-8")
+            profile = load_profile(path)
+            self.assertEqual(profile.stars, {"K:0": 5})
+            self.assertEqual(profile.completed_items, {})
+            lesson = WORLDS[0].lessons[1]
+            first, second = [item[2] for item in lesson_items(lesson)[:2]]
+            profile.complete_item("K:1", first)
+            profile.retry_item("K:1", second)
+            profile.active_lessons["K"] = 1
+            save_profile(profile, path)
+            self.assertEqual(load_profile(path), profile)
+            saved = json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual(saved["version"], 4)
+            for bad in (["bad-id"], [first, first], [42], first):
+                broken = dict(saved, completed_items={"K:1": bad})
+                path.write_text(json.dumps(broken), encoding="utf-8")
+                with self.subTest(bad=bad), self.assertRaises(ValueError):
+                    load_profile(path)
+            broken = dict(saved, retry_items={"K:1": [first]})
+            path.write_text(json.dumps(broken), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                load_profile(path)
+            broken = dict(saved, active_lessons={"K": 999})
+            path.write_text(json.dumps(broken), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                load_profile(path)
 
     def test_typed_spelling_evidence_and_existing_save_migration(self):
         with tempfile.TemporaryDirectory() as directory:

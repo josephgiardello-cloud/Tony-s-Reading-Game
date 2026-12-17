@@ -3,9 +3,8 @@ import pygame
 
 from curriculum import WORLDS
 from phonics_engine import phonemes
-from learning import recommended_skill
 from placement import PlacementCheck
-from reading_adventure import make_activity
+from reading_adventure import lesson_progress, make_activity, recommended_lesson
 from storage import load_profile, save_profile
 from voice import LocalVoice
 from visuals import background, character, companion, font, world_card
@@ -172,8 +171,15 @@ class ReadingUI:
     def start_lesson(self, index):
         self.activity = make_activity(self.profile, self.world_index, index, self.mode)
         grade = WORLDS[self.world_index].grade
+        completed, total = lesson_progress(self.profile, self.activity.lesson_id, self.activity.lesson)
+        changed = False
+        if completed < total and self.profile.active_lessons.get(grade) != index:
+            self.profile.active_lessons[grade] = index
+            changed = True
         if grade in self.profile.placement:
             del self.profile.placement[grade]
+            changed = True
+        if changed:
             self.persist()
         self.page = "activity"
         self.selected = 0
@@ -256,15 +262,19 @@ class ReadingUI:
 
     def screen_text(self):
         if self.page == "home":
-            return "Tony's Reading Adventure. Choose Story Mode, Reading Academy, reader profile, or parent progress."
+            completed, total = self.curriculum_progress()
+            status = " All curriculum lessons are complete; choose any lesson to review." if completed == total else ""
+            return ("Tony's Reading Adventure. Choose Story Mode, Reading Academy, reader profile, "
+                    "or parent progress." + status)
         if self.page == "worlds":
             return "Choose a world. " + ". ".join(f"Grade {w.grade}, {w.name}" for w in WORLDS)
         if self.page == "lessons":
             world = WORLDS[self.world_index]
             lessons = world.lessons
             start = self.lesson_page * LESSONS_PER_PAGE
-            index = self.profile.placement.get(world.grade)
-            suggestion = f" Suggested starting lesson: {lessons[index].title}." if index is not None else ""
+            index = recommended_lesson(self.profile, world)
+            suggestion = (f" Next lesson: {lessons[index].title}." if index is not None
+                          else " All lessons are complete. Choose one for review.")
             return ("Choose a lesson." + suggestion + " Find a starting lesson offers an optional check. " +
                     ". ".join(lesson.title for lesson in lessons[start:start + LESSONS_PER_PAGE]))
         if self.page == "profile":
@@ -277,7 +287,9 @@ class ReadingUI:
                        f"weighted mastery {int(e.mastery * 100)} percent; "
                        f"{'ready' if e.ready else 'practicing'}."
                        for skill, e in items[start:start + SKILLS_PER_PAGE]]
-            return (f"Reader progress. {sum(self.profile.stars.values())} best story stars. " +
+            completed, total = self.curriculum_progress()
+            return (f"Reader progress. {completed} of {total} lessons complete. "
+                    f"{sum(self.profile.stars.values())} best story stars. " +
                     (" ".join(details) if details else "No practice recorded yet."))
         if self.page == "placement":
             check = self.placement_check
@@ -297,7 +309,13 @@ class ReadingUI:
         if a.stage == "teaching":
             return f"{a.lesson.title}. Teaching. {a.lesson.teaching}"
         if a.stage == "complete":
-            return f"Adventure complete. You earned {a.earned} stars." if a.mode == "story" else "Lesson complete."
+            completed, total = lesson_progress(self.profile, a.lesson_id, a.lesson)
+            curriculum_done, curriculum_total = self.curriculum_progress()
+            result = f"You earned {a.earned} stars. " if a.mode == "story" else ""
+            celebration = (" All curriculum lessons are complete; you can review anytime."
+                           if curriculum_done == curriculum_total else "")
+            return (f"Practice complete. {result}{completed} of {total} lesson items "
+                    "answered correctly on a first try." + celebration)
         if a.stage == "feedback":
             return a.feedback + " Continue to the next question."
         q = a.question
@@ -350,6 +368,7 @@ class ReadingUI:
             self.notice = str(exc)
             return
         self.notice = self.activity.feedback
+        self.persist()
         self.show_hint = False
         self.selected = 0
 
@@ -435,7 +454,10 @@ class ReadingUI:
             pygame.draw.rect(self.screen, WHITE, (80, 405, 940, 90), border_radius=20)
             pygame.draw.rect(self.screen, WHITE, (410, 602, 400, 45), border_radius=14)
             self.text("Choose your reading adventure!", 60, 120, self.title_font)
-            self.wrap(f"Tony says: {self.profile.name}, every try helps your brain grow!", 60, 185, 900)
+            completed, total = self.curriculum_progress()
+            message = ("All lessons complete! Choose any lesson to review." if completed == total
+                       else f"Tony says: {self.profile.name}, every try helps your brain grow!")
+            self.wrap(message, 60, 185, 900)
             self.button("Story Mode", (100, 280, 400, 90), lambda: self.choose_mode("story"))
             self.button("Reading Academy", (600, 280, 400, 90), lambda: self.choose_mode("academy"), GREEN)
             self.wrap("Story: explore worlds and earn stars. Academy: learn, practice together, then try on your own.",
@@ -470,18 +492,15 @@ class ReadingUI:
         elif self.page == "lessons":
             world = WORLDS[self.world_index]
             placement_index = self.profile.placement.get(world.grade)
-            if placement_index is None:
-                recommended = recommended_skill(
-                    tuple(lesson.skill for lesson in world.lessons), self.profile.evidence)
-                recommended_index = next(
-                    index for index, lesson in enumerate(world.lessons)
-                    if lesson.skill == recommended)
-            else:
-                recommended_index = placement_index
+            recommended_index = recommended_lesson(self.profile, world)
             self.text(world.name, 60, 103, self.title_font)
-            prefix = "Start" if placement_index is not None else "Next"
-            self.text(f"{prefix}: {world.lessons[recommended_index].title}",
-                      650, 113, self.small, GREEN)
+            if recommended_index is None:
+                self.text("All lessons complete! Choose one to review.",
+                          650, 113, self.small, GREEN)
+            else:
+                prefix = "Start" if placement_index == recommended_index else "Next"
+                self.text(f"{prefix}: {world.lessons[recommended_index].title}",
+                          650, 113, self.small, GREEN)
             self.wrap(world.description, 60, 155, 950)
             start = self.lesson_page * LESSONS_PER_PAGE
             page_count = (len(world.lessons) + LESSONS_PER_PAGE - 1) // LESSONS_PER_PAGE
@@ -491,18 +510,18 @@ class ReadingUI:
                 suffix = f"  ({stars}/5 stars)" if self.mode == "story" else ""
                 self.button(lesson.title + suffix, (70, 205 + row * 76, 600, 60),
                             lambda i=i: self.start_lesson(i))
-                evidence = self.profile.evidence.get(lesson.skill)
-                if evidence:
-                    readiness = "ready" if evidence.ready else "practicing"
-                    self.text(f"{int(evidence.mastery * 100)}% - {readiness}", 700, 222 + row * 76, self.small)
+                done, total = lesson_progress(self.profile, f"{world.grade}:{i}", lesson)
+                status = "Complete" if done == total else "First try"
+                self.text(f"{done}/{total} - {status}", 700, 222 + row * 76, self.small)
             self.text(f"Page {self.lesson_page + 1} of {page_count}", 470, 540, self.small)
             self.button("Back", (70, 575, 160, 55), self.back)
             if self.lesson_page > 0:
                 self.button("Previous", (280, 575, 170, 55), lambda: self.change_lesson_page(-1))
             if self.lesson_page + 1 < page_count:
                 self.button("Next", (500, 575, 170, 55), lambda: self.change_lesson_page(1))
-            self.button("Start recommended", (690, 575, 330, 55),
-                        lambda i=recommended_index: self.start_lesson(i), GREEN)
+            if recommended_index is not None:
+                self.button("Start recommended", (690, 575, 330, 55),
+                            lambda i=recommended_index: self.start_lesson(i), GREEN)
             self.button("Find a starting lesson", (690, 510, 330, 55),
                         self.start_placement, GREEN)
         elif self.page == "placement":
@@ -521,11 +540,17 @@ class ReadingUI:
             self.wrap(self.save_error, 12, 645, WIDTH - 24, self.small, WHITE)
         pygame.display.flip()
 
+    def curriculum_progress(self):
+        counts = [lesson_progress(self.profile, f"{world.grade}:{index}", lesson)
+                  for world in WORLDS for index, lesson in enumerate(world.lessons)]
+        return sum(done == total for done, total in counts), len(counts)
+
     def render_progress(self):
         self.text("Reader progress", 60, 105, self.title_font)
         self.text(f"{self.profile.name} | Grade {self.profile.grade}", 60, 155)
-        self.text(f"Best story stars: {sum(self.profile.stars.values())} | "
-                  f"Lessons completed: {len(self.profile.stars)}", 60, 188, self.small)
+        completed, total = self.curriculum_progress()
+        self.text(f"Story stars: {sum(self.profile.stars.values())} | "
+                  f"Lessons complete: {completed}/{total}", 60, 188, self.small)
         self.text("Weighted mastery / readiness", 725, 211, self.small)
         items = sorted(self.profile.evidence.items())
         if not items:
@@ -598,12 +623,20 @@ class ReadingUI:
             self.wrap(a.lesson.teaching, 270, 260, 755)
             self.button("Try guided practice", (270, 525, 300, 58), self.begin, GREEN)
         elif a.stage == "complete":
-            self.text("Adventure complete! Great work!", 270, 225, self.title_font)
+            self.text("Practice complete! Great work!", 270, 225, self.title_font)
             if a.mode == "story":
                 self.text(f"You earned {a.earned} of {a.question_count} stars this time.", 270, 300)
                 self.text("Your best stars are saved.", 270, 345)
             else:
-                self.wrap("You finished teaching, guided, and independent practice!", 270, 300, 755)
+                self.wrap("You finished this Academy practice session!", 270, 300, 755)
+            completed, total = lesson_progress(self.profile, a.lesson_id, a.lesson)
+            self.text(f"Lesson progress: {completed} of {total} first-try items.", 270, 405, self.small)
+            if completed == total:
+                curriculum_done, curriculum_total = self.curriculum_progress()
+                message = ("All curriculum lessons complete! Review anytime."
+                           if curriculum_done == curriculum_total else
+                           "All lesson items complete! You can review anytime.")
+                self.text(message, 270, 440, self.small, GREEN)
             self.button("Choose another lesson", (270, 525, 360, 58), self.back, GREEN)
         else:
             q = a.question
@@ -618,14 +651,6 @@ class ReadingUI:
             if q.passage:
                 y = self.wrap(q.passage, 270, y, 755, self.font) + 8
             y = self.wrap(q.prompt, 270, y, 755, self.font) + 10
-            if self.show_hint and q.tiles and q.kind != "segmenting":
-                for i, tile in enumerate(q.tiles):
-                    box = pygame.Rect(270 + i * 56, y, 48, 45)
-                    pygame.draw.rect(self.screen, (221, 240, 251), box, border_radius=7)
-                    pygame.draw.rect(self.screen, BLUE, box, 2, border_radius=7)
-                    image = self.font.render(tile, True, INK)
-                    self.screen.blit(image, image.get_rect(center=box.center))
-                y += 53
             if self.show_hint:
                 y = self.wrap("Hint: " + q.hint, 270, y, 755, self.small) + 5
             if a.stage == "question":

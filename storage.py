@@ -1,6 +1,7 @@
 """Local JSON save file; a failed write never replaces the previous save."""
 import json
 import os
+import re
 from datetime import datetime
 from pathlib import Path
 import tempfile
@@ -21,7 +22,7 @@ def load_profile(path: Path | None = None) -> LearnerProfile:
     try:
         with path.open(encoding="utf-8") as file:
             data = json.load(file)
-        if not isinstance(data, dict) or type(data.get("version")) is not int or data["version"] not in (1, 2, 3):
+        if not isinstance(data, dict) or type(data.get("version")) is not int or data["version"] not in (1, 2, 3, 4):
             raise ValueError("Unsupported save format")
         evidence, stars = data["evidence"], data["stars"]
         if not isinstance(evidence, dict) or not isinstance(stars, dict):
@@ -57,14 +58,41 @@ def load_profile(path: Path | None = None) -> LearnerProfile:
             if timestamp.utcoffset() is None:
                 raise ValueError("Evidence timestamp must include a timezone")
             history.append(Evidence(**item))
-        placement = data["placement"] if data["version"] == 3 else {}
+        placement = data["placement"] if data["version"] >= 3 else {}
         worlds = {world.grade: world for world in WORLDS}
         if not isinstance(placement, dict) or any(
                 grade not in worlds or type(index) is not int or
                 not 0 <= index < len(worlds[grade].lessons)
                 for grade, index in placement.items()):
             raise ValueError("Invalid placement suggestion")
-        return LearnerProfile(parsed, stars, name, grade, history, placement)
+        item_maps = []
+        for field in ("completed_items", "retry_items"):
+            raw = data[field] if data["version"] >= 4 else {}
+            if not isinstance(raw, dict):
+                raise ValueError(f"Invalid {field}")
+            result = {}
+            for lesson_id, items in raw.items():
+                if (not isinstance(lesson_id, str) or not lesson_id or
+                        not isinstance(items, list) or
+                        any(not isinstance(item, str) or
+                            re.fullmatch(r"[0-9a-f]{64}", item) is None for item in items) or
+                        len(items) != len(set(items))):
+                    raise ValueError(f"Invalid {field} entries")
+                if items:
+                    result[lesson_id] = set(items)
+            item_maps.append(result)
+        completed_items, retry_items = item_maps
+        if any(items & completed_items.get(lesson_id, set())
+               for lesson_id, items in retry_items.items()):
+            raise ValueError("Completed items cannot also require retry")
+        active_lessons = data.get("active_lessons", {}) if data["version"] >= 4 else {}
+        if not isinstance(active_lessons, dict) or any(
+                grade not in worlds or type(index) is not int or
+                not 0 <= index < len(worlds[grade].lessons)
+                for grade, index in active_lessons.items()):
+            raise ValueError("Invalid active lesson")
+        return LearnerProfile(parsed, stars, name, grade, history, placement,
+                              completed_items, retry_items, active_lessons)
     except (OSError, ValueError, KeyError, TypeError) as exc:
         raise ValueError(f"Could not load progress from {path}: {exc}") from exc
 
@@ -72,10 +100,13 @@ def load_profile(path: Path | None = None) -> LearnerProfile:
 def save_profile(profile: LearnerProfile, path: Path | None = None) -> None:
     path = path or default_path()
     path.parent.mkdir(parents=True, exist_ok=True)
-    data = {"version": 3, "evidence": {k: vars(v) for k, v in profile.evidence.items()},
+    data = {"version": 4, "evidence": {k: vars(v) for k, v in profile.evidence.items()},
             "stars": profile.stars, "name": profile.name, "grade": profile.grade,
             "history": [vars(item) for item in profile.history],
-            "placement": profile.placement}
+            "placement": profile.placement,
+            "completed_items": {k: sorted(v) for k, v in profile.completed_items.items() if v},
+            "retry_items": {k: sorted(v) for k, v in profile.retry_items.items() if v},
+            "active_lessons": profile.active_lessons}
     temp_name = None
     try:
         with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=path.parent,

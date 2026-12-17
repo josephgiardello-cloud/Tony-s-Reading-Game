@@ -1,13 +1,57 @@
 """Display-independent game rules for Story and Reading Academy."""
 from dataclasses import dataclass, field, replace
+from functools import lru_cache
+from hashlib import sha256
+import json
 from random import Random
-from curriculum import Lesson, Question, WORLDS
+from curriculum import Lesson, Question, World, WORLDS
 from learning import LearnerProfile
 from phonics_engine import (WORD_BANK, check_rhyme, check_segmentation,
                             check_spelling, generate_word, phonemes,
                             segment_graphemes)
 
 QUESTIONS_PER_ACTIVITY = 5
+
+
+def question_id(question: Question, target: str = "") -> str:
+    if question.generator:
+        fields = ("generated", question.generator, question.pattern, target or question.answer)
+    else:
+        fields = (question.kind, question.prompt, question.answer, question.passage)
+    return sha256(json.dumps(fields, ensure_ascii=True).encode("utf-8")).hexdigest()
+
+
+@lru_cache(maxsize=None)
+def lesson_items(lesson: Lesson) -> tuple[tuple[Question, str, str], ...]:
+    items = tuple(
+        (question, target, question_id(question, target))
+        for question in lesson.questions
+        for target in (WORD_BANK[question.pattern] if question.generator else ("",))
+    )
+    if len({item[2] for item in items}) != len(items):
+        raise ValueError(f"Duplicate practice item identity in {lesson.title!r}.")
+    return items
+
+
+def lesson_progress(profile: LearnerProfile, lesson_id: str, lesson: Lesson) -> tuple[int, int]:
+    items = lesson_items(lesson)
+    completed = profile.completed_items.get(lesson_id, set())
+    return sum(item_id in completed for _, _, item_id in items), len(items)
+
+
+def recommended_lesson(profile: LearnerProfile, world: World) -> int | None:
+    for suggestion in (profile.placement.get(world.grade),
+                       profile.active_lessons.get(world.grade)):
+        if suggestion is not None:
+            lesson = world.lessons[suggestion]
+            completed, total = lesson_progress(profile, f"{world.grade}:{suggestion}", lesson)
+            if completed < total:
+                return suggestion
+    for index, lesson in enumerate(world.lessons):
+        completed, total = lesson_progress(profile, f"{world.grade}:{index}", lesson)
+        if completed < total:
+            return index
+    return None
 
 
 @dataclass
@@ -38,28 +82,50 @@ class Activity:
         self._shuffle_choices()
 
     def _select_questions(self) -> tuple[Question, ...]:
-        pool = self.lesson.questions
-        if len(pool) < QUESTIONS_PER_ACTIVITY:
-            raise ValueError("A lesson must provide at least five question candidates.")
-        generated = [question for question in pool if question.generator]
-        if len(generated) > QUESTIONS_PER_ACTIVITY:
-            raise ValueError("A lesson cannot require more generated items than questions per run.")
-        if generated:
-            remaining = [question for question in pool if not question.generator]
-            selected = generated + self.rng.sample(
-                remaining, QUESTIONS_PER_ACTIVITY - len(generated))
-        else:
-            selected = self.rng.sample(pool, QUESTIONS_PER_ACTIVITY)
-        return tuple(self._generate_question(question) for question in
-                     self.rng.sample(selected, len(selected)))
+        items = lesson_items(self.lesson)
+        if not items:
+            raise ValueError("A lesson must provide at least one practice item.")
+        completed = self.profile.completed_items.get(self.lesson_id, set())
+        pending = [item for item in items if item[2] not in completed]
+        if not pending:
+            pending = list(items)  # Explicitly replaying a completed lesson is review.
+        limit = min(QUESTIONS_PER_ACTIVITY, len(pending))
+        retries = self.profile.retry_items.get(self.lesson_id, set())
+        priority = [item for item in pending if item[2] in retries]
+        selected = self.rng.sample(priority, min(limit, len(priority)))
+        available = [item for item in pending if item not in selected]
 
-    def _generate_question(self, question: Question, exclude: str = "") -> Question:
+        # Keep a mix of fixed items and generated activities while available.
+        templates = [q for q in self.lesson.questions if q.generator]
+        for template in templates:
+            if len(selected) == limit:
+                break
+            if any(item[0] == template for item in selected):
+                continue
+            options = [item for item in available if item[0] == template]
+            if options:
+                item = self.rng.choice(options)
+                selected.append(item)
+                available.remove(item)
+        fixed = [item for item in available if not item[0].generator]
+        chosen = self.rng.sample(fixed, min(limit - len(selected), len(fixed)))
+        selected.extend(chosen)
+        available = [item for item in available if item not in chosen]
+        selected.extend(self.rng.sample(available, min(limit - len(selected), len(available))))
+        self.rng.shuffle(selected)
+        return tuple(self._generate_question(question, target=target)
+                     for question, target, _ in selected)
+
+    def _generate_question(self, question: Question, exclude: str = "", target: str = "") -> Question:
         if not question.generator:
             return question
         if question.kind != "generated":
             raise ValueError("Generated question templates must use the generated kind.")
 
-        if exclude:
+        if target:
+            if target not in WORD_BANK[question.pattern]:
+                raise ValueError(f"Unreviewed target for {question.pattern}: {target!r}")
+        elif exclude:
             targets = [word for word in WORD_BANK[question.pattern] if word != exclude]
             if not targets:
                 raise ValueError(f"No alternate reviewed words for {question.pattern}.")
@@ -171,6 +237,8 @@ class Activity:
     def skip(self) -> None:
         if self.stage != "question":
             raise ValueError("Only an unanswered question can be skipped")
+        if self.extra_question is None:
+            self.profile.retry_item(self.lesson_id, question_id(self.question))
         self._request_extra_practice()
         self.feedback = "Skipped. No additional attempt or star was recorded."
         self.stage = "feedback"
@@ -206,6 +274,12 @@ class Activity:
         if not self.unscored_review:
             self.profile.record(question.skill, correct, self.aided or self.attempted,
                                 f"{self.mode}:{self.stage_name.lower().replace(' ', '_')}:{question.kind}")
+        if self.extra_question is None:
+            item_id = question_id(question)
+            if correct and not self.attempted:
+                self.profile.complete_item(self.lesson_id, item_id)
+            elif not correct:
+                self.profile.retry_item(self.lesson_id, item_id)
         if correct:
             if not self.aided and not self.attempted:
                 self.earned += 1

@@ -13,7 +13,7 @@ from curriculum import WORLDS
 from game_ui import HEIGHT, WIDTH, ReadingUI
 from learning import LearnerProfile
 from phonics_engine import WORD_BANK
-from reading_adventure import Activity
+from reading_adventure import Activity, lesson_items, question_id
 from storage import load_profile, save_profile
 from visuals import background, character, companion, cover, font
 
@@ -28,7 +28,12 @@ def select_question(ui, answer, seed=0):
 
 
 class UISmokeTests(unittest.TestCase):
-    def test_lesson_menu_starts_recommended_skill(self):
+    def setUp(self):
+        save = patch("game_ui.save_profile")
+        save.start()
+        self.addCleanup(save.stop)
+
+    def test_lesson_menu_starts_first_unfinished_lesson(self):
         pygame.init()
         try:
             profile = LearnerProfile()
@@ -40,11 +45,66 @@ class UISmokeTests(unittest.TestCase):
                 with patch.object(ui, "text", wraps=ui.text) as text:
                     ui.render()
                 rendered_text = [call.args[0] for call in text.call_args_list]
-                self.assertIn("Next: Rhymes and beats", rendered_text)
+                self.assertIn("Next: Letter sounds", rendered_text)
                 action = next(action for _, action, label, _ in ui.buttons
                               if label == "Start recommended")
                 action()
-                start_lesson.assert_called_once_with(1)
+                start_lesson.assert_called_once_with(0)
+        finally:
+            pygame.quit()
+
+    def test_completed_grade_offers_manual_review_not_automatic_repeat(self):
+        pygame.init()
+        try:
+            profile = LearnerProfile()
+            world = WORLDS[0]
+            for index, lesson in enumerate(world.lessons):
+                profile.completed_items[f"K:{index}"] = {
+                    item_id for _, _, item_id in lesson_items(lesson)}
+            ui = ReadingUI(pygame.display.set_mode((WIDTH, HEIGHT)), profile)
+            ui.choose_world(0)
+            with patch.object(ui, "text", wraps=ui.text) as text:
+                ui.render()
+            self.assertTrue(any("All lessons complete" in call.args[0]
+                                for call in text.call_args_list))
+            self.assertFalse(any(label == "Start recommended" for _, _, label, _ in ui.buttons))
+            self.assertIn("review", ui.screen_text())
+            ui.start_lesson(0)
+            self.assertEqual(ui.activity.stage, "question")
+            self.assertEqual(ui.activity.question_count, 5)
+        finally:
+            pygame.quit()
+
+    def test_completed_curriculum_is_announced_on_home_screen(self):
+        pygame.init()
+        try:
+            profile = LearnerProfile()
+            for world in WORLDS:
+                for index, lesson in enumerate(world.lessons):
+                    profile.completed_items[f"{world.grade}:{index}"] = {
+                        item_id for _, _, item_id in lesson_items(lesson)}
+            ui = ReadingUI(pygame.display.set_mode((WIDTH, HEIGHT)), profile)
+            with patch.object(ui, "wrap", wraps=ui.wrap) as wrap:
+                ui.render()
+            self.assertTrue(any("All lessons complete!" in call.args[0]
+                                for call in wrap.call_args_list))
+            self.assertIn("all curriculum lessons are complete", ui.screen_text().lower())
+        finally:
+            pygame.quit()
+
+    def test_skip_persists_retry_for_the_student(self):
+        pygame.init()
+        try:
+            with tempfile.TemporaryDirectory() as directory:
+                path = Path(directory) / "progress.json"
+                profile = LearnerProfile()
+                ui = ReadingUI(pygame.display.set_mode((WIDTH, HEIGHT)), profile)
+                ui.choose_world(1)
+                ui.start_lesson(4)
+                item_id = question_id(ui.activity.question)
+                with patch("game_ui.save_profile", side_effect=lambda p: save_profile(p, path)):
+                    ui.skip()
+                self.assertIn(item_id, load_profile(path).retry_items["1:4"])
         finally:
             pygame.quit()
 
@@ -86,6 +146,7 @@ class UISmokeTests(unittest.TestCase):
                     action()
                     self.assertEqual(ui.activity.lesson_id, "1:12")
                     self.assertEqual(load_profile(path).placement, {})
+                    self.assertEqual(load_profile(path).active_lessons, {"1": 12})
         finally:
             pygame.quit()
 
@@ -230,6 +291,9 @@ class UISmokeTests(unittest.TestCase):
             ui.start_lesson(0)
             ui.activity = Activity(WORLDS[0].lessons[0], "K:0", "story",
                                    profile, rng=Random(0))
+            ui.activity.questions = tuple(sorted(ui.activity.questions,
+                                                 key=lambda question: bool(question.generator)))
+            ui.activity._shuffle_choices()
             ui.render()
             skip = next(rect for rect, _, label, _ in ui.buttons if label == "Skip")
             ui.handle(pygame.event.Event(
@@ -271,6 +335,9 @@ class UISmokeTests(unittest.TestCase):
             ui.start_lesson(0)
             ui.activity = Activity(WORLDS[0].lessons[0], "K:0", "story",
                                    profile, rng=Random(6))
+            ui.activity.questions = tuple(sorted(ui.activity.questions,
+                                                 key=lambda question: not bool(question.generator)))
+            ui.activity._shuffle_choices()
             ui.skip()
             ui.advance()
             self.assertEqual(ui.activity.stage_name, "Extra practice")
@@ -427,7 +494,7 @@ class UISmokeTests(unittest.TestCase):
             with patch.object(ui, "text", wraps=ui.text) as text:
                 ui.render()
             lines = [call.args[0] for call in text.call_args_list]
-            self.assertIn("Best story stars: 2 | Lessons completed: 1", lines)
+            self.assertIn("Story stars: 2 | Lessons complete: 0/63", lines)
             self.assertIn("Unaided C/I: 1/1", lines)
             self.assertIn("Aided C/I: 1/0", lines)
             self.assertIn("Weighted mastery / readiness", lines)
@@ -629,6 +696,25 @@ class UISmokeTests(unittest.TestCase):
                      if question.hint in call.args[0]]
             self.assertEqual(hints, ["Hint: " + question.hint])
             self.assertEqual(ui.notice, "Not quite. Try again!")
+        finally:
+            pygame.quit()
+
+    def test_hint_does_not_display_answer_letter_tiles(self):
+        pygame.init()
+        try:
+            profile = LearnerProfile()
+            ui = ReadingUI(pygame.display.set_mode((WIDTH, HEIGHT)), profile)
+            ui.choose_world(0)
+            ui.start_lesson(0)
+            question = next(q for q in WORLDS[0].lessons[0].questions
+                            if q.tiles and q.kind == "choice")
+            ui.activity.questions = (question,)
+            ui.activity.index = 0
+            ui.hint()
+            with patch("pygame.draw.rect", wraps=pygame.draw.rect) as draw_rect:
+                ui.render()
+            self.assertFalse(any(call.args[1] == (221, 240, 251)
+                                 for call in draw_rect.call_args_list))
         finally:
             pygame.quit()
 

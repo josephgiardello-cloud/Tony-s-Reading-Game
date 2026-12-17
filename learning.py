@@ -69,6 +69,9 @@ class LearnerProfile:
     grade: str = "K"
     history: list[Evidence] = field(default_factory=list)
     placement: dict[str, int] = field(default_factory=dict)
+    completed_items: dict[str, set[str]] = field(default_factory=dict)
+    retry_items: dict[str, set[str]] = field(default_factory=dict)
+    active_lessons: dict[str, int] = field(default_factory=dict)
 
     def record(self, skill: str, correct: bool, aided: bool, activity: str = "practice") -> None:
         self.evidence.setdefault(skill, SkillEvidence()).record(correct, aided)
@@ -77,3 +80,15 @@ class LearnerProfile:
 
     def award_stars(self, lesson_id: str, stars: int) -> None:
         self.stars[lesson_id] = max(stars, self.stars.get(lesson_id, 0))
+
+    def complete_item(self, lesson_id: str, item_id: str) -> None:
+        self.completed_items.setdefault(lesson_id, set()).add(item_id)
+        pending = self.retry_items.get(lesson_id)
+        if pending is not None:
+            pending.discard(item_id)
+            if not pending:
+                del self.retry_items[lesson_id]
+
+    def retry_item(self, lesson_id: str, item_id: str) -> None:
+        if item_id not in self.completed_items.get(lesson_id, set()):
+            self.retry_items.setdefault(lesson_id, set()).add(item_id)

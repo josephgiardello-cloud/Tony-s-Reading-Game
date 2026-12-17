@@ -22,20 +22,33 @@ require an internet connection.
 ## How to play
 
 Choose Story or Academy, a grade world, then a lesson. Read the prompt and
-choose an answer. In Story, finish five questions to complete an adventure;
+choose an answer. In Story, finish up to five questions per practice session;
 earn one star for each correct first answer without a hint. An extra practice
 question may also be offered. Your best score for each lesson is saved. In
-Academy, read the teaching card, answer two guided
-questions, then try three independent questions. Lessons can be replayed in
-any order. Kindergarten has sixteen lessons, Grade 1 has sixteen, Grade 2 has
+Academy, read the teaching card, answer up to two guided
+questions, then try independent questions when available. Lessons can be chosen
+in any order. Kindergarten has sixteen lessons, Grade 1 has sixteen, Grade 2 has
 fifteen, and Grade 3 has sixteen, including informational comprehension and
-story-retelling lessons in Grades 2–3. Each run presents five questions
-selected from a lesson's candidate bank. Questions are sampled without
-replacement; four lessons include generated questions from reviewed word
-patterns, so targets can vary between runs. Many lessons still have only five
-candidates. Use Next and Previous to browse lessons and skills.
+story-retelling lessons in Grades 2–3. Use Next and Previous to browse lessons
+and skills.
 Set a local nickname and grade using the reader profile button on the home
 screen. The grade is informational; all worlds remain available.
+
+The profile tracks each fixed question and each generated activity/word pair.
+A correct first answer counts even with a hint, voice, tiles, or guided practice.
+Correct items are not selected again in ordinary practice. Missed or skipped
+items are prioritized for another session and must then be answered correctly
+on the first try; correcting a mistake within the same session does not yet
+complete that item. Immediate extra practice remains available after some
+misses and does not complete a separate item.
+
+A lesson is complete when every fixed question and every reviewed word for
+each generated activity has met this rule. Generated lessons can require many
+sessions, and a final session may have fewer than five items. The game
+recommends the currently selected unfinished lesson, then the first unfinished
+lesson in the grade, and announces when all lessons are complete. Completed
+lessons remain available for optional manual review. These completion counts
+describe practice coverage, not independently validated reading mastery.
 
 Use the mouse, touchscreen taps, or Tab / arrow keys and Enter / Space;
 Shift-Tab moves backward.
@@ -62,12 +75,10 @@ to check it. Some prompts give sound-by-sound cues; ask a grown-up to model the
 sounds when needed. Tab to Hint or Speaker and press Enter to use them; letter
 keys are reserved for typing during spelling questions.
 Grade 3 includes spelling practice for selected vowel teams, r-controlled
-vowels, inflectional endings, and multisyllabic words. The expanded lesson banks
-vary which five items appear; they do not yet cover every taught pattern.
-Each lesson has at least eight fixed candidates, with additional generated
-reviewed-word practice in selected lessons. Replays can still repeat items
-because previous selections are not tracked. Generated vowel-team dictation
-provides the vowel spelling as a clue.
+vowels, inflectional endings, and multisyllabic words. Each lesson has at least
+eight fixed candidates, with additional generated reviewed-word practice in
+selected lessons. Generated vowel-team dictation provides the vowel spelling
+as a clue.
 
 For spelling questions, choose **Use tiles** and click letters to build a word
 in the boxes. Tab or use arrow keys and Enter to choose tiles, and Backspace or
@@ -79,7 +90,7 @@ count. Selected K–3 sound-segmentation questions use interactive phoneme
 boxes: choose one sound tile per box, in order. K rhyme-production items accept
 reviewed words typed by the learner; a grown-up can help enter an orally
 produced rhyme. Vowel-team items also ask learners to sort words into spelling
-groups. Tiles shown with multiple-choice hints remain visual aids.
+groups. Hints give a strategy rather than displaying answer tiles.
 Some passage questions reuse the same short text; reread it aloud
 with a grown-up when available. Progress records answer accuracy, not spoken
 reading miscues or words per minute, and the game does not record speech.
@@ -90,20 +101,21 @@ during a question, and retries count as aided.
 New attempts also store a timestamp, skill, result and activity type. Saves from
 version 1 keep their accumulated counts and stars, but cannot reconstruct old
 individual attempts or timestamps. Version 1 and 2 saves load without a
-starting-point suggestion and are upgraded on the next save.
+starting-point suggestion. Version 1–3 saves retain their existing progress,
+but did not record question identities, so first-try item tracking starts
+fresh. They are upgraded on the next save.
 Mastery is a simple weighted accuracy (aided attempts count half); readiness
 requires at least three unaided attempts and 80% weighted accuracy. These
 numbers are practice indicators, not formal assessment. Skills use
 standards-style IDs for organization; this starter curriculum is not a
 complete standards-aligned program.
 
-**Parent progress** on the home screen shows best story stars, completed story
+**Parent progress** on the home screen shows best story stars, completed
 lessons, and each skill's aided and unaided correct/incorrect counts, weighted
 mastery, and readiness. Use Next and Previous to browse skills. It is an
 informational view, not a protected parent account or a formal assessment.
-The lesson menu also suggests the weakest practiced skill that is not ready,
-then an unattempted skill; once all skills are ready, it suggests the lowest
-mastery skill. Suggestions never lock lessons or prevent learner choice.
+The lesson menu shows first-try item counts and suggests an unfinished lesson.
+Suggestions never lock lessons or prevent learner choice.
 For another starting point, choose **Find a starting lesson** in a grade's
 lesson menu. Four existing multiple-choice questions sample selected skills;
 a grown-up may read them, and any question can be skipped. The suggestion is
