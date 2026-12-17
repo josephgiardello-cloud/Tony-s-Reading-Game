@@ -30,6 +30,9 @@ LESSONS = (
         ("Which word contains the long o sound?", ("boat", "bat", "bit"), "boat", "Look for oa."),
         ("Which word has long a spelled ai?", ("train", "tree", "trap"), "train", "Look for the vowel team ai."),
         ("Which word has long o spelled oa?", ("goat", "get", "grin"), "goat", "Look for the vowel team oa."),
+        ("Type /r/ /long a/ /n/. Use ai.", (), "rain", "The vowel team goes between r and n.", (), "", "spelling"),
+        ("Type /g/ /r/ /long e/ /n/. Use ee.", (), "green", "Keep both beginning sounds and the vowel team.", (), "", "spelling"),
+        ("Type /b/ /long o/ /t/. Use oa.", (), "boat", "The vowel team goes between b and t.", (), "", "spelling"),
     )),
     ("Vowels with r", "RF.3.3", "A vowel followed by r can make a new sound, as in car, bird, and fork.", (
         ("Which word has the vowel pattern ar?", ("car", "cat", "cup"), "car", "Look for ar."),
@@ -37,6 +40,10 @@ LESSONS = (
         ("Which word has the vowel pattern or?", ("fork", "flag", "fish"), "fork", "Look for or."),
         ("Which word has the vowel pattern ar?", ("farm", "firm", "foam"), "farm", "Look for ar together."),
         ("Which word has the vowel pattern ur?", ("turn", "ten", "tin"), "turn", "Look for ur together."),
+        ("Type /f/ /er/ /n/. Use er.", (), "fern", "Keep the vowel and r together.", (), "", "spelling"),
+        ("Type /b/ /er/ /d/. Use ir.", (), "bird", "Keep the vowel and r together.", (), "", "spelling"),
+        ("Type /t/ /er/ /n/. Use ur.", (), "turn", "Keep the vowel and r together.", (), "", "spelling"),
+        ("Type /f/ /or/ /k/. Use or.", (), "fork", "Keep the vowel and r together.", (), "", "spelling"),
     )),
     ("Word beginnings and endings", "RF.3.3a", "A prefix goes before a base word, and a suffix goes after it. Re- can mean again.", (
         ("What is the base word in replay?", ("play", "lay", "ray"), "play", "Remove re from the beginning."),
@@ -59,12 +66,15 @@ LESSONS = (
         ("Why did Eli wait before tasting the soup?", ("It was still hot", "It was frozen", "It was too salty"), "It was still hot", "What does the passage say about the soup?", (), "The soup was still hot. Eli waited before tasting it."),
         ("What does Noor expect may happen?", ("It may rain", "It may snow", "The sun will set"), "It may rain", "Why might she take an umbrella?", (), "A dark cloud covered the sky. Noor grabbed an umbrella before walking out."),
     )),
-    ("Prefixes and suffixes", "RF.3.3a", "A prefix changes a base word at the start; a suffix changes it at the end. Re- means again, un- means not, and -ful means full of.", (
+    ("Prefixes and suffixes", "RF.3.3a", "A prefix changes a base word at the start; a suffix changes it at the end. Re- means again, un- means not, and -ful means full of. The ending -ed can show past time, and -s can mean more than one.", (
         ("What does replay mean?", ("Play again", "Play quietly", "Stop playing"), "Play again", "Re- means again."),
         ("Which word means not kind?", ("unkind", "kindly", "kindness"), "unkind", "Un- can mean not."),
         ("What does helpful mean?", ("Full of help", "Without help", "Help again"), "Full of help", "-ful means full of."),
         ("What does -less mean in careless?", ("Without", "Full of", "Again"), "Without", "Careless means without care."),
         ("Which word has the suffix -ful?", ("helpful", "replay", "unkind"), "helpful", "Look at the ending of each word."),
+        ("Type the past tense of help using -ed.", (), "helped", "Keep the base word, then add the ending.", (), "", "spelling"),
+        ("Type the past tense of play using -ed.", (), "played", "Keep the base word, then add the ending.", (), "", "spelling"),
+        ("Type the plural of cat using -s.", (), "cats", "Keep the base word, then add the ending.", (), "", "spelling"),
     )),
     ("Use details as evidence", "RF.3.4a", "Find a detail in the passage that supports your answer. Read the passage again before choosing.", (
         ("What did Mila plant?", ("Seeds", "Flowers", "Trees"), "Seeds", "Find what went into the soil.", (), "Mila put seeds in the soil. She watered them each day. Soon, small green shoots appeared."),
@@ -90,12 +100,14 @@ LESSONS = (
         ("Spell these sounds: {sounds}.", (), "", "Say the sounds, then divide them into familiar syllables.", (), "", "generated", "multisyllabic", "spelling"),
         ("Say {word} slowly. Choose each sound in order.", (), "", "A longer word can have more sounds than letters.", (), "", "generated", "multisyllabic", "segmenting"),
     )),
-    ("Spell multisyllabic words", "RF.3.3c", "Build longer compound words by spelling each familiar part, then joining the parts together.", (
+    ("Spell multisyllabic words", "RF.3.3c", "Spell a longer word by listening to its sounds and writing its familiar parts in order. Some longer words are compounds made from two words.", (
         ("Type the compound made from sun + set.", (), "sunset", "Spell both parts in order.", (), "", "spelling"),
         ("Type the compound made from rain + coat.", (), "raincoat", "Keep the vowel teams in each part.", (), "", "spelling"),
         ("Type the compound made from bed + time.", (), "bedtime", "Use silent e in the second part.", (), "", "spelling"),
         ("Type the compound made from sun + shine.", (), "sunshine", "Keep sh together and use silent e.", (), "", "spelling"),
-        ("Type the compound made from nap + kin.", (), "napkin", "Spell both closed syllables.", (), "", "spelling"),
+        ("Type the word made from nap + kin.", (), "napkin", "Spell both closed syllables.", (), "", "spelling"),
+        ("Type /j/ /short u/ /m/ /p/ /short i/ /ng/. End with -ing.", (), "jumping", "Write the base word, then add the ending.", (), "", "spelling"),
+        ("Type /h/ /short e/ /l/ /p/ /short i/ /ng/. End with -ing.", (), "helping", "Write the base word, then add the ending.", (), "", "spelling"),
     )),
     ("High-frequency and irregular words", "RF.3.3", "High-frequency means common, not automatically irregular. Read known parts, then notice surprising spelling chunks. The letters ough sound different in though, through, thought, and enough.", (
         ("There was ___ food for everyone.", ("enough", "through", "thought"), "enough", "Read the whole sentence for meaning."),

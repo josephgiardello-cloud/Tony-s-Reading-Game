@@ -482,6 +482,9 @@ class UISmokeTests(unittest.TestCase):
                 for lesson_index, lesson in enumerate(world.lessons):
                     self.assertLessEqual(ui.title_font.size(lesson.title)[0], 804)
                     self.assertLessEqual(ui.small.size(f"Next: {lesson.title}")[0], 430)
+                    if world.grade == "3" and lesson.title in (
+                            "Prefixes and suffixes", "Spell multisyllabic words"):
+                        self.assertLessEqual(ui.wrap(lesson.teaching, 270, 260, 755), 515)
                     activity = Activity(
                         lesson, f"{world.grade}:{lesson_index}", "story",
                         LearnerProfile(),

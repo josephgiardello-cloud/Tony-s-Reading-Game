@@ -370,6 +370,61 @@ class GameTests(unittest.TestCase):
             for word in expected:
                 self.assertTrue(phonemes(word))
 
+    def test_grade3_added_spelling_uses_reviewed_sounds_and_varies_by_run(self):
+        world = WORLDS[3]
+        expected = {
+            "Vowel teams in words": {
+                "rain": ("r", "long a", "n"),
+                "green": ("g", "r", "long e", "n"),
+                "boat": ("b", "long o", "t"),
+            },
+            "Vowels with r": {
+                "fern": ("f", "er", "n"),
+                "bird": ("b", "er", "d"),
+                "turn": ("t", "er", "n"),
+                "fork": ("f", "or", "k"),
+            },
+            "Prefixes and suffixes": {
+                "helped": ("h", "short e", "l", "p", "t"),
+                "played": ("p", "l", "long a", "d"),
+                "cats": ("k", "short a", "t", "s"),
+            },
+            "Spell multisyllabic words": {
+                "sunset": ("s", "short u", "n", "s", "short e", "t"),
+                "napkin": ("n", "short a", "p", "k", "short i", "n"),
+                "raincoat": ("r", "long a", "n", "k", "long o", "t"),
+                "sunshine": ("s", "short u", "n", "sh", "long i", "n"),
+                "bedtime": ("b", "short e", "d", "t", "long i", "m"),
+                "jumping": ("j", "short u", "m", "p", "short i", "ng"),
+                "helping": ("h", "short e", "l", "p", "short i", "ng"),
+            },
+        }
+        for title, targets in expected.items():
+            lesson = next(lesson for lesson in world.lessons if lesson.title == title)
+            typed = [question for question in lesson.questions if question.kind == "spelling"]
+            with self.subTest(lesson=title):
+                self.assertGreater(len(lesson.questions), 5)
+                self.assertTrue(set(targets) <= {question.answer for question in typed})
+                for word, sounds in targets.items():
+                    self.assertEqual(tuple(phonemes(word)), sounds)
+                    if (title not in ("Prefixes and suffixes", "Spell multisyllabic words")
+                            or word in ("jumping", "helping")):
+                        cue = " ".join(f"/{sound}/" for sound in sounds)
+                        self.assertTrue(any(question.answer == word and cue in question.prompt
+                                            for question in typed))
+                samples = [
+                    Activity(lesson, "3:test", "story", LearnerProfile(), rng=Random(seed))
+                    for seed in range(10)
+                ]
+                self.assertTrue(all(activity.question_count == 5 for activity in samples))
+                self.assertGreater(len({frozenset(activity.questions)
+                                        for activity in samples}), 1)
+                self.assertTrue(all(len({question.answer for question in activity.questions
+                                         if question.kind == "spelling"}) ==
+                                    sum(question.kind == "spelling"
+                                        for question in activity.questions)
+                                    for activity in samples))
+
     def test_grade_banded_sight_word_lists_are_used_in_lessons(self):
         lesson_titles = {
             "K": "Kindergarten high-frequency words",

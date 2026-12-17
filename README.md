@@ -61,6 +61,9 @@ In typed-spelling and dictation-style lessons, type the word and press Enter
 to check it. Some prompts give sound-by-sound cues; ask a grown-up to model the
 sounds when needed. Tab to Hint or Speaker and press Enter to use them; letter
 keys are reserved for typing during spelling questions.
+Grade 3 includes spelling practice for selected vowel teams, r-controlled
+vowels, inflectional endings, and multisyllabic words. The expanded lesson banks
+vary which five items appear; they do not yet cover every taught pattern.
 
 For spelling questions, choose **Use tiles** and click letters to build a word
 in the boxes. Tab or use arrow keys and Enter to choose tiles, and Backspace or

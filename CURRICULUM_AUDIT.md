@@ -24,8 +24,8 @@ and segmentation templates remain in the generated-template column.
 | K | 16 | 80 | 82 | 59 | 1 | 15 | 2 | 5 |
 | 1 | 16 | 80 | 81 | 56 | 1 | 19 | 0 | 5 |
 | 2 | 15 | 75 | 78 | 61 | 3 | 14 | 0 | 0 |
-| 3 | 16 | 80 | 84 | 76 | 3 | 5 | 0 | 0 |
-| **Total** | **63** | **315** | **325** | **252** | **8** | **53** | **2** | **10** |
+| 3 | 16 | 80 | 96 | 76 | 3 | 17 | 0 | 0 |
+| **Total** | **63** | **315** | **337** | **252** | **8** | **65** | **2** | **10** |
 
 Generated templates are counted as one candidate record each, not as every
 possible target/distractor combination. Most lessons still have exactly five
@@ -45,7 +45,7 @@ and rejects unreviewed words rather than assigning them guessed pronunciations.
 |---|---|---|
 | Phonological awareness | K has rhyme, syllable, onset-rime, sound isolation, blending, manipulation, and sound-box practice. Grade 1 has segmentation and sound changes. Grades 2–3 each include a generated sound-box item in a selected decoding lesson. | Mostly K–1 and introductory. There is little progression evidence beyond the current items, and later-grade phoneme manipulation is not a dedicated strand. |
 | Phonics scope and sequence | All grades practice selected letter patterns. Grade 1 includes blends, digraphs, silent-e, vowel teams, inflections, and two-syllable words; Grades 2–3 add r-controlled vowels, complex teams, syllable patterns, affixes, and Latin-derived suffixes. | This is a selected starter scope, not every correspondence or spelling pattern. Pattern coverage and reviewed-word volume are uneven; the word bank is not a pronunciation dictionary. |
-| Encoding and spelling | Typed spelling is present in all grades, with sound-by-sound prompts, tile building, and reviewed-target feedback. Grades 2–3 also receive a generated reviewed-word dictation item in selected lessons. | Not every taught pattern has systematic dictation, sorting, and spelling practice. Grade 3 has one fixed five-item multisyllabic spelling lesson plus one generated item in decoding runs; spelling error analysis is limited to the curated bank. |
+| Encoding and spelling | Typed spelling is present in all grades, with sound-by-sound prompts, tile building, and reviewed-target feedback. Grade 3 has fixed spelling practice for selected vowel teams, r-controlled vowels, inflectional endings, and seven reviewed multisyllabic words; selected Grades 2–3 lessons also include generated reviewed-word dictation. | Not every taught pattern has systematic dictation, sorting, and spelling practice. The Grade 3 multisyllabic spelling bank has only seven distinct words; spelling error analysis is limited to the curated bank. |
 | High-frequency and irregular words | Each grade has a short grade-banded recognition set. Lessons explain that frequent words are not automatically irregular and prompt learners to notice unexpected spelling parts. | The lists are starter selections, not complete research-based lists. Decodable versus irregular word-part analysis is introductory, and cumulative mixed review is limited. |
 | Connected text and fluency | K–1 have short repeated passages; Grades 2–3 have short passage questions, including expression and rereading prompts. | Progress records question answers, not oral-reading miscues or words per minute. There is no speech recording, automated oral accuracy scoring, or timed fluency assessment. Text quantity, genres, and pattern control remain limited. |
 | Print concepts | K and Grade 1 have five-item lessons on directionality, word boundaries, letters-versus-words, and basic book/sentence features. | Coverage is introductory. More book/print features and a later-grade progression are still needed. |
