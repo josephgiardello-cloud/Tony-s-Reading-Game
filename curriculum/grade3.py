@@ -8,6 +8,9 @@ LESSONS = (
         ("How did Leo help?", ("Carried water", "Sang a song", "Found a map"), "Carried water", "Find what Leo carried.", (), "The garden was dry. Leo carried water to the plants."),
         ("Why did Ravi close the windows?", ("To keep rain out", "To let a bird in", "To cool his soup"), "To keep rain out", "What did Ravi hear coming?", (), "Ravi heard thunder. He closed the windows before the rain started."),
         ("What will boots help Tia do?", ("Walk in the snow", "Swim in a lake", "Fly a kite"), "Walk in the snow", "Look at the path outside.", (), "Snow covered the path. Tia put on boots before going outside."),
+        ("Why did Omar use a flashlight?", ("The room was dark", "It was sunny", "He was outdoors"), "The room was dark", "Look at the room.", (), "The lights went out. Omar used a flashlight to find the door."),
+        ("What did the class collect?", ("Fallen leaves", "Sea shells", "Smooth stones"), "Fallen leaves", "Find what they gathered.", (), "The class gathered fallen leaves. They sorted them by shape."),
+        ("What did the class do with the leaves?", ("Sorted by shape", "Threw them away", "Put them in soup"), "Sorted by shape", "Read the second sentence.", (), "The class gathered fallen leaves. They sorted them by shape."),
     )),
     ("Syllables and sight words", "RF.3.3", "Longer words have syllable beats. Common words can have surprising spellings.", (
         ("How many syllables are in sunset?", ("1", "2", "3"), "2", "Clap sun - set."),
@@ -15,6 +18,9 @@ LESSONS = (
         ("How many syllables are in adventure?", ("2", "3", "4"), "3", "Clap ad - ven - ture."),
         ("How many syllables are in wonderful?", ("2", "3", "4"), "3", "Clap won - der - ful."),
         ("Find the word though.", ("through", "though", "thought"), "though", "Look carefully at the final letters."),
+        ("How many syllables are in picnic?", ("1", "2", "3"), "2", "Clap pic - nic."),
+        ("How many syllables are in butterfly?", ("2", "3", "4"), "3", "Clap but - ter - fly."),
+        ("Find the word enough.", ("enough", "enouf", "enogh"), "enough", "Look for ough at the end."),
     )),
     ("Syllable types", "RF.3.3c", "A closed syllable ends in a consonant, as in cat. An open syllable ends in a vowel, as in me.", (
         ("Which word has a consonant closing its vowel sound?", ("cat", "me", "go"), "cat", "A consonant closes the vowel sound."),
@@ -23,6 +29,9 @@ LESSONS = (
         ("Which word ends with a vowel sound?", ("no", "not", "net"), "no", "An open syllable ends in a vowel."),
         ("Which letter closes the word dog?", ("g", "o", "d"), "g", "Look for the consonant at the end."),
         ("How is the syllable me classified?", ("open", "closed", "vowel team"), "open", "It ends with a vowel."),
+        ("How is the syllable nap classified?", ("closed", "open", "vowel team"), "closed", "It ends with a consonant."),
+        ("Which syllable is open?", ("he", "hen", "hat"), "he", "Look for the syllable ending in a vowel."),
+        ("Which letter closes the word map?", ("p", "a", "m"), "p", "Look for the final consonant."),
     )),
     ("Vowel teams in words", "RF.3.3c", "Vowel teams can spell a long vowel sound. Try ai in rain, ee in green, and oa in boat.", (
         ("Which word contains the long a sound?", ("rain", "run", "red"), "rain", "Look for ai."),
@@ -33,6 +42,9 @@ LESSONS = (
         ("Type /r/ /long a/ /n/. Use ai.", (), "rain", "The vowel team goes between r and n.", (), "", "spelling"),
         ("Type /g/ /r/ /long e/ /n/. Use ee.", (), "green", "Keep both beginning sounds and the vowel team.", (), "", "spelling"),
         ("Type /b/ /long o/ /t/. Use oa.", (), "boat", "The vowel team goes between b and t.", (), "", "spelling"),
+        ("Which word has long e spelled ea?", ("team", "trim", "tram"), "team", "Look for ea."),
+        ("Which word has long a spelled ai and names an animal?", ("snail", "snake", "slug"), "snail", "Look for ai."),
+        ("Which word has long o spelled ow?", ("grow", "grin", "grab"), "grow", "Look for ow at the end."),
     )),
     ("Vowels with r", "RF.3.3", "A vowel followed by r can make a new sound, as in car, bird, and fork.", (
         ("Which word has the vowel pattern ar?", ("car", "cat", "cup"), "car", "Look for ar."),
@@ -44,6 +56,9 @@ LESSONS = (
         ("Type /b/ /er/ /d/. Use ir.", (), "bird", "Keep the vowel and r together.", (), "", "spelling"),
         ("Type /t/ /er/ /n/. Use ur.", (), "turn", "Keep the vowel and r together.", (), "", "spelling"),
         ("Type /f/ /or/ /k/. Use or.", (), "fork", "Keep the vowel and r together.", (), "", "spelling"),
+        ("Which word has the vowel pattern er?", ("fern", "fin", "fan"), "fern", "Look for er together."),
+        ("Which word has the vowel pattern or and names weather?", ("storm", "steam", "stem"), "storm", "Look for or together."),
+        ("Which word has the vowel pattern ir and names clothing?", ("shirt", "shorts", "shoes"), "shirt", "Look for ir together."),
     )),
     ("Word beginnings and endings", "RF.3.3a", "A prefix goes before a base word, and a suffix goes after it. Re- can mean again.", (
         ("What is the base word in replay?", ("play", "lay", "ray"), "play", "Remove re from the beginning."),
@@ -51,6 +66,9 @@ LESSONS = (
         ("What is the base word in helped?", ("help", "held", "heat"), "help", "Remove ed from the end."),
         ("What is the base word in helpful?", ("help", "full", "helpful"), "help", "Remove the suffix -ful."),
         ("What is the base word in careless?", ("care", "less", "careless"), "care", "Remove the suffix -less."),
+        ("What is the base word in reread?", ("read", "red", "ear"), "read", "Remove re from the beginning."),
+        ("What is the base word in fearless?", ("fear", "less", "ear"), "fear", "Remove the suffix -less."),
+        ("What is the base word in jumping?", ("jump", "jumping", "jumps"), "jump", "Remove ing from the end."),
     )),
     ("Read with expression", "RF.3.4b", "Read the passage aloud with expression, then reread it for meaning. A grown-up can listen.", (
         ("Why did the team slow down?", ("A muddy path", "They saw a store", "It was bedtime"), "A muddy path", "Look for the reason.", (), "The trail was muddy after rain. The team slowed down and helped one another across."),
@@ -58,6 +76,9 @@ LESSONS = (
         ("When was the trail muddy?", ("After rain", "Before breakfast", "During a storm"), "After rain", "Look in the first sentence.", (), "The trail was muddy after rain. The team slowed down and helped one another across."),
         ("How did the class know where to go?", ("Read a map", "Follow a bird", "Watch the rain"), "Read a map", "Find what the class read first.", (), "The class read a map. They found a trail. Their guide led them to a lake."),
         ("Where did the guide lead the class?", ("To a lake", "To a store", "To a school"), "To a lake", "Look at the last sentence.", (), "The class read a map. They found a trail. Their guide led them to a lake."),
+        ("Why did Hana whisper?", ("A baby was asleep", "Music was loud", "The room was empty"), "A baby was asleep", "Look for who was sleeping.", (), "The baby was asleep. Hana whispered, 'Let's read quietly.'"),
+        ("What did Hana suggest?", ("Read quietly", "Sing loudly", "Go swimming"), "Read quietly", "Read the words Hana said.", (), "The baby was asleep. Hana whispered, 'Let's read quietly.'"),
+        ("Why did the children cheer?", ("Their kite flew", "The string broke", "The wind stopped"), "Their kite flew", "Look at what happened to the kite.", (), "The kite rose above the trees. 'We did it!' the children cheered."),
     )),
     ("Story clues", "RF.3.4a", "Use details from the passage to work out an answer, even when the answer is not stated directly.", (
         ("How did Ava probably feel?", ("Proud", "Hungry", "Sleepy"), "Proud", "She smiled after finishing her project.", (), "Ava worked hard on her model. When she finished, she smiled and showed it to her class."),
@@ -65,6 +86,9 @@ LESSONS = (
         ("What will Nia probably need?", ("A flashlight", "A swimsuit", "Sunglasses"), "A flashlight", "The room has no light.", (), "The power went out. Nia needed to find her book in the dark room."),
         ("Why did Eli wait before tasting the soup?", ("It was still hot", "It was frozen", "It was too salty"), "It was still hot", "What does the passage say about the soup?", (), "The soup was still hot. Eli waited before tasting it."),
         ("What does Noor expect may happen?", ("It may rain", "It may snow", "The sun will set"), "It may rain", "Why might she take an umbrella?", (), "A dark cloud covered the sky. Noor grabbed an umbrella before walking out."),
+        ("Why did Rosa bring a towel?", ("Her dog was wet", "Her dog was hungry", "Her dog was asleep"), "Her dog was wet", "Think about what a towel can dry.", (), "Rosa's dog ran through a puddle. She brought a towel to the door."),
+        ("How did Jay probably feel?", ("Relieved", "Bored", "Angry"), "Relieved", "He found something he had lost.", (), "Jay searched for his glasses. He smiled when he found them under a book."),
+        ("What will the group probably do next?", ("Follow the trail", "Sail a boat", "Bake a cake"), "Follow the trail", "Use the clue about the map.", (), "The group checked the map and found the trail's starting point. They tightened their backpacks."),
     )),
     ("Prefixes and suffixes", "RF.3.3a", "A prefix changes a base word at the start; a suffix changes it at the end. Re- means again, un- means not, and -ful means full of. The ending -ed can show past time, and -s can mean more than one.", (
         ("What does replay mean?", ("Play again", "Play quietly", "Stop playing"), "Play again", "Re- means again."),
@@ -75,6 +99,9 @@ LESSONS = (
         ("Type the past tense of help using -ed.", (), "helped", "Keep the base word, then add the ending.", (), "", "spelling"),
         ("Type the past tense of play using -ed.", (), "played", "Keep the base word, then add the ending.", (), "", "spelling"),
         ("Type the plural of cat using -s.", (), "cats", "Keep the base word, then add the ending.", (), "", "spelling"),
+        ("What does rebuild mean?", ("Build again", "Build before", "Stop building"), "Build again", "Re- means again."),
+        ("Which word means without hope?", ("hopeless", "hopeful", "hoping"), "hopeless", "-less means without."),
+        ("What does the -ed in looked show?", ("Past time", "More than one", "Not"), "Past time", "The looking already happened."),
     )),
     ("Use details as evidence", "RF.3.4a", "Find a detail in the passage that supports your answer. Read the passage again before choosing.", (
         ("What did Mila plant?", ("Seeds", "Flowers", "Trees"), "Seeds", "Find what went into the soil.", (), "Mila put seeds in the soil. She watered them each day. Soon, small green shoots appeared."),
@@ -82,6 +109,9 @@ LESSONS = (
         ("What appeared later?", ("Green shoots", "Red flowers", "Tall trees"), "Green shoots", "Look at the last sentence.", (), "Mila put seeds in the soil. She watered them each day. Soon, small green shoots appeared."),
         ("What happened first?", ("Mila planted seeds", "Shoots appeared", "She picked flowers"), "Mila planted seeds", "Read the passage in order.", (), "Mila put seeds in the soil. She watered them each day. Soon, small green shoots appeared."),
         ("Which detail shows Mila cared for the seeds?", ("Watered seeds", "Moved soil", "Picked shoots"), "Watered seeds", "Look for what Mila did regularly.", (), "Mila put seeds in the soil. She watered them each day. Soon, small green shoots appeared."),
+        ("Which detail shows the wind was strong?", ("Branches bent", "A bird sang", "Clouds were white"), "Branches bent", "Find what the wind moved.", (), "Wind bent the branches. A bird held tightly to a twig."),
+        ("Why did Mei return to the library?", ("To return a book", "To borrow a bike", "To meet a dog"), "To return a book", "Find what she carried back.", (), "Mei finished her book. The next day, she took it back to the library."),
+        ("Which detail shows the pond froze?", ("Ice covered it", "Ducks swam", "Reeds grew"), "Ice covered it", "Look for frozen water.", (), "The night was cold. By morning, ice covered the pond."),
     )),
     ("Latin-derived suffixes", "RF.3.3b", "Common endings such as -tion, -ment, and -able help readers recognize a word's meaning and part of speech.", (
         ("Which ending is the suffix in action?", ("-tion", "-ing", "-ful"), "-tion", "Look at the end of action."),
@@ -89,6 +119,9 @@ LESSONS = (
         ("Which word ends with -ment?", ("payment", "paying", "pay"), "payment", "Look at the word ending."),
         ("What is the base word in movement?", ("move", "ment", "movement"), "move", "Remove the suffix -ment."),
         ("Which word ends with -tion?", ("action", "active", "actor"), "action", "Find the ending that forms a noun."),
+        ("Which word ends with -able?", ("washable", "washing", "washed"), "washable", "Look at the ending."),
+        ("What does washable mean?", ("Can be washed", "Washed before", "Without washing"), "Can be washed", "-able means able to be."),
+        ("Which word ends with -ment?", ("enjoyment", "enjoying", "enjoyed"), "enjoyment", "Find the ending -ment."),
     )),
     ("Multisyllabic decoding", "RF.3.3c", "Find the vowel sounds, divide a longer word into syllables, and blend the parts. Use open and closed syllable patterns to help read each part.", (
         ("Which split shows sunset?", ("sun | set", "su | nset", "sunset |"), "sun | set", "Read each part, then blend."),
@@ -99,6 +132,9 @@ LESSONS = (
         ("Which reviewed longer word has multiple syllables?", (), "", "Look for a word you can divide into familiar parts.", (), "", "generated", "multisyllabic", "multisyllabic"),
         ("Spell these sounds: {sounds}.", (), "", "Say the sounds, then divide them into familiar syllables.", (), "", "generated", "multisyllabic", "spelling"),
         ("Say {word} slowly. Choose each sound in order.", (), "", "A longer word can have more sounds than letters.", (), "", "generated", "multisyllabic", "segmenting"),
+        ("Which split shows picnic?", ("pic | nic", "pi | cnic", "picnic |"), "pic | nic", "Read pic, then nic."),
+        ("Which first syllable in music is open?", ("mu", "sic", "music"), "mu", "The first part ends in a vowel."),
+        ("How many syllables are in remember?", ("2", "3", "4"), "3", "Clap re - mem - ber."),
     )),
     ("Spell multisyllabic words", "RF.3.3c", "Spell a longer word by listening to its sounds and writing its familiar parts in order. Some longer words are compounds made from two words.", (
         ("Type the compound made from sun + set.", (), "sunset", "Spell both parts in order.", (), "", "spelling"),
@@ -108,6 +144,9 @@ LESSONS = (
         ("Type the word made from nap + kin.", (), "napkin", "Spell both closed syllables.", (), "", "spelling"),
         ("Type /j/ /short u/ /m/ /p/ /short i/ /ng/. End with -ing.", (), "jumping", "Write the base word, then add the ending.", (), "", "spelling"),
         ("Type /h/ /short e/ /l/ /p/ /short i/ /ng/. End with -ing.", (), "helping", "Write the base word, then add the ending.", (), "", "spelling"),
+        ("Which spelling joins sun and shine?", ("sunshine", "sunshien", "sunshin"), "sunshine", "Keep both words in order, including the final e."),
+        ("Which spelling joins bed and time?", ("bedtime", "bedtim", "bedtiem"), "bedtime", "Keep the silent e in time."),
+        ("Which spelling joins rain and coat?", ("raincoat", "raincot", "rancoat"), "raincoat", "Keep ai in rain and oa in coat."),
     )),
     ("High-frequency and irregular words", "RF.3.3", "High-frequency means common, not automatically irregular. Read known parts, then notice surprising spelling chunks. The letters ough sound different in though, through, thought, and enough.", (
         ("There was ___ food for everyone.", ("enough", "through", "thought"), "enough", "Read the whole sentence for meaning."),
@@ -115,6 +154,9 @@ LESSONS = (
         ("I ___ about the answer.", ("thought", "sometimes", "answer"), "thought", "Read the sentence aloud if you can."),
         ("At last, we ___ found the key.", ("finally", "always", "different"), "finally", "At last means after some time."),
         ("Which word ends in -tion?", ("question", "important", "said"), "question", "Look at the ending of the word."),
+        ("We worked ___ to finish the puzzle.", ("together", "thought", "though"), "together", "Choose the word that means with one another."),
+        ("The two shells looked ___.", ("different", "through", "enough"), "different", "Choose the word that means not the same."),
+        ("I ___ walk to school, but not every day.", ("sometimes", "through", "question"), "sometimes", "Choose the word that means on some days."),
     )),
     ("Retell a story", "RL.3.2", "A retelling names the important events in order and explains how they connect.", (
         ("Which choice best retells the events?", ("Hung a feeder", "Collected bird eggs", "Planted a tree"), "Hung a feeder", "Use the actions in the order they happened.", (), "Mina rolled a seed-covered pinecone and tied it to a branch. Soon, birds came to eat."),
@@ -122,6 +164,9 @@ LESSONS = (
         ("Which event happened first?", ("Saw dry soil", "Picked tomatoes", "Watered plants"), "Saw dry soil", "Retell the story from its beginning.", (), "Rae saw dry soil and watered the garden. A week later, she picked ripe tomatoes."),
         ("What is the main lesson of the story?", ("Practice helps", "Speed wins", "Maps are tricky"), "Practice helps", "Use the character's actions and the ending.", (), "Jules missed the basket at first. He practiced after school and made the shot by Friday."),
         ("Where did Ava put the shell?", ("By the water", "In her bag", "Under a tree"), "By the water", "Look at what Ava did before leaving.", (), "Ava found a striped shell and sketched it. Before leaving, she returned it to the water."),
+        ("What happened after the wheel came off?", ("Dad helped fix it", "The bike was sold", "Sam went swimming"), "Dad helped fix it", "Look for what happened next.", (), "A wheel came off Sam's toy. Dad helped Sam fix it, and they played again."),
+        ("Which event happened last?", ("Seeds sprouted", "Nia filled a pot", "Nia watered seeds"), "Seeds sprouted", "Read the events in order.", (), "Nia filled a pot with soil. She planted and watered seeds. A week later, sprouts appeared."),
+        ("What lesson fits the story?", ("Keep trying", "Never ask for help", "Always hurry"), "Keep trying", "Notice what Lin did after her first try.", (), "Lin's paper bridge fell. She tried a new fold, and the bridge held a small toy."),
     )),
     ("Informational texts", "RI.3.2", "Informational texts explain a topic. Find the main idea and notice which details support it.", (
         ("What is the passage mostly about?", ("Tree rings give clues", "Leaves change color", "Forests need rain"), "Tree rings give clues", "Look for what the rings can tell us.", (), "A tree forms a ring each year. Wide rings often mean it had enough water and sunlight."),
@@ -129,5 +174,8 @@ LESSONS = (
         ("What does camouflage mean here?", ("Blends in to hide", "A place to sleep", "A bird's call"), "Blends in to hide", "Use the clue about the frog blending with leaves.", (), "A tree frog's green skin blends with leaves. This camouflage can hide it from predators."),
         ("Why do seeds have light, feathery parts?", ("Carried by wind", "Swim underground", "They make sunlight"), "Carried by wind", "Think about what the passage says the wind does.", (), "Wind lifts light seeds and carries them away from a parent plant. A seed may land where it can grow."),
         ("Which sentence states the main idea?", ("Beavers change land", "Beavers eat leaves", "Rivers never move"), "Beavers change land", "Look for the idea shared by the details.", (), "Beavers build dams that slow water and form ponds. Ponds become homes for fish, frogs, and other animals."),
+        ("What change does this passage explain?", ("Evaporation", "How rocks grow", "How birds sleep"), "Evaporation", "Look for what happens to liquid water.", (), "Heat can turn liquid water into water vapor. This change is called evaporation."),
+        ("Which detail explains how a seed travels?", ("Wind carries it", "Roots hold soil", "Leaves catch light"), "Wind carries it", "Look for what moves the seed.", (), "Some seeds have light, feathery parts. Wind carries them away from the parent plant."),
+        ("What does nocturnal mean here?", ("Active at night", "Asleep all year", "Able to swim"), "Active at night", "Use the clue about when the owl hunts.", (), "An owl hunts at night and rests during the day. An animal active at night is nocturnal."),
     )),
 )

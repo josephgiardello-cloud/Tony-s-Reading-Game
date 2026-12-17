@@ -8,6 +8,9 @@ LESSONS = (
         ("Which word ends with /k/ spelled ck?", ("duck", "dog", "fish"), "duck", "Look at the last two letters.", ("d", "u", "ck")),
         ("Which word ends with /ng/?", ("ring", "rig", "rip"), "ring", "Look for ng spelling one sound."),
         ("Type /ch/ /i/ /k/ using ck for the last sound.", (), "chick", "The first two letters spell one sound.", (), "", "spelling"),
+        ("Which word ends with /sh/?", ("fish", "fin", "fit"), "fish", "Look for sh at the end."),
+        ("Which word begins with /ch/ and ends with /p/?", ("chip", "ship", "chin"), "chip", "Look for ch at the start and p at the end."),
+        ("Which /ng/ word means to make music with your voice?", ("sing", "sit", "sip"), "sing", "Look for ng at the end."),
     )),
     ("Read for meaning", "RF.2.4", "Read the short passage smoothly, then look back for the answer.", (
         ("What did Sam find?", ("a shell", "a hat", "a frog"), "a shell", "Look at what Sam picks up.", (), "Sam walks on the sand. Sam picks up a shell."),
@@ -15,6 +18,9 @@ LESSONS = (
         ("What color are the sails?", ("red", "blue", "green"), "red", "Look for a color word.", (), "A ship is at sea. Its sails are red."),
         ("What did Lee put in her bag?", ("a book", "a shell", "a flag"), "a book", "Find what Lee packed.", (), "Lee put a book in a bag. She walked to the park. She read under a tree."),
         ("Where did Lee read?", ("under a tree", "on a boat", "in a shop"), "under a tree", "Look at the last sentence.", (), "Lee put a book in a bag. She walked to the park. She read under a tree."),
+        ("What did Max bring to the pond?", ("seeds", "a kite", "a book"), "seeds", "Find what Max carried.", (), "Max took seeds to the pond. He fed the ducks."),
+        ("Who ate the seeds?", ("ducks", "cats", "fish"), "ducks", "Look at the second sentence.", (), "Max took seeds to the pond. He fed the ducks."),
+        ("Why did Ana get an umbrella?", ("It began to rain", "The sun came out", "She saw snow"), "It began to rain", "Look at the weather.", (), "Rain began to fall. Ana got her umbrella before going out."),
     )),
     ("Silent-e review", "RF.2.3a", "In many words a silent final e changes the vowel sound: cap becomes cape.", (
         ("Which word has a long a?", ("cape", "cap", "cup"), "cape", "Look for a final e."),
@@ -22,6 +28,9 @@ LESSONS = (
         ("Add e to hop. What word?", ("hope", "home", "hot"), "hope", "Keep h-o-p in order and add e."),
         ("Which word has long a and a final silent e?", ("bake", "back", "bed"), "bake", "The final e helps a say its long sound."),
         ("Type /h/ /long o/ /m/ using silent e.", (), "home", "The final e helps o say its long sound.", (), "", "spelling"),
+        ("Add e to kit. What word?", ("kite", "kind", "keep"), "kite", "Keep k-i-t and add e."),
+        ("Which word has long o and a final silent e?", ("rope", "rod", "rock"), "rope", "The final e helps o say its long sound."),
+        ("Which word has long i and a final silent e?", ("bike", "bit", "big"), "bike", "Look for i followed by a consonant and e."),
     )),
     ("Long a teams", "RF.2.3b", "The vowel teams ai and ay often spell long a, as in rain and day.", (
         ("Which word has ai for long a?", ("rain", "ran", "rin"), "rain", "Look for ai."),
@@ -29,6 +38,9 @@ LESSONS = (
         ("Which word rhymes with play?", ("day", "pig", "pen"), "day", "Both end with the long a sound."),
         ("Which word spells long a with ai?", ("paint", "pin", "pot"), "paint", "Look for the two-letter team ai."),
         ("Which word spells long a with ay?", ("stay", "sit", "stop"), "stay", "Look for ay at the end."),
+        ("Which word has ai and names a slow animal?", ("snail", "snake", "slug"), "snail", "Look for ai in the animal name."),
+        ("Which word has ay and means to have fun?", ("play", "plan", "plod"), "play", "Look for ay at the end."),
+        ("Which word rhymes with train?", ("chain", "chin", "chop"), "chain", "Both end with the same long a sound and n."),
     )),
     ("Long e and o teams", "RF.2.3b", "In these words ee and ea spell long e; oa often spells long o, and ow can spell long o or /ow/.", (
         ("Which word has long e spelled ee?", ("seed", "sad", "said"), "seed", "Look for ee."),
@@ -36,6 +48,9 @@ LESSONS = (
         ("Which word has long o spelled ow?", ("snow", "sun", "son"), "snow", "Look for ow."),
         ("Which word has ow saying /ow/?", ("cow", "snow", "seed"), "cow", "The same letters can spell a different sound."),
         ("Type /c/ /long o/ /s/ /t/ using oa.", (), "coast", "The vowel team oa spells long o.", (), "", "spelling"),
+        ("Which word has long e spelled ea?", ("leaf", "left", "loaf"), "leaf", "Look for ea."),
+        ("Which word has long o spelled oa and names a path?", ("road", "read", "red"), "road", "Look for oa."),
+        ("Which word has ow saying long o?", ("grow", "cow", "cloud"), "grow", "Say each word and listen to the vowel."),
     )),
     ("Two word parts", "RF.2.3c", "Break a longer word into familiar parts: sunset is sun + set.", (
         ("Which two parts make sunset?", ("sun + set", "sun + sit", "sand + set"), "sun + set", "Look for sun and set."),
@@ -43,6 +58,9 @@ LESSONS = (
         ("Put rain + coat together.", ("raincoat", "rainbow", "rainfall"), "raincoat", "Keep both parts in order."),
         ("Which two parts make rainbow?", ("rain + bow", "ran + bow", "rain + boat"), "rain + bow", "Keep both familiar parts."),
         ("Which two parts make bedtime?", ("bed + time", "bet + dime", "bed + team"), "bed + time", "Join the two familiar words."),
+        ("Which two parts make sunshine?", ("sun + shine", "sun + ship", "sand + shine"), "sun + shine", "Find sun and shine."),
+        ("Put tooth + brush together.", ("toothbrush", "toothpaste", "hairbrush"), "toothbrush", "Keep both parts in order."),
+        ("Which two parts make playground?", ("play + ground", "play + grass", "plant + ground"), "play + ground", "Find play and ground."),
     )),
     ("Read a small story", "RF.2.4b", "Read the sentences aloud smoothly if someone can listen. Then look back for each answer.", (
         ("Where did Kim plant seeds?", ("in a pot", "on a boat", "in a bag"), "in a pot", "Look at the first sentence.", (), "Kim put seeds in a pot. She gave them water. Soon, green leaves grew."),
@@ -50,6 +68,9 @@ LESSONS = (
         ("What grew?", ("green leaves", "red flags", "blue boats"), "green leaves", "Look at the last sentence.", (), "Kim put seeds in a pot. She gave them water. Soon, green leaves grew."),
         ("What did Ned find?", ("a seed", "a shell", "a flag"), "a seed", "Look at the first sentence.", (), "Ned found a seed. He put it in a pot. He gave it water."),
         ("What did Ned give the seed?", ("water", "sand", "a hat"), "water", "Look at the last sentence.", (), "Ned found a seed. He put it in a pot. He gave it water."),
+        ("What did Jo make for the birds?", ("a feeder", "a nest", "a pond"), "a feeder", "Look at the first sentence.", (), "Jo made a bird feeder. She filled it with seeds. Birds came to eat."),
+        ("What did Jo put in the feeder?", ("seeds", "sand", "shells"), "seeds", "Look at the second sentence.", (), "Jo made a bird feeder. She filled it with seeds. Birds came to eat."),
+        ("What happened after Jo filled the feeder?", ("Birds came", "Rain fell", "Seeds grew"), "Birds came", "Read the last sentence.", (), "Jo made a bird feeder. She filled it with seeds. Birds came to eat."),
     )),
     ("Type vowel teams", "RF.2.3b", "Type the word from the sounds and spelling clue. Ask a grown-up to read the prompt.", (
         ("Type /r/ long-a /n/. Spell long a with ai.", (), "rain", "The vowel team has two letters.", (), "", "spelling"),
@@ -57,6 +78,9 @@ LESSONS = (
         ("Type /b/ long-o /t/. Spell long o with oa.", (), "boat", "The vowel team is o then a.", (), "", "spelling"),
         ("Type /p/ /long a/ /n/ /t/. Spell long a with ai.", (), "paint", "The vowel team ai has two letters.", (), "", "spelling"),
         ("Type /s/ /l/ /long e/ /p/. Spell long e with ee.", (), "sleep", "The vowel team ee has two letters.", (), "", "spelling"),
+        ("Type /m/ /long a/ /l/. Spell long a with ai.", (), "mail", "Put ai between m and l.", (), "", "spelling"),
+        ("Type /f/ /long e/ /t/. Spell long e with ee.", (), "feet", "Put ee between f and t.", (), "", "spelling"),
+        ("Type /r/ /long o/ /d/. Spell long o with oa.", (), "road", "Put oa between r and d.", (), "", "spelling"),
     )),
     ("R-controlled vowels", "RF.2.3b", "When a vowel is followed by r, the pair can spell a new sound: ar in car, ir in bird, or in fork.", (
         ("Which word has ar?", ("car", "cat", "cup"), "car", "Look for a followed by r."),
@@ -64,6 +88,9 @@ LESSONS = (
         ("Type /f/ /or/ /k/. Spell the middle sound with or.", (), "fork", "The vowel and r stay together.", (), "", "spelling"),
         ("Which word has ar?", ("farm", "firm", "foam"), "farm", "Look for a followed by r."),
         ("Type /sh/ /ir/ /t/. Spell the middle sound with ir.", (), "shirt", "The vowel and r stay together.", (), "", "spelling"),
+        ("Which word has or?", ("corn", "can", "coin"), "corn", "Look for o followed by r."),
+        ("Which word has er?", ("fern", "fin", "fan"), "fern", "Look for e followed by r."),
+        ("Which word has ur?", ("turn", "tin", "tan"), "turn", "Look for u followed by r."),
     )),
     ("Long i with igh", "RF.2.3b", "The three letters igh can spell long i, as in light and night.", (
         ("Which word has igh for long i?", ("light", "lit", "let"), "light", "Look for i-g-h together."),
@@ -71,6 +98,9 @@ LESSONS = (
         ("Type /b/ /r/ /long i/ /t/. Use igh for long i.", (), "bright", "The middle spelling has three letters.", (), "", "spelling"),
         ("Which word has igh for long i?", ("tight", "tent", "top"), "tight", "Look for i-g-h together."),
         ("Type /t/ /long i/ /t/. Use igh for long i.", (), "tight", "The middle spelling has three letters.", (), "", "spelling"),
+        ("Which igh word is the opposite of day?", ("night", "light", "right"), "night", "Think of the dark part of a day."),
+        ("Which igh word means shining strongly?", ("bright", "bring", "brick"), "bright", "Look for igh and think of a sunny day."),
+        ("Which word rhymes with light?", ("sight", "sit", "set"), "sight", "Both words end with the same long i sound and t."),
     )),
     ("Complex vowel teams", "RF.2.3b", "Vowel teams include oi and oy for /oy/ and ou for /ow/. Check the whole word because a spelling can have more than one sound.", (
         ("Sort coin by vowel team. Which group?", ("oi", "oy", "ou"), "oi", "Find the vowel team in coin."),
@@ -81,6 +111,9 @@ LESSONS = (
         ("Which reviewed word contains a vowel team?", (), "", "Look for two letters working together to spell a vowel sound.", (), "", "generated", "vowel_team", "vowel_team"),
         ("Spell these sounds: {sounds}.", (), "", "Use the taught vowel-team spelling for the vowel sound.", (), "", "generated", "vowel_team", "spelling"),
         ("Say {word} slowly. Choose each sound in order.", (), "", "The vowel team spells one sound.", (), "", "generated", "vowel_team", "segmenting"),
+        ("Which word has oi and names money?", ("coin", "cone", "can"), "coin", "Look for oi."),
+        ("Which word has oy and names something to play with?", ("toy", "top", "tip"), "toy", "Look for oy at the end."),
+        ("Which word has ou saying /ow/?", ("cloud", "coat", "cold"), "cloud", "Say the words and look for ou."),
     )),
     ("Two-syllable decoding", "RF.2.3c", "Look for the vowel sounds, divide the word into syllable parts, and blend the parts. An open syllable ends in a vowel; a closed syllable ends in a consonant.", (
         ("Which split shows the parts in robot?", ("ro | bot", "rob | ot", "robot |"), "ro | bot", "Say ro, then bot."),
@@ -88,6 +121,9 @@ LESSONS = (
         ("Which split shows the parts in napkin?", ("nap | kin", "na | pkin", "napkin |"), "nap | kin", "Say nap, then kin."),
         ("Which split shows the parts in sunset?", ("sun | set", "su | nset", "sunset |"), "sun | set", "Both syllables end in consonants."),
         ("Which word begins with an open syllable?", ("robot", "napkin", "sunset"), "robot", "The first part ends in a vowel."),
+        ("Which split shows the parts in rabbit?", ("rab | bit", "ra | bbit", "rabbit |"), "rab | bit", "Say rab, then bit."),
+        ("Which split shows the parts in picnic?", ("pic | nic", "pi | cnic", "picnic |"), "pic | nic", "Say pic, then nic."),
+        ("Which first syllable in music is open?", ("mu", "sic", "music"), "mu", "The first part ends in a vowel."),
     )),
     ("Prefixes and suffixes", "RF.2.3d", "A prefix comes before a base word and a suffix comes after it. Re- means again, pre- means before, un- means not, -ful means full of, and -less means without.", (
         ("What does re- mean in replay?", ("again", "before", "not"), "again", "Re- means again."),
@@ -95,6 +131,9 @@ LESSONS = (
         ("What does un- mean in untie?", ("not or reverse", "again", "full of"), "not or reverse", "Un- can mean not or reverse an action."),
         ("What does -ful mean in hopeful?", ("full of", "without", "before"), "full of", "-ful means full of."),
         ("What does -less mean in careless?", ("without", "again", "before"), "without", "-less means without."),
+        ("What does reread mean?", ("read again", "read before", "stop reading"), "read again", "Re- means again."),
+        ("Which word means not safe?", ("unsafe", "safely", "safety"), "unsafe", "Un- can mean not."),
+        ("What does fearless mean?", ("without fear", "full of fear", "fear again"), "without fear", "-less means without."),
     )),
     ("High-frequency and irregular words", "RF.2.3", "High-frequency means common, not automatically irregular. Decode spelling patterns you know, then notice surprising parts. Mix these words with familiar words from earlier grades.", (
         ("We stayed inside ___ it was raining.", ("because", "could", "would"), "because", "Use the word that gives a reason."),
@@ -102,6 +141,9 @@ LESSONS = (
         ("The children packed ___ lunches.", ("their", "there", "what"), "their", "This word shows who owns the lunches."),
         ("___ is the library?", ("when", "where", "why"), "where", "Ask about a place."),
         ("The book is about animals. How ___ animals do we see?", ("which", "many", "the"), "many", "Ask about the number of animals."),
+        ("Please put the bag over ___.", ("there", "their", "who"), "there", "This word points to a place."),
+        ("___ is coming to the party?", ("Who", "Where", "Because"), "Who", "Ask about a person."),
+        ("I ___ reach the shelf with a stool.", ("could", "where", "their"), "could", "Choose the word that tells what I was able to do."),
     )),
     ("Informational texts", "RI.2.2", "Informational texts teach about real topics. Find the main idea, use details, and use nearby words to work out meaning.", (
         ("What is the passage mostly about?", ("Cacti save water", "Birds build nests", "The moon shines"), "Cacti save water", "Look for what helps cacti live in dry places.", (), "Cacti grow in dry places. Their thick stems store water, and wide roots quickly take in rain."),
@@ -109,5 +151,8 @@ LESSONS = (
         ("What does migrate mean here?", ("Seasonal travel", "Build a twig nest", "Sleep all winter"), "Seasonal travel", "Use the clues about seasons and travel.", (), "Some birds migrate when seasons change. They travel to warmer places with more food, then return in spring."),
         ("What do tunnels let reach plant roots?", ("Air and water", "Seeds and leaves", "Sunlight and snow"), "Air and water", "Find what moves through the tunnels.", (), "Earthworms make tunnels in soil. These let air and water reach plant roots."),
         ("What makes the moon look bright?", ("Reflected sunlight", "Its own light", "Nearby stars"), "Reflected sunlight", "Look for where the moon's light comes from.", (), "The moon makes no light of its own. Sunlight reflects from its surface and travels to Earth."),
+        ("What do roots take in from soil?", ("Water", "Sunlight", "Airplanes"), "Water", "Find what travels from roots to leaves.", (), "Plant roots take in water from soil. The water travels up the stem to the leaves."),
+        ("What is the main idea about shadows?", ("How shadows form", "How birds fly", "How rain falls"), "How shadows form", "Look for what blocks the light.", (), "A shadow forms when an object blocks light. Its shape changes as the light or object moves."),
+        ("What does shelter mean here?", ("A safe place", "A kind of food", "A loud sound"), "A safe place", "The burrow protects the rabbit.", (), "A rabbit rests in a burrow. The burrow gives it shelter from bad weather."),
     )),
 )

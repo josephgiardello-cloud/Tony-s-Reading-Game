@@ -79,6 +79,18 @@ class PhonicsTests(unittest.TestCase):
             self.assertTrue(phonemes(word))
             self.assertEqual("".join(segment_graphemes(word)), word)
 
+    def test_expanded_words_have_reviewed_sounds(self):
+        examples = {
+            "fox": ["f", "short o", "k", "s"],
+            "box": ["b", "short o", "k", "s"],
+            "snip": ["s", "n", "short i", "p"],
+            "basket": ["b", "short a", "s", "k", "short i", "t"],
+            "tail": ["t", "long a", "l"],
+        }
+        for word, sounds in examples.items():
+            with self.subTest(word=word):
+                self.assertEqual(phonemes(word), sounds)
+
     def test_spelling_feedback_identifies_error_without_revealing_word(self):
         for answer, clue in (("ct", "missing"), ("caat", "extra"), ("caz", "position")):
             correct, feedback = check_spelling(answer, "cat")
@@ -274,7 +286,21 @@ class GameTests(unittest.TestCase):
         self.assertEqual(second.question_count, 5)
         self.assertEqual(len(set(first.questions)), 5)
         self.assertNotEqual(first.questions, second.questions)
-        self.assertEqual(len(lesson.questions), 6)
+        self.assertGreaterEqual(len(lesson.questions), 8)
+
+    def test_expanded_lesson_banks_reach_gameplay_on_replay(self):
+        for world in WORLDS:
+            for index, lesson in enumerate(world.lessons):
+                with self.subTest(grade=world.grade, lesson=lesson.title):
+                    self.assertGreaterEqual(len(lesson.questions), 8)
+                    observed = set()
+                    for seed in range(32):
+                        activity = make_activity(
+                            LearnerProfile(), WORLDS.index(world), index,
+                            "story", rng=Random(seed))
+                        observed.update((q.prompt, q.answer, q.passage)
+                                        for q in activity.questions)
+                    self.assertGreaterEqual(len(observed), 8)
 
     def test_generated_activity_items_use_reviewed_words_and_valid_distractors(self):
         specs = (
@@ -355,6 +381,22 @@ class GameTests(unittest.TestCase):
                 self.assertTrue(set(question.choices).issubset(WORD_BANK["cvc"]))
                 self.assertEqual(sum(phonemes(choice)[0] == sound for choice in question.choices), 1)
                 self.assertNotIn("{", question.prompt)
+
+    def test_generated_vowel_team_spelling_provides_the_spelling_clue(self):
+        lesson = next(lesson for lesson in WORLDS[2].lessons
+                      if lesson.title == "Complex vowel teams")
+        for word, team in (("mail", "ai"), ("tail", "ai"), ("week", "ee"),
+                           ("right", "igh"), ("night", "igh"),
+                           ("soap", "oa"), ("cow", "ow")):
+            with self.subTest(word=word), patch("reading_adventure.generate_word", return_value=word):
+                activity = Activity(lesson, "2:10", "story", LearnerProfile(), rng=Random(1))
+                question = next(q for q in activity.questions if q.generator == "spelling")
+                self.assertEqual(question.answer, word)
+                self.assertIn(f"Use {team}.", question.prompt)
+                if word == "night":
+                    self.assertIn("Not day.", question.prompt)
+                elif word == "right":
+                    self.assertIn("Not left.", question.prompt)
 
     def test_skipping_after_a_wrong_answer_describes_recorded_evidence(self):
         profile = LearnerProfile()
@@ -508,7 +550,7 @@ class GameTests(unittest.TestCase):
                           if lesson.title == title)
             with self.subTest(grade=grade, lesson=title):
                 self.assertEqual(lesson.skill, skill)
-                self.assertEqual(len(lesson.questions), 5)
+                self.assertGreaterEqual(len(lesson.questions), 8)
                 passages = [question.passage for question in lesson.questions]
                 self.assertTrue(all(passages))
                 self.assertEqual(len(passages), len(set(passages)))
@@ -525,7 +567,7 @@ class GameTests(unittest.TestCase):
         for world in WORLDS[:2]:
             lesson = next(lesson for lesson in world.lessons
                           if lesson.title == lesson_titles[world.grade])
-            self.assertEqual(len(lesson.questions), 5)
+            self.assertGreaterEqual(len(lesson.questions), 8)
             self.assertEqual(lesson.skill, f"RF.{world.grade}.1")
             answers = {question.answer for question in lesson.questions}
             self.assertTrue(expected_answers[world.grade] <= answers)
@@ -583,7 +625,7 @@ class GameTests(unittest.TestCase):
 
     def test_skip_advances_without_creating_evidence_or_stars(self):
         profile = LearnerProfile()
-        activity = make_activity(profile, 0, 0, "story", rng=Random(10))
+        activity = make_activity(profile, 0, 0, "story", rng=Random(0))
         skill = activity.question.skill
         activity.skip()
         self.assertEqual(activity.stage, "feedback")
@@ -838,7 +880,7 @@ class GameTests(unittest.TestCase):
             self.assertEqual(profile.evidence["RF.K.3a"].correct, 3)
             self.assertEqual(profile.history, [])
             profile.name, profile.grade = "Sam", "1"
-            a = make_activity(profile, 1, 3, "story")
+            a = make_activity(profile, 1, 3, "story", rng=Random(0))
             spelling = next(q for q in a.questions if q.answer == "stop")
             a.index = a.questions.index(spelling)
             with self.assertRaises(ValueError):
@@ -855,7 +897,7 @@ class GameTests(unittest.TestCase):
 
     def test_tiles_are_aided_and_correct_feedback_shows_spelling_parts(self):
         profile = LearnerProfile()
-        activity = make_activity(profile, 2, 7, "story")
+        activity = make_activity(profile, 2, 7, "story", rng=Random(0))
         rain = next(q for q in activity.questions if q.answer == "rain")
         activity.index = activity.questions.index(rain)
         self.assertEqual(activity.use_tiles(), ("a", "i", "n", "r"))

@@ -86,8 +86,19 @@ class Activity:
             prompt = question.prompt
         elif question.generator == "spelling":
             sounds = " ".join(f"/{sound}/" for sound in phonemes(target))
+            prompt = question.prompt.format(sounds=sounds)
+            if question.pattern == "vowel_team":
+                teams = {"ai", "ay", "ee", "ea", "oa", "ow", "ou", "oi", "oy", "igh"}
+                team = next((part for part in segment_graphemes(target) if part in teams), None)
+                if team is None:
+                    raise ValueError(f"No vowel team found in reviewed word {target!r}.")
+                prompt += f" Use {team}."
+                if target == "night":
+                    prompt += " Not day."
+                elif target == "right":
+                    prompt += " Not left."
             return replace(question, kind="spelling",
-                           prompt=question.prompt.format(sounds=sounds),
+                           prompt=prompt,
                            choices=(), answer=target)
         elif question.generator == "segmenting":
             sounds = phonemes(target)

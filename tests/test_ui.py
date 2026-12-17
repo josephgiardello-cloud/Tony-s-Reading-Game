@@ -12,9 +12,19 @@ import pygame
 from curriculum import WORLDS
 from game_ui import HEIGHT, WIDTH, ReadingUI
 from learning import LearnerProfile
+from phonics_engine import WORD_BANK
 from reading_adventure import Activity
 from storage import load_profile, save_profile
 from visuals import background, character, companion, cover, font
+
+
+def select_question(ui, answer, seed=0):
+    previous = ui.activity
+    ui.activity = Activity(previous.lesson, previous.lesson_id, previous.mode,
+                           ui.profile, rng=Random(seed))
+    ui.activity.index = next(i for i, question in enumerate(ui.activity.questions)
+                             if question.answer == answer)
+    ui.prepare_question_input()
 
 
 class UISmokeTests(unittest.TestCase):
@@ -181,10 +191,7 @@ class UISmokeTests(unittest.TestCase):
             ui = ReadingUI(pygame.display.set_mode((WIDTH, HEIGHT)), profile)
             ui.choose_world(1)
             ui.start_lesson(3)
-            ui.activity.index = next(
-                i for i, question in enumerate(ui.activity.questions)
-                if question.answer == "stop")
-            ui.prepare_question_input()
+            select_question(ui, "stop")
             ui.render()
             ui.handle(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_F2, unicode=""))
             self.assertIn("Turn on", ui.notice)
@@ -313,10 +320,7 @@ class UISmokeTests(unittest.TestCase):
             with patch("game_ui.save_profile"):
                 ui.choose_world(0)
                 ui.start_lesson(10)
-                ui.activity.index = next(
-                    i for i, question in enumerate(ui.activity.questions)
-                    if question.answer == "at")
-                ui.prepare_question_input()
+                select_question(ui, "at")
 
                 def click(label):
                     ui.render()
@@ -340,10 +344,7 @@ class UISmokeTests(unittest.TestCase):
                 click("Continue")
 
                 ui.start_lesson(10)
-                ui.activity.index = next(
-                    i for i, question in enumerate(ui.activity.questions)
-                    if question.answer == "up")
-                ui.prepare_question_input()
+                select_question(ui, "up", seed=2)
                 press("short u")
                 press("t")
                 ui.handle(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_BACKSPACE,
@@ -362,10 +363,7 @@ class UISmokeTests(unittest.TestCase):
             with patch("game_ui.save_profile"):
                 ui.choose_world(0)
                 ui.start_lesson(4)
-                ui.activity.index = next(
-                    i for i, question in enumerate(ui.activity.questions)
-                    if question.kind == "rhyme" and question.answer == "hen")
-                ui.prepare_question_input()
+                select_question(ui, "hen")
                 ui.render()
                 for char in "pen":
                     ui.handle(pygame.event.Event(pygame.KEYDOWN, key=ord(char),
@@ -509,6 +507,25 @@ class UISmokeTests(unittest.TestCase):
         finally:
             pygame.quit()
 
+    def test_all_generated_dictation_prompts_fit_with_hints(self):
+        pygame.init()
+        try:
+            ui = ReadingUI(pygame.display.set_mode((WIDTH, HEIGHT)), LearnerProfile())
+            for world_index, title in ((2, "Complex vowel teams"), (3, "Multisyllabic decoding")):
+                world = WORLDS[world_index]
+                lesson = next(lesson for lesson in world.lessons if lesson.title == title)
+                template = next(q for q in lesson.questions if q.generator == "spelling")
+                activity = Activity(lesson, f"{world.grade}:generated", "story",
+                                    LearnerProfile(), rng=Random(0))
+                for word in WORD_BANK[template.pattern]:
+                    with self.subTest(word=word), patch("reading_adventure.generate_word", return_value=word):
+                        question = activity._generate_question(template)
+                        y = ui.wrap(question.prompt, 270, 240, 755, ui.font) + 10
+                        y = ui.wrap("Hint: " + question.hint, 270, y, 755, ui.small) + 5
+                        self.assertLessEqual(y, 330)
+        finally:
+            pygame.quit()
+
     def test_activity_controls_remain_large_enough(self):
         pygame.init()
         try:
@@ -524,9 +541,7 @@ class UISmokeTests(unittest.TestCase):
                             self.assertGreaterEqual(rect.height, 44)
             ui.choose_world(1)
             ui.start_lesson(3)
-            ui.activity.index = next(
-                i for i, question in enumerate(ui.activity.questions)
-                if question.answer == "stop")
+            select_question(ui, "stop")
             ui.toggle_tiles()
             ui.render()
             for rect, _, _, _ in ui.buttons:
@@ -559,10 +574,7 @@ class UISmokeTests(unittest.TestCase):
                     ui.choose_mode("story")
                     ui.choose_world(1)
                     ui.start_lesson(3)
-                    ui.activity.index = next(
-                        i for i, question in enumerate(ui.activity.questions)
-                        if question.answer == "stop")
-                    ui.prepare_question_input()
+                    select_question(ui, "stop")
                     for char in "stp":
                         key(ord(char), char)
                     key(pygame.K_RETURN)

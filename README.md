@@ -64,6 +64,10 @@ keys are reserved for typing during spelling questions.
 Grade 3 includes spelling practice for selected vowel teams, r-controlled
 vowels, inflectional endings, and multisyllabic words. The expanded lesson banks
 vary which five items appear; they do not yet cover every taught pattern.
+Each lesson has at least eight fixed candidates, with additional generated
+reviewed-word practice in selected lessons. Replays can still repeat items
+because previous selections are not tracked. Generated vowel-team dictation
+provides the vowel spelling as a clue.
 
 For spelling questions, choose **Use tiles** and click letters to build a word
 in the boxes. Tab or use arrow keys and Enter to choose tiles, and Backspace or
@@ -76,7 +80,7 @@ boxes: choose one sound tile per box, in order. K rhyme-production items accept
 reviewed words typed by the learner; a grown-up can help enter an orally
 produced rhyme. Vowel-team items also ask learners to sort words into spelling
 groups. Tiles shown with multiple-choice hints remain visual aids.
-Passage lessons reuse the same short text across questions; reread it aloud
+Some passage questions reuse the same short text; reread it aloud
 with a grown-up when available. Progress records answer accuracy, not spoken
 reading miscues or words per minute, and the game does not record speech.
 
