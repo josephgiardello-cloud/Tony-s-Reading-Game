@@ -80,6 +80,20 @@ class Activity:
             return replace(question, kind="spelling",
                            prompt=question.prompt.format(sounds=sounds),
                            choices=(), answer=target)
+        elif question.generator == "segmenting":
+            sounds = phonemes(target)
+            sound_inventory = {
+                sound for words in WORD_BANK.values() for word in words
+                for sound in phonemes(word)
+            }
+            distractors = sorted(sound_inventory - set(sounds))
+            if len(distractors) < 2:
+                raise ValueError("Not enough reviewed sound tiles for segmentation.")
+            tiles = list(sounds) + self.rng.sample(distractors, 2)
+            self.rng.shuffle(tiles)
+            return replace(question, kind="segmenting",
+                           prompt=question.prompt.format(word=target),
+                           choices=(), answer=target, tiles=tuple(tiles))
         else:
             raise ValueError(f"Unknown question generator: {question.generator}")
         if len(distractors) < 2:

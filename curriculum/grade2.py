@@ -80,6 +80,7 @@ LESSONS = (
         ("Type /h/ /ow/ /s/ using ou.", (), "house", "Use ou for the /ow/ sound.", (), "", "spelling"),
         ("Which reviewed word contains a vowel team?", (), "", "Look for two letters working together to spell a vowel sound.", (), "", "generated", "vowel_team", "vowel_team"),
         ("Spell these sounds: {sounds}.", (), "", "Use the taught vowel-team spelling for the vowel sound.", (), "", "generated", "vowel_team", "spelling"),
+        ("Say {word} slowly. Choose each sound in order.", (), "", "The vowel team spells one sound.", (), "", "generated", "vowel_team", "segmenting"),
     )),
     ("Two-syllable decoding", "RF.2.3c", "Look for the vowel sounds, divide the word into syllable parts, and blend the parts. An open syllable ends in a vowel; a closed syllable ends in a consonant.", (
         ("Which split shows the parts in robot?", ("ro | bot", "rob | ot", "robot |"), "ro | bot", "Say ro, then bot."),

@@ -504,6 +504,31 @@ class UISmokeTests(unittest.TestCase):
         finally:
             pygame.quit()
 
+    def test_generated_multisyllabic_sound_tiles_fit_the_activity_card(self):
+        pygame.init()
+        try:
+            lesson = next(lesson for lesson in WORLDS[3].lessons
+                          if lesson.title == "Multisyllabic decoding")
+            activity = Activity(lesson, "3:generated", "story",
+                                LearnerProfile(), rng=Random(4))
+            activity.index = next(
+                i for i, question in enumerate(activity.questions)
+                if question.generator == "segmenting")
+            ui = ReadingUI(pygame.display.set_mode((WIDTH, HEIGHT)), activity.profile)
+            ui.activity = activity
+            ui.page = "activity"
+            ui.world_index = 3
+            ui.prepare_question_input()
+            ui.render()
+            tile_buttons = ui.buttons[:len(activity.question.tiles)]
+            self.assertEqual(len(tile_buttons), len(activity.question.tiles))
+            for rect, _, _, _ in tile_buttons:
+                self.assertGreaterEqual(rect.left, 238)
+                self.assertLessEqual(rect.right, WIDTH)
+                self.assertGreaterEqual(rect.width, 44)
+        finally:
+            pygame.quit()
+
     def test_save_failure_is_visible(self):
         pygame.init()
         try:

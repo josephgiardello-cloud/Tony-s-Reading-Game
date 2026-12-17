@@ -12,26 +12,27 @@ activity was found in the grade modules.
 ## Current inventory
 
 Each run contains five questions selected without replacement from its lesson's
-candidate bank. Six generated templates are counted once each below; on a run,
-they select targets only from reviewed word-bank entries. Two templates create
-typed spelling prompts from reviewed sound labels.
-The typed-spelling column counts fixed items; generated dictation templates
-remain in the generated-template column.
+candidate bank. Eight generated templates are counted once each below; on a
+run, they select targets and distractors only from reviewed words or sound
+labels. Two create typed spelling prompts and two create interactive
+sound-box questions.
+The typed-spelling and sound-box columns count fixed items; generated dictation
+and segmentation templates remain in the generated-template column.
 
 | Grade | Lessons | Questions per run | Candidate records | Choice candidates | Generated template | Typed spelling | Rhyme | Sound boxes |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | K | 16 | 80 | 82 | 59 | 1 | 15 | 2 | 5 |
 | 1 | 16 | 80 | 81 | 56 | 1 | 19 | 0 | 5 |
-| 2 | 14 | 70 | 72 | 56 | 2 | 14 | 0 | 0 |
-| 3 | 14 | 70 | 73 | 66 | 2 | 5 | 0 | 0 |
-| **Total** | **60** | **300** | **308** | **237** | **6** | **53** | **2** | **10** |
+| 2 | 14 | 70 | 73 | 56 | 3 | 14 | 0 | 0 |
+| 3 | 14 | 70 | 74 | 66 | 3 | 5 | 0 | 0 |
+| **Total** | **60** | **300** | **310** | **237** | **8** | **53** | **2** | **10** |
 
 Generated templates are counted as one candidate record each, not as every
 possible target/distractor combination. Most lessons still have exactly five
 candidates, so replay variation is limited to the larger banks and generated
-targets. In Grades 2–3, the generated templates also provide one typed
-spelling question per run in the respective vowel-team and multisyllabic
-lessons.
+targets. In Grades 2–3, the generated templates also provide a typed spelling
+and an interactive sound-box question per run in the respective vowel-team
+and multisyllabic lessons.
 
 The grade-banded starter word lists contain 13 K, 14 Grade 1, 15 Grade 2, and
 12 Grade 3 words. They are used in recognition questions; they are not complete
@@ -42,7 +43,7 @@ and rejects unreviewed words rather than assigning them guessed pronunciations.
 
 | Area | Current coverage | Honest gap |
 |---|---|---|
-| Phonological awareness | K has rhyme, syllable, onset-rime, sound isolation, blending, manipulation, and sound-box practice. Grade 1 has segmentation and sound changes. | Mostly K–1 and introductory. There is little progression evidence beyond the current fixed items, and later-grade phoneme manipulation is not a dedicated strand. |
+| Phonological awareness | K has rhyme, syllable, onset-rime, sound isolation, blending, manipulation, and sound-box practice. Grade 1 has segmentation and sound changes. Grades 2–3 each include a generated sound-box item in a selected decoding lesson. | Mostly K–1 and introductory. There is little progression evidence beyond the current items, and later-grade phoneme manipulation is not a dedicated strand. |
 | Phonics scope and sequence | All grades practice selected letter patterns. Grade 1 includes blends, digraphs, silent-e, vowel teams, inflections, and two-syllable words; Grades 2–3 add r-controlled vowels, complex teams, syllable patterns, affixes, and Latin-derived suffixes. | This is a selected starter scope, not every correspondence or spelling pattern. Pattern coverage and reviewed-word volume are uneven; the word bank is not a pronunciation dictionary. |
 | Encoding and spelling | Typed spelling is present in all grades, with sound-by-sound prompts, tile building, and reviewed-target feedback. Grades 2–3 also receive a generated reviewed-word dictation item in selected lessons. | Not every taught pattern has systematic dictation, sorting, and spelling practice. Grade 3 has one fixed five-item multisyllabic spelling lesson plus one generated item in decoding runs; spelling error analysis is limited to the curated bank. |
 | High-frequency and irregular words | Each grade has a short grade-banded recognition set. Lessons explain that frequent words are not automatically irregular and prompt learners to notice unexpected spelling parts. | The lists are starter selections, not complete research-based lists. Decodable versus irregular word-part analysis is introductory, and cumulative mixed review is limited. |
@@ -51,7 +52,7 @@ and rejects unreviewed words rather than assigning them guessed pronunciations.
 | Comprehension | Grade 2 includes literal passage questions. Grade 3 adds simple inference and text-evidence questions. | Passages are very short and practice is mostly multiple choice. Vocabulary-in-context, retelling, main idea, and a broader literary/informational text set need development. |
 | Instruction and adaptation | Academy presents a teaching card, two guided questions, and three independent questions. The lesson menu recommends a skill using evidence and mastery. | Recommendations do not change the question set, provide alternate remediation items, or perform diagnostic placement. Guided teaching is brief and largely static. |
 | Assessment and reporting | Attempts, aided status, stars, skill-level weighted mastery, and a readiness indicator are saved and shown to the learner/parent. Choice positions are shuffled and their balance is regression-tested by grade. | The readiness rule is a practice heuristic, not validated assessment. RF labels are organizational tags rather than a verified standards map; oral-reading accuracy is not measured. |
-| Accessibility and delivery | Mouse and keyboard input, interactive spelling tiles and K–1 sound boxes, and opt-in local Windows text-to-speech are present. | Text-to-speech reads written prompts, not verified phoneme models. There is no native screen-reader accessibility tree, touch-specific support, or speech recording. |
+| Accessibility and delivery | Mouse, keyboard and touch input; interactive spelling tiles and selected K–3 sound boxes; and opt-in local platform-native text-to-speech are present. | Text-to-speech reads written prompts, not verified phoneme models. There is no native screen-reader accessibility tree or speech recording. |
 
 ## Next coverage priorities
 

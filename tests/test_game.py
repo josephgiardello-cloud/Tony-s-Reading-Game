@@ -243,9 +243,11 @@ class GameTests(unittest.TestCase):
             ("1", "Consonant blends", {"initial_blend": "ccvc"}),
             ("2", "Complex vowel teams", {
                 "vowel_team": "vowel_team", "spelling": "vowel_team",
+                "segmenting": "vowel_team",
             }),
             ("3", "Multisyllabic decoding", {
                 "multisyllabic": "multisyllabic", "spelling": "multisyllabic",
+                "segmenting": "multisyllabic",
             }),
         )
         for grade, title, patterns in specs:
@@ -270,6 +272,16 @@ class GameTests(unittest.TestCase):
                         self.assertIn(sounds, question.prompt)
                         activity.index = activity.questions.index(question)
                         self.assertTrue(activity.answer(question.answer))
+                        continue
+                    if question.generator == "segmenting":
+                        self.assertEqual(question.kind, "segmenting")
+                        self.assertFalse(question.choices)
+                        self.assertIn(question.answer, question.prompt)
+                        self.assertFalse(
+                            Counter(phonemes(question.answer)) - Counter(question.tiles))
+                        self.assertEqual(
+                            sum((Counter(question.tiles) -
+                                 Counter(phonemes(question.answer))).values()), 2)
                         continue
 
                     self.assertEqual(question.kind, "choice")

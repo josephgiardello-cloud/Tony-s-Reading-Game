@@ -88,6 +88,7 @@ LESSONS = (
         ("What is a useful first step for a long word?", ("Find vowels", "Skip the middle", "Guess one letter"), "Find vowels", "Look for vowel sounds and word parts."),
         ("Which reviewed longer word has multiple syllables?", (), "", "Look for a word you can divide into familiar parts.", (), "", "generated", "multisyllabic", "multisyllabic"),
         ("Spell these sounds: {sounds}.", (), "", "Say the sounds, then divide them into familiar syllables.", (), "", "generated", "multisyllabic", "spelling"),
+        ("Say {word} slowly. Choose each sound in order.", (), "", "A longer word can have more sounds than letters.", (), "", "generated", "multisyllabic", "segmenting"),
     )),
     ("Spell multisyllabic words", "RF.3.3c", "Build longer compound words by spelling each familiar part, then joining the parts together.", (
         ("Type the compound made from sun + set.", (), "sunset", "Spell both parts in order.", (), "", "spelling"),

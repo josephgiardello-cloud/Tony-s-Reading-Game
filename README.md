@@ -29,8 +29,8 @@ questions, then try three independent questions. Lessons can be replayed in
 any order. Kindergarten has sixteen lessons, Grade 1 has sixteen, Grade 2 has
 fourteen, and Grade 3 has fourteen. Each run presents five questions selected
 from a lesson's candidate bank. Questions are sampled without replacement;
-four lessons also build one question from a reviewed word pattern, so its
-target can vary between runs. Many lessons still have only five candidates.
+four lessons include generated questions from reviewed word patterns, so
+targets can vary between runs. Many lessons still have only five candidates.
 Use Next and Previous to browse lessons and skills.
 Set a local nickname and grade using the reader profile button on the home
 screen. The grade is informational; all worlds remain available.
@@ -66,8 +66,8 @@ in the boxes. Tab or use arrow keys and Enter to choose tiles, and Backspace or
 returns to typing; clear a typed word before switching to tiles. Opening the
 tile bank counts as help, even if you switch back to typing. These are letter
 boxes; digraphs and silent letters can make their count differ from the sound
-count. K–1 sound-segmentation lessons use interactive phoneme boxes instead:
-choose one sound tile per box, in order. K rhyme-production items accept
+count. Selected K–3 sound-segmentation questions use interactive phoneme
+boxes: choose one sound tile per box, in order. K rhyme-production items accept
 reviewed words typed by the learner; a grown-up can help enter an orally
 produced rhyme. Vowel-team items also ask learners to sort words into spelling
 groups. Tiles shown with multiple-choice hints remain visual aids.

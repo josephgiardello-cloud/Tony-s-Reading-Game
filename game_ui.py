@@ -548,8 +548,15 @@ class ReadingUI:
                     self.button("Check answer", (620, 400, 235, 55), self.submit_typed, GREEN)
                 elif q.kind == "segmenting":
                     self.text("Choose one sound tile for each box, in order.", 270, 326, self.small)
+                    tile_gap = 8
+                    tile_count = len(self.tile_choices)
+                    tile_width = min(
+                        96, (755 - tile_gap * (tile_count - 1)) // tile_count)
+                    tile_step = tile_width + tile_gap
+                    tile_start = 270 + (755 - tile_width * tile_count -
+                                         tile_gap * (tile_count - 1)) // 2
                     for i, tile in enumerate(self.tile_choices):
-                        rect = (270 + i * 105, 350, 96, 48)
+                        rect = (tile_start + i * tile_step, 350, tile_width, 48)
                         if i in self.tile_used:
                             pygame.draw.rect(self.screen, (170, 185, 195), rect, border_radius=10)
                             image = self.small.render(tile, True, INK)
