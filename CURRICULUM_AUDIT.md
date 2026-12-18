@@ -32,8 +32,8 @@ and segmentation templates remain in the generated-template column.
 | K | 16 | 80 | 191 | 155 | 1 | 24 | 3 | 8 |
 | 1 | 16 | 80 | 134 | 92 | 1 | 33 | 0 | 8 |
 | 2 | 15 | 75 | 123 | 103 | 3 | 17 | 0 | 0 |
-| 3 | 16 | 80 | 144 | 124 | 3 | 17 | 0 | 0 |
-| **Total** | **63** | **315** | **592** | **474** | **8** | **91** | **3** | **16** |
+| 3 | 17 | 85 | 152 | 124 | 3 | 17 | 0 | 0 |
+| **Total** | **64** | **322** | **600** | **474** | **8** | **91** | **3** | **16** |
 
 Generated templates are counted as one candidate record each, not as every
 possible target/distractor combination. Every lesson has at least eight fixed

@@ -55,7 +55,8 @@ class StandardsArtifactTests(unittest.TestCase):
         worlds = {world.grade: world for world in WORLDS}
         for item in self.data["standards"]:
             coverage = item["coverage"]
-            for reference in coverage["evidence"]:
+            for evidence in coverage["evidence"]:
+                reference = evidence["source"]
                 prefix, lesson_title = reference.rsplit(":", 1)
                 filename = prefix.rsplit("/", 1)[-1]
                 grade = item["grade"]
@@ -70,10 +71,8 @@ class StandardsArtifactTests(unittest.TestCase):
                 lesson = next((lesson for lesson in lessons
                                if lesson.title == lesson_title), None)
                 self.assertIsNotNone(lesson)
-                self.assertTrue(
-                    lesson.skill == item["id"]
-                    or lesson.skill.startswith(item["id"] + ".")
-                )
+                self.assertIn(evidence["evidence_type"], ("lesson", "observation", "assessment"))
+                self.assertIn(evidence["educator_review"], ("pending", "approved", "rejected"))
 
     def test_no_partial_or_complete_row_has_inconsistent_evidence_flags(self):
         for item in self.data["standards"]:

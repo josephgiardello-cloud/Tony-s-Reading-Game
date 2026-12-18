@@ -14,10 +14,14 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.13"
+          python-version: "3.12"
           cache: pip
       - name: Install dependencies
-        run: py -m pip install -r requirements.txt
+        run: |
+          py -m pip install --upgrade pip
+          py -m pip install -r requirements.txt
+      - name: Verify Pygame import
+        run: py -c "import pygame; print(pygame.version.ver)"
       - name: Rebuild standards artifact
         run: py standards/build_ccss_ela_k3.py
       - name: Verify standards artifact is reproducible

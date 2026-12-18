@@ -162,6 +162,16 @@ LESSONS = (
         ("The two shells looked ___.", ("different", "through", "enough"), "different", "Choose the word that means not the same."),
         ("I ___ walk to school, but not every day.", ("sometimes", "through", "question"), "sometimes", "Choose the word that means on some days."),
     )),
+    ("Constructed reading responses", "RL.3.1", "Write short answers that name a key idea and include evidence from the text.", (
+        ("Summarize Lin's problem and solution.", (), "lin|bridge|triangles", "State the problem and the change that worked.", (), "Lin folded a paper bridge. The middle sagged under a toy. She added folded triangles, and the bridge held the toy.", "constructed"),
+        ("Explain why the beaver dam changes the habitat.", (), "dam|pond|animals", "Name the dam, pond, and effect on animals.", (), "Beavers gather branches to build dams across streams. Dams slow water and create ponds. Fish, frogs, and insects use the ponds for food or shelter.", "constructed"),
+        ("Identify evidence that the river project worked.", (), "erosion|pools|fish", "Use the results in the final paragraph.", (), "Engineers and students restored bends and added stones. The new shapes slowed erosion and formed fish pools.", "constructed"),
+        ("Explain how plate movement may cause an earthquake.", (), "plates|rocks|shift|waves", "Connect plate movement, rock movement, and waves.", (), "Earth's surface is divided into slow-moving plates. Rocks may break or shift. Sudden movement sends waves through the ground.", "constructed"),
+        ("Summarize the photograph text.", (), "photograph|date|location|evidence", "Include the image and context evidence.", (), "A historical photograph can show clothing, buildings, or tools. The date and location add context. Researchers compare sources.", "constructed"),
+        ("Explain the theme of Lin's story.", (), "practice|revision|progress", "Use the character's actions and the ending.", (), "Lin tested a bridge and revised it after it sagged. The revised bridge held the toy.", "constructed"),
+        ("Give one text detail that supports the central idea about beavers.", (), "dams|pond|animals", "Choose a detail that explains habitat change.", (), "Beavers build dams that slow water and create ponds. Ponds give animals food and shelter.", "constructed"),
+        ("Retell the river project in two sentences.", (), "soil|restored|erosion|pools", "Include the problem, action, and result.", (), "Moving water carried soil away. Engineers restored bends and added stones. Erosion slowed and fish pools formed.", "constructed"),
+    )),
     ("Retell a story", "RL.3.2", "A retelling names the important events in order and explains how they connect.", (
         ("Which choice best retells the events?", ("Hung a feeder", "Collected bird eggs", "Planted a tree"), "Hung a feeder", "Use the actions in the order they happened.", (), "Mina rolled a seed-covered pinecone and tied it to a branch. Soon, birds came to eat."),
         ("What did Theo do next?", ("Asked for help", "Left it stuck", "Ran away"), "Asked for help", "Find what Theo did after the kite got stuck.", (), "Theo's kite caught on a low branch. He asked a neighbor to help bring it down with a long pole."),

@@ -12,11 +12,18 @@
       "description": "With prompting and support, ask and answer questions about key details in a text.",
       "coverage": {
         "status": "partial",
-        "direct_instruction": false,
-        "guided_practice": false,
-        "independent_demonstration": false,
-        "assessment_evidence": false,
-        "evidence": [],
+        "direct_instruction": true,
+        "guided_practice": true,
+        "independent_demonstration": true,
+        "assessment_evidence": true,
+        "evidence": [
+          {
+            "source": "curriculum/kindergarten.py:Read short passages",
+            "evidence_type": "lesson",
+            "description": "guided and independent key-detail questions",
+            "educator_review": "pending"
+          }
+        ],
         "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
       }
     },
@@ -27,11 +34,18 @@
       "description": "With prompting and support, retell familiar stories, including key details.",
       "coverage": {
         "status": "partial",
-        "direct_instruction": false,
-        "guided_practice": false,
-        "independent_demonstration": false,
-        "assessment_evidence": false,
-        "evidence": [],
+        "direct_instruction": true,
+        "guided_practice": true,
+        "independent_demonstration": true,
+        "assessment_evidence": true,
+        "evidence": [
+          {
+            "source": "curriculum/kindergarten.py:Read short passages",
+            "evidence_type": "lesson",
+            "description": "guided sequencing and retelling prompts",
+            "educator_review": "pending"
+          }
+        ],
         "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
       }
     },
@@ -42,11 +56,18 @@
       "description": "With prompting and support, identify characters, settings, and major events in a story.",
       "coverage": {
         "status": "partial",
-        "direct_instruction": false,
-        "guided_practice": false,
-        "independent_demonstration": false,
-        "assessment_evidence": false,
-        "evidence": [],
+        "direct_instruction": true,
+        "guided_practice": true,
+        "independent_demonstration": true,
+        "assessment_evidence": true,
+        "evidence": [
+          {
+            "source": "curriculum/kindergarten.py:Read short passages",
+            "evidence_type": "lesson",
+            "description": "character, setting, and event questions",
+            "educator_review": "pending"
+          }
+        ],
         "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
       }
     },
@@ -86,13 +107,13 @@
       "strand": "Reading Literature",
       "description": "With prompting and support, name the author and illustrator and define their roles.",
       "coverage": {
-        "status": "partial",
+        "status": "missing",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
       }
     },
     {
@@ -146,13 +167,20 @@
       "strand": "Reading Informational Text",
       "description": "With prompting and support, ask and answer questions about key details in a text.",
       "coverage": {
-        "status": "missing",
-        "direct_instruction": false,
-        "guided_practice": false,
-        "independent_demonstration": false,
-        "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "status": "partial",
+        "direct_instruction": true,
+        "guided_practice": true,
+        "independent_demonstration": true,
+        "assessment_evidence": true,
+        "evidence": [
+          {
+            "source": "curriculum/kindergarten.py:Read short passages",
+            "evidence_type": "lesson",
+            "description": "guided and independent informational detail questions",
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
       }
     },
     {
@@ -161,13 +189,20 @@
       "strand": "Reading Informational Text",
       "description": "With prompting and support, identify the main topic and retell key details.",
       "coverage": {
-        "status": "missing",
-        "direct_instruction": false,
-        "guided_practice": false,
-        "independent_demonstration": false,
-        "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "status": "partial",
+        "direct_instruction": true,
+        "guided_practice": true,
+        "independent_demonstration": true,
+        "assessment_evidence": true,
+        "evidence": [
+          {
+            "source": "curriculum/kindergarten.py:Read short passages",
+            "evidence_type": "lesson",
+            "description": "main-topic and supporting-detail questions",
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
       }
     },
     {
@@ -206,13 +241,13 @@
       "strand": "Reading Informational Text",
       "description": "Identify the front cover, back cover, and title page of a book.",
       "coverage": {
-        "status": "partial",
+        "status": "missing",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
       }
     },
     {
@@ -221,13 +256,13 @@
       "strand": "Reading Informational Text",
       "description": "Name the author and illustrator and define their roles in presenting ideas.",
       "coverage": {
-        "status": "partial",
+        "status": "missing",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
       }
     },
     {
@@ -296,13 +331,13 @@
       "strand": "Reading Foundational Skills",
       "description": "Follow words from left to right, top to bottom, and page by page.",
       "coverage": {
-        "status": "partial",
+        "status": "missing",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
       }
     },
     {
@@ -311,13 +346,13 @@
       "strand": "Reading Foundational Skills",
       "description": "Recognize that spoken words are represented in written language by specific sequences of letters.",
       "coverage": {
-        "status": "partial",
+        "status": "missing",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
       }
     },
     {
@@ -326,13 +361,13 @@
       "strand": "Reading Foundational Skills",
       "description": "Understand that words are separated by spaces in print.",
       "coverage": {
-        "status": "partial",
+        "status": "missing",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
       }
     },
     {
@@ -347,7 +382,12 @@
         "independent_demonstration": true,
         "assessment_evidence": true,
         "evidence": [
-          "curriculum/kindergarten.py:Letter names"
+          {
+            "source": "curriculum/kindergarten.py:Letter names",
+            "evidence_type": "lesson",
+            "description": "direct instruction and choice-based independent letter-name assessment",
+            "educator_review": "pending"
+          }
         ],
         "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
       }
@@ -358,15 +398,13 @@
       "strand": "Reading Foundational Skills",
       "description": "Recognize and produce rhyming words.",
       "coverage": {
-        "status": "partial",
-        "direct_instruction": true,
-        "guided_practice": true,
-        "independent_demonstration": true,
-        "assessment_evidence": true,
-        "evidence": [
-          "curriculum/kindergarten.py:Rhyming pairs"
-        ],
-        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
       }
     },
     {
@@ -375,15 +413,13 @@
       "strand": "Reading Foundational Skills",
       "description": "Count, pronounce, blend, and segment syllables in spoken words.",
       "coverage": {
-        "status": "partial",
-        "direct_instruction": true,
-        "guided_practice": true,
-        "independent_demonstration": true,
-        "assessment_evidence": true,
-        "evidence": [
-          "curriculum/kindergarten.py:Clap word beats"
-        ],
-        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
       }
     },
     {
@@ -392,15 +428,13 @@
       "strand": "Reading Foundational Skills",
       "description": "Blend and segment onsets and rimes of single-syllable spoken words.",
       "coverage": {
-        "status": "partial",
-        "direct_instruction": true,
-        "guided_practice": true,
-        "independent_demonstration": true,
-        "assessment_evidence": true,
-        "evidence": [
-          "curriculum/kindergarten.py:Start and ending"
-        ],
-        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
       }
     },
     {
@@ -409,20 +443,13 @@
       "strand": "Reading Foundational Skills",
       "description": "Isolate and pronounce beginning, medial vowel, and final phonemes in CVC words.",
       "coverage": {
-        "status": "partial",
-        "direct_instruction": true,
-        "guided_practice": true,
-        "independent_demonstration": true,
-        "assessment_evidence": true,
-        "evidence": [
-          "curriculum/kindergarten.py:Blend and spell",
-          "curriculum/kindergarten.py:First and last sounds",
-          "curriculum/kindergarten.py:Type short words",
-          "curriculum/kindergarten.py:Hear the middle vowel",
-          "curriculum/kindergarten.py:Build new CVC words",
-          "curriculum/kindergarten.py:Sound boxes"
-        ],
-        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
       }
     },
     {
@@ -431,15 +458,13 @@
       "strand": "Reading Foundational Skills",
       "description": "Add or substitute individual sounds to make new spoken words.",
       "coverage": {
-        "status": "partial",
-        "direct_instruction": true,
-        "guided_practice": true,
-        "independent_demonstration": true,
-        "assessment_evidence": true,
-        "evidence": [
-          "curriculum/kindergarten.py:Change the sounds"
-        ],
-        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
       }
     },
     {
@@ -448,15 +473,13 @@
       "strand": "Reading Foundational Skills",
       "description": "Demonstrate basic knowledge of letter-sound correspondences.",
       "coverage": {
-        "status": "partial",
-        "direct_instruction": true,
-        "guided_practice": true,
-        "independent_demonstration": true,
-        "assessment_evidence": true,
-        "evidence": [
-          "curriculum/kindergarten.py:Letter sounds"
-        ],
-        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
       }
     },
     {
@@ -465,13 +488,13 @@
       "strand": "Reading Foundational Skills",
       "description": "Associate long and short vowel sounds with common spellings.",
       "coverage": {
-        "status": "partial",
+        "status": "missing",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
       }
     },
     {
@@ -480,15 +503,13 @@
       "strand": "Reading Foundational Skills",
       "description": "Read common high-frequency words by sight.",
       "coverage": {
-        "status": "partial",
-        "direct_instruction": true,
-        "guided_practice": true,
-        "independent_demonstration": true,
-        "assessment_evidence": true,
-        "evidence": [
-          "curriculum/kindergarten.py:Kindergarten high-frequency words"
-        ],
-        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
       }
     },
     {
@@ -497,13 +518,13 @@
       "strand": "Reading Foundational Skills",
       "description": "Distinguish between similarly spelled words by identifying sounds of the letters.",
       "coverage": {
-        "status": "partial",
+        "status": "missing",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
       }
     },
     {
@@ -512,15 +533,13 @@
       "strand": "Reading Foundational Skills",
       "description": "Read emergent-reader text with purpose and understanding.",
       "coverage": {
-        "status": "partial",
-        "direct_instruction": true,
-        "guided_practice": true,
-        "independent_demonstration": true,
-        "assessment_evidence": true,
-        "evidence": [
-          "curriculum/kindergarten.py:Read short passages"
-        ],
-        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
       }
     },
     {
@@ -995,11 +1014,18 @@
       "description": "Ask and answer questions about key details in a text.",
       "coverage": {
         "status": "partial",
-        "direct_instruction": false,
-        "guided_practice": false,
-        "independent_demonstration": false,
-        "assessment_evidence": false,
-        "evidence": [],
+        "direct_instruction": true,
+        "guided_practice": true,
+        "independent_demonstration": true,
+        "assessment_evidence": true,
+        "evidence": [
+          {
+            "source": "curriculum/grade1.py:Story details and retelling",
+            "evidence_type": "lesson",
+            "description": "guided and independent story-detail questions",
+            "educator_review": "pending"
+          }
+        ],
         "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
       }
     },
@@ -1015,7 +1041,12 @@
         "independent_demonstration": true,
         "assessment_evidence": true,
         "evidence": [
-          "curriculum/grade1.py:Story details and retelling"
+          {
+            "source": "curriculum/grade1.py:Story details and retelling",
+            "evidence_type": "lesson",
+            "description": "direct retelling instruction and independent sequence questions",
+            "educator_review": "pending"
+          }
         ],
         "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
       }
@@ -1132,11 +1163,18 @@
       "description": "Ask and answer questions about key details in informational text.",
       "coverage": {
         "status": "partial",
-        "direct_instruction": false,
-        "guided_practice": false,
-        "independent_demonstration": false,
-        "assessment_evidence": false,
-        "evidence": [],
+        "direct_instruction": true,
+        "guided_practice": true,
+        "independent_demonstration": true,
+        "assessment_evidence": true,
+        "evidence": [
+          {
+            "source": "curriculum/grade1.py:Informational details",
+            "evidence_type": "lesson",
+            "description": "guided and independent informational detail questions",
+            "educator_review": "pending"
+          }
+        ],
         "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
       }
     },
@@ -1152,7 +1190,12 @@
         "independent_demonstration": true,
         "assessment_evidence": true,
         "evidence": [
-          "curriculum/grade1.py:Informational details"
+          {
+            "source": "curriculum/grade1.py:Informational details",
+            "evidence_type": "lesson",
+            "description": "main-topic and supporting-detail questions",
+            "educator_review": "pending"
+          }
         ],
         "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
       }
@@ -1283,13 +1326,13 @@
       "strand": "Reading Foundational Skills",
       "description": "Recognize the distinguishing features of a sentence.",
       "coverage": {
-        "status": "partial",
+        "status": "missing",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
       }
     },
     {
@@ -1298,13 +1341,13 @@
       "strand": "Reading Foundational Skills",
       "description": "Distinguish long from short vowel sounds in one-syllable spoken words.",
       "coverage": {
-        "status": "partial",
+        "status": "missing",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
       }
     },
     {
@@ -1313,13 +1356,13 @@
       "strand": "Reading Foundational Skills",
       "description": "Orally produce one-syllable words by blending sounds.",
       "coverage": {
-        "status": "partial",
+        "status": "missing",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
       }
     },
     {
@@ -1328,13 +1371,13 @@
       "strand": "Reading Foundational Skills",
       "description": "Isolate and pronounce initial, medial vowel, and final phonemes.",
       "coverage": {
-        "status": "partial",
+        "status": "missing",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
       }
     },
     {
@@ -1343,16 +1386,13 @@
       "strand": "Reading Foundational Skills",
       "description": "Segment spoken one-syllable words into complete phoneme sequences.",
       "coverage": {
-        "status": "partial",
-        "direct_instruction": true,
-        "guided_practice": true,
-        "independent_demonstration": true,
-        "assessment_evidence": true,
-        "evidence": [
-          "curriculum/grade1.py:Segment spoken sounds",
-          "curriculum/grade1.py:Add, remove, change sounds"
-        ],
-        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
       }
     },
     {
@@ -1361,16 +1401,13 @@
       "strand": "Reading Foundational Skills",
       "description": "Know spelling-sound correspondences for common consonant digraphs.",
       "coverage": {
-        "status": "partial",
-        "direct_instruction": true,
-        "guided_practice": true,
-        "independent_demonstration": true,
-        "assessment_evidence": true,
-        "evidence": [
-          "curriculum/grade1.py:Digraph sounds",
-          "curriculum/grade1.py:Read digraph words"
-        ],
-        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
       }
     },
     {
@@ -1379,18 +1416,13 @@
       "strand": "Reading Foundational Skills",
       "description": "Decode regularly spelled one-syllable words.",
       "coverage": {
-        "status": "partial",
-        "direct_instruction": true,
-        "guided_practice": true,
-        "independent_demonstration": true,
-        "assessment_evidence": true,
-        "evidence": [
-          "curriculum/grade1.py:Consonant blends",
-          "curriculum/grade1.py:Type the sounds",
-          "curriculum/grade1.py:Type short vowels",
-          "curriculum/grade1.py:Read beginning blends"
-        ],
-        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
       }
     },
     {
@@ -1399,16 +1431,13 @@
       "strand": "Reading Foundational Skills",
       "description": "Know final-e and common vowel-team conventions.",
       "coverage": {
-        "status": "partial",
-        "direct_instruction": true,
-        "guided_practice": true,
-        "independent_demonstration": true,
-        "assessment_evidence": true,
-        "evidence": [
-          "curriculum/grade1.py:Silent e",
-          "curriculum/grade1.py:Common vowel teams"
-        ],
-        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
       }
     },
     {
@@ -1417,13 +1446,13 @@
       "strand": "Reading Foundational Skills",
       "description": "Use knowledge that every syllable must have a vowel sound.",
       "coverage": {
-        "status": "partial",
+        "status": "missing",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
       }
     },
     {
@@ -1432,15 +1461,13 @@
       "strand": "Reading Foundational Skills",
       "description": "Decode two-syllable words following basic patterns.",
       "coverage": {
-        "status": "partial",
-        "direct_instruction": true,
-        "guided_practice": true,
-        "independent_demonstration": true,
-        "assessment_evidence": true,
-        "evidence": [
-          "curriculum/grade1.py:Two-syllable words"
-        ],
-        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
       }
     },
     {
@@ -1449,15 +1476,13 @@
       "strand": "Reading Foundational Skills",
       "description": "Read inflectional endings.",
       "coverage": {
-        "status": "partial",
-        "direct_instruction": true,
-        "guided_practice": true,
-        "independent_demonstration": true,
-        "assessment_evidence": true,
-        "evidence": [
-          "curriculum/grade1.py:Inflectional endings"
-        ],
-        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
       }
     },
     {
@@ -1466,15 +1491,13 @@
       "strand": "Reading Foundational Skills",
       "description": "Recognize and read grade-appropriate irregularly spelled words.",
       "coverage": {
-        "status": "partial",
-        "direct_instruction": true,
-        "guided_practice": true,
-        "independent_demonstration": true,
-        "assessment_evidence": true,
-        "evidence": [
-          "curriculum/grade1.py:Sight words"
-        ],
-        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
       }
     },
     {
@@ -1483,13 +1506,13 @@
       "strand": "Reading Foundational Skills",
       "description": "Read with purpose and understanding.",
       "coverage": {
-        "status": "partial",
+        "status": "missing",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
       }
     },
     {
@@ -1498,13 +1521,13 @@
       "strand": "Reading Foundational Skills",
       "description": "Read orally with accuracy, appropriate rate, and expression on successive readings.",
       "coverage": {
-        "status": "partial",
+        "status": "missing",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
       }
     },
     {
@@ -2098,13 +2121,20 @@
       "strand": "Reading Literature",
       "description": "Ask and answer who, what, where, when, why, and how questions.",
       "coverage": {
-        "status": "missing",
-        "direct_instruction": false,
-        "guided_practice": false,
-        "independent_demonstration": false,
-        "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "status": "partial",
+        "direct_instruction": true,
+        "guided_practice": true,
+        "independent_demonstration": true,
+        "assessment_evidence": true,
+        "evidence": [
+          {
+            "source": "curriculum/grade2.py:Read for meaning",
+            "evidence_type": "lesson",
+            "description": "guided and independent passage-detail questions",
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
       }
     },
     {
@@ -2113,13 +2143,20 @@
       "strand": "Reading Literature",
       "description": "Recount stories and determine their central message, lesson, or moral.",
       "coverage": {
-        "status": "missing",
-        "direct_instruction": false,
-        "guided_practice": false,
-        "independent_demonstration": false,
-        "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "status": "partial",
+        "direct_instruction": true,
+        "guided_practice": true,
+        "independent_demonstration": true,
+        "assessment_evidence": true,
+        "evidence": [
+          {
+            "source": "curriculum/grade2.py:Informational texts",
+            "evidence_type": "lesson",
+            "description": "main-topic and detail questions",
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
       }
     },
     {
@@ -2254,7 +2291,12 @@
         "independent_demonstration": true,
         "assessment_evidence": true,
         "evidence": [
-          "curriculum/grade2.py:Informational texts"
+          {
+            "source": "curriculum/grade2.py:Informational texts",
+            "evidence_type": "lesson",
+            "description": "main-topic, detail, and vocabulary-in-context questions",
+            "educator_review": "pending"
+          }
         ],
         "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
       }
@@ -2385,15 +2427,13 @@
       "strand": "Reading Foundational Skills",
       "description": "Distinguish long and short vowels and read regularly spelled one-syllable words.",
       "coverage": {
-        "status": "partial",
-        "direct_instruction": true,
-        "guided_practice": true,
-        "independent_demonstration": true,
-        "assessment_evidence": true,
-        "evidence": [
-          "curriculum/grade2.py:Silent-e review"
-        ],
-        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
       }
     },
     {
@@ -2402,20 +2442,13 @@
       "strand": "Reading Foundational Skills",
       "description": "Know common vowel teams.",
       "coverage": {
-        "status": "partial",
-        "direct_instruction": true,
-        "guided_practice": true,
-        "independent_demonstration": true,
-        "assessment_evidence": true,
-        "evidence": [
-          "curriculum/grade2.py:Long a teams",
-          "curriculum/grade2.py:Long e and o teams",
-          "curriculum/grade2.py:Type vowel teams",
-          "curriculum/grade2.py:R-controlled vowels",
-          "curriculum/grade2.py:Long i with igh",
-          "curriculum/grade2.py:Complex vowel teams"
-        ],
-        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
       }
     },
     {
@@ -2424,16 +2457,13 @@
       "strand": "Reading Foundational Skills",
       "description": "Decode regularly spelled two-syllable words with long vowels.",
       "coverage": {
-        "status": "partial",
-        "direct_instruction": true,
-        "guided_practice": true,
-        "independent_demonstration": true,
-        "assessment_evidence": true,
-        "evidence": [
-          "curriculum/grade2.py:Two word parts",
-          "curriculum/grade2.py:Two-syllable decoding"
-        ],
-        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
       }
     },
     {
@@ -2442,15 +2472,13 @@
       "strand": "Reading Foundational Skills",
       "description": "Decode words with common prefixes and suffixes.",
       "coverage": {
-        "status": "partial",
-        "direct_instruction": true,
-        "guided_practice": true,
-        "independent_demonstration": true,
-        "assessment_evidence": true,
-        "evidence": [
-          "curriculum/grade2.py:Prefixes and suffixes"
-        ],
-        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
       }
     },
     {
@@ -2504,15 +2532,13 @@
       "strand": "Reading Foundational Skills",
       "description": "Read orally with accuracy, appropriate rate, and expression on successive readings.",
       "coverage": {
-        "status": "partial",
-        "direct_instruction": true,
-        "guided_practice": true,
-        "independent_demonstration": true,
-        "assessment_evidence": true,
-        "evidence": [
-          "curriculum/grade2.py:Read a small story"
-        ],
-        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
       }
     },
     {
@@ -3082,7 +3108,12 @@
         "independent_demonstration": true,
         "assessment_evidence": true,
         "evidence": [
-          "curriculum/grade3.py:Retell a story"
+          {
+            "source": "curriculum/grade3.py:Retell a story",
+            "evidence_type": "lesson",
+            "description": "direct retelling instruction and independent sequence questions",
+            "educator_review": "pending"
+          }
         ],
         "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
       }
@@ -3093,13 +3124,20 @@
       "strand": "Reading Literature",
       "description": "Describe characters and explain how their actions contribute to events.",
       "coverage": {
-        "status": "missing",
-        "direct_instruction": false,
-        "guided_practice": false,
-        "independent_demonstration": false,
-        "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "status": "partial",
+        "direct_instruction": true,
+        "guided_practice": true,
+        "independent_demonstration": true,
+        "assessment_evidence": true,
+        "evidence": [
+          {
+            "source": "curriculum/grade3.py:Story clues",
+            "evidence_type": "lesson",
+            "description": "character and inference questions",
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
       }
     },
     {
@@ -3219,7 +3257,12 @@
         "independent_demonstration": true,
         "assessment_evidence": true,
         "evidence": [
-          "curriculum/grade3.py:Informational texts"
+          {
+            "source": "curriculum/grade3.py:Informational texts",
+            "evidence_type": "lesson",
+            "description": "main-idea, detail, and vocabulary-in-context questions",
+            "educator_review": "pending"
+          }
         ],
         "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
       }
@@ -3350,16 +3393,13 @@
       "strand": "Reading Foundational Skills",
       "description": "Identify and know meanings of common prefixes and derivational suffixes.",
       "coverage": {
-        "status": "partial",
-        "direct_instruction": true,
-        "guided_practice": true,
-        "independent_demonstration": true,
-        "assessment_evidence": true,
-        "evidence": [
-          "curriculum/grade3.py:Word beginnings and endings",
-          "curriculum/grade3.py:Prefixes and suffixes"
-        ],
-        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
       }
     },
     {
@@ -3368,15 +3408,13 @@
       "strand": "Reading Foundational Skills",
       "description": "Decode words with common Latin suffixes.",
       "coverage": {
-        "status": "partial",
-        "direct_instruction": true,
-        "guided_practice": true,
-        "independent_demonstration": true,
-        "assessment_evidence": true,
-        "evidence": [
-          "curriculum/grade3.py:Latin-derived suffixes"
-        ],
-        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
       }
     },
     {
@@ -3385,18 +3423,13 @@
       "strand": "Reading Foundational Skills",
       "description": "Decode multisyllabic words.",
       "coverage": {
-        "status": "partial",
-        "direct_instruction": true,
-        "guided_practice": true,
-        "independent_demonstration": true,
-        "assessment_evidence": true,
-        "evidence": [
-          "curriculum/grade3.py:Syllable types",
-          "curriculum/grade3.py:Vowel teams in words",
-          "curriculum/grade3.py:Multisyllabic decoding",
-          "curriculum/grade3.py:Spell multisyllabic words"
-        ],
-        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
       }
     },
     {
@@ -3405,17 +3438,13 @@
       "strand": "Reading Foundational Skills",
       "description": "Read text with purpose and understanding.",
       "coverage": {
-        "status": "partial",
-        "direct_instruction": true,
-        "guided_practice": true,
-        "independent_demonstration": true,
-        "assessment_evidence": true,
-        "evidence": [
-          "curriculum/grade3.py:Meaning from stories",
-          "curriculum/grade3.py:Story clues",
-          "curriculum/grade3.py:Use details as evidence"
-        ],
-        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
       }
     },
     {
@@ -3424,15 +3453,13 @@
       "strand": "Reading Foundational Skills",
       "description": "Read orally with accuracy, appropriate rate, and expression on successive readings.",
       "coverage": {
-        "status": "partial",
-        "direct_instruction": true,
-        "guided_practice": true,
-        "independent_demonstration": true,
-        "assessment_evidence": true,
-        "evidence": [
-          "curriculum/grade3.py:Read with expression"
-        ],
-        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
       }
     },
     {

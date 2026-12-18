@@ -22,7 +22,7 @@ def load_profile(path: Path | None = None) -> LearnerProfile:
     try:
         with path.open(encoding="utf-8") as file:
             data = json.load(file)
-        if not isinstance(data, dict) or type(data.get("version")) is not int or data["version"] not in (1, 2, 3, 4, 5):
+        if not isinstance(data, dict) or type(data.get("version")) is not int or data["version"] not in (1, 2, 3, 4, 5, 6):
             raise ValueError("Unsupported save format")
         evidence, stars = data["evidence"], data["stars"]
         if not isinstance(evidence, dict) or not isinstance(stars, dict):
@@ -100,7 +100,7 @@ def load_profile(path: Path | None = None) -> LearnerProfile:
                       "correct_words", "rereading", "expression",
                       "self_corrections", "timestamp")
             for item in raw_observations:
-                if not isinstance(item, dict) or set(item) != set(fields):
+                if not isinstance(item, dict) or not set(fields) <= set(item):
                     raise ValueError("Invalid fluency observation")
                 if (item["grade"] not in worlds or
                         not isinstance(item["lesson_title"], str) or
@@ -116,10 +116,22 @@ def load_profile(path: Path | None = None) -> LearnerProfile:
                 timestamp = datetime.fromisoformat(item["timestamp"])
                 if timestamp.utcoffset() is None:
                     raise ValueError("Fluency timestamp must include a timezone")
-                fluency_observations.append(FluencyObservation(**item))
+                observation_fields = dict(item)
+                for field in ("reading_time_seconds", "substitutions", "omissions", "insertions"):
+                    if field not in observation_fields:
+                        observation_fields[field] = 0
+                    if type(observation_fields[field]) is not int or observation_fields[field] < 0:
+                        raise ValueError(f"Invalid fluency {field}")
+                fluency_observations.append(FluencyObservation(**observation_fields))
+        misconceptions = data.get("misconceptions", {}) if data["version"] >= 6 else {}
+        if not isinstance(misconceptions, dict) or any(
+                not isinstance(label, str) or not label or
+                type(count) is not int or count < 1
+                for label, count in misconceptions.items()):
+            raise ValueError("Invalid misconceptions")
         return LearnerProfile(parsed, stars, name, grade, history, placement,
                               completed_items, retry_items, active_lessons,
-                              fluency_observations)
+                              fluency_observations, misconceptions)
     except (OSError, ValueError, KeyError, TypeError) as exc:
         raise ValueError(f"Could not load progress from {path}: {exc}") from exc
 
@@ -127,14 +139,15 @@ def load_profile(path: Path | None = None) -> LearnerProfile:
 def save_profile(profile: LearnerProfile, path: Path | None = None) -> None:
     path = path or default_path()
     path.parent.mkdir(parents=True, exist_ok=True)
-    data = {"version": 5, "evidence": {k: vars(v) for k, v in profile.evidence.items()},
+    data = {"version": 6, "evidence": {k: vars(v) for k, v in profile.evidence.items()},
             "stars": profile.stars, "name": profile.name, "grade": profile.grade,
             "history": [vars(item) for item in profile.history],
             "placement": profile.placement,
             "completed_items": {k: sorted(v) for k, v in profile.completed_items.items() if v},
             "retry_items": {k: sorted(v) for k, v in profile.retry_items.items() if v},
             "active_lessons": profile.active_lessons,
-            "fluency_observations": [vars(item) for item in profile.fluency_observations]}
+            "fluency_observations": [vars(item) for item in profile.fluency_observations],
+            "misconceptions": profile.misconceptions}
     temp_name = None
     try:
         with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=path.parent,

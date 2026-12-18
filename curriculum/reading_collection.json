@@ -74,6 +74,7 @@
       ],
       "features": ["heading", "body text"],
       "paired_with": "G1-1-squirrel",
+      "caption": "Owls use large eyes and soft feathers after dark.",
       "questions": [
         {"prompt": "What is the main topic?", "choices": ["Owls at night", "Owls in cars", "Mice swimming"], "answer": "Owls at night", "hint": "Use details about eyes, hunting, and feathers.", "skill": "RI.1.2"},
         {"prompt": "Why can an owl hunt in dim light?", "choices": ["large eyes", "soft shoes", "a bright nest"], "answer": "large eyes", "hint": "Look at the first detail.", "skill": "RI.1.3"},
@@ -94,6 +95,7 @@
       ],
       "features": ["heading", "body text"],
       "paired_with": "G1-1-moon-owls",
+      "caption": "Squirrels are active in daylight.",
       "questions": [
         {"prompt": "What helps a squirrel climb?", "choices": ["sharp claws", "large wings", "soft sand"], "answer": "sharp claws", "hint": "Look in the first paragraph.", "skill": "RI.1.3"},
         {"prompt": "What might a squirrel bury?", "choices": ["a nut", "a rock", "a coat"], "answer": "a nut", "hint": "Look at the last sentence.", "skill": "RI.1.1"},
@@ -155,6 +157,7 @@
       ],
       "features": ["heading", "sequence", "multi-paragraph"],
       "paired_with": "G2-desert",
+      "caption": "Water moves through a repeating cycle.",
       "questions": [
         {"prompt": "What is the main topic?", "choices": ["Water movement", "Ship building", "Cloud sounds"], "answer": "Water movement", "hint": "Look for the repeated idea.", "skill": "RI.2.2"},
         {"prompt": "What happens when water vapor cools?", "choices": ["It forms clouds", "It becomes soil", "It freezes into a kite"], "answer": "It forms clouds", "hint": "Follow the middle sequence.", "skill": "RI.2.3"},
@@ -176,6 +179,7 @@
       ],
       "features": ["heading", "caption", "multi-paragraph"],
       "paired_with": "G2-water",
+      "caption": "A cactus has special features for a dry habitat.",
       "questions": [
         {"prompt": "How does a cactus save water?", "choices": ["Stems and roots", "Open flowers", "Blue roots"], "answer": "Stems and roots", "hint": "Combine the details.", "skill": "RI.2.2"},
         {"prompt": "Why does the cactus have wide roots?", "choices": ["Take in rain", "Hold clouds", "Float"], "answer": "Take in rain", "hint": "Look at the second paragraph.", "skill": "RI.2.3"},
@@ -196,6 +200,7 @@
       ],
       "features": ["heading", "caption", "body text", "multi-paragraph"],
       "paired_with": "G3-river-restoration",
+      "caption": "Beaver dams change a stream into a pond.",
       "questions": [
         {"prompt": "What is the central idea?", "choices": ["Beavers change land", "Beavers build", "Streams stay"], "answer": "Beavers change land", "hint": "Combine the dam and pond details.", "skill": "RI.3.2"},
         {"prompt": "How does a dam create a pond?", "choices": ["Slows the water", "Removes all water", "Melts the stream"], "answer": "Slows the water", "hint": "Look at the first sentence of paragraph two.", "skill": "RI.3.3"},
@@ -216,6 +221,7 @@
       ],
       "features": ["heading", "map", "caption", "multi-paragraph"],
       "paired_with": "G3-beavers",
+      "caption": "River restoration can slow erosion.",
       "questions": [
         {"prompt": "What problem began the project?", "choices": ["Soil washed away", "Fish built dams", "Map disappeared"], "answer": "Soil washed away", "hint": "Look at the first paragraph.", "skill": "RI.3.1"},
         {"prompt": "What change reduced erosion?", "choices": ["Bends and stones", "Removed all pools", "Removed all trees"], "answer": "Bends and stones", "hint": "Use the second paragraph.", "skill": "RI.3.3"},
@@ -259,6 +265,159 @@
         {"prompt": "What does \"winding\" help the reader picture?", "choices": ["A curving river", "A straight road", "A sleeping cloud"], "answer": "A curving river", "hint": "Use the river's movement.", "skill": "RL.3.4"},
         {"prompt": "What do the rhyming end words share?", "choices": ["The sound -ide", "The sound -oon", "The sound -ate"], "answer": "The sound -ide", "hint": "Compare wide and ride.", "skill": "RL.3.5"},
         {"prompt": "What feeling do the river lines create?", "choices": ["A peaceful journey", "A sudden storm", "A crowded room"], "answer": "A peaceful journey", "hint": "Notice stones, sky, and soft words.", "skill": "RL.3.4"}
+      ]
+    },
+    {
+      "id": "G1-1-garden",
+      "grade": "1",
+      "title": "Maya's Garden",
+      "kind": "literary",
+      "genre": "story",
+      "subject": "everyday life",
+      "paragraphs": ["Maya planted beans by the fence.", "They grew when she gave them water and sunshine."],
+      "features": ["title", "sequence"],
+      "paired_with": "",
+      "caption": "A garden grows with care.",
+      "questions": [
+        {"prompt": "What did Maya plant?", "choices": ["beans", "rocks", "pens"], "answer": "beans", "hint": "Find the first object.", "skill": "RL.1.1"},
+        {"prompt": "What helped the beans grow?", "choices": ["water and sunshine", "wind and shoes", "rocks and paint"], "answer": "water and sunshine", "hint": "Look at the final sentence.", "skill": "RL.1.3"},
+        {"prompt": "What happened first?", "choices": ["Maya planted", "The beans moved", "It snowed"], "answer": "Maya planted", "hint": "Retell from the beginning.", "skill": "RL.1.2"}
+      ]
+    },
+    {
+      "id": "G1-1-library",
+      "grade": "1",
+      "title": "At the Library",
+      "kind": "informational",
+      "genre": "informational",
+      "subject": "community",
+      "paragraphs": ["People visit a library to read and borrow books.", "A librarian helps visitors find a topic or story."],
+      "features": ["heading", "body text"],
+      "paired_with": "",
+      "caption": "Libraries share books and information.",
+      "questions": [
+        {"prompt": "Why do people visit?", "choices": ["To read and borrow", "To drive buses", "To grow corn"], "answer": "To read and borrow", "hint": "Look at the first sentence.", "skill": "RI.1.1"},
+        {"prompt": "Who helps find books?", "choices": ["A librarian", "A dentist", "A pilot"], "answer": "A librarian", "hint": "Look at the last sentence.", "skill": "RI.1.2"},
+        {"prompt": "What is the main topic?", "choices": ["library use", "train travel", "animal homes"], "answer": "library use", "hint": "Use both sentences.", "skill": "RI.1.2"}
+      ]
+    },
+    {
+      "id": "G1-1-weather",
+      "grade": "1",
+      "title": "Cloudy to Sunny",
+      "kind": "informational",
+      "genre": "informational",
+      "subject": "weather",
+      "paragraphs": ["Clouds can cover the sun.", "Wind moves clouds, and sunshine may return."],
+      "features": ["heading", "sequence"],
+      "paired_with": "",
+      "caption": "The sky can change during a day.",
+      "questions": [
+        {"prompt": "What can clouds do?", "choices": ["Cover the sun", "Make roads", "Feed plants"], "answer": "Cover the sun", "hint": "Look at the first sentence.", "skill": "RI.1.3"},
+        {"prompt": "What moves clouds?", "choices": ["Wind", "Fish", "Doors"], "answer": "Wind", "hint": "Look at the second sentence.", "skill": "RI.1.1"},
+        {"prompt": "What may return?", "choices": ["Sunshine", "Snow shoes", "A library"], "answer": "Sunshine", "hint": "Find the last idea.", "skill": "RI.1.2"}
+      ]
+    },
+    {
+      "id": "G2-moon",
+      "grade": "2",
+      "title": "Why the Moon Seems Bright",
+      "kind": "informational",
+      "genre": "informational",
+      "subject": "science",
+      "paragraphs": ["The Moon does not make its own light.", "Sunlight reflects from the Moon's surface toward Earth.", "As the Moon moves, we see different parts of its lit side."],
+      "features": ["heading", "caption", "multi-paragraph"],
+      "paired_with": "",
+      "caption": "Sunlight makes the Moon look bright.",
+      "questions": [
+        {"prompt": "What makes the Moon look bright?", "choices": ["Reflected sunlight", "Moon fire", "Streetlights"], "answer": "Reflected sunlight", "hint": "Look at paragraph two.", "skill": "RI.2.2"},
+        {"prompt": "Why do we see phases?", "choices": ["We see lit parts", "The Moon turns off", "Earth grows"], "answer": "We see lit parts", "hint": "Read the last sentence.", "skill": "RI.2.3"},
+        {"prompt": "What does reflect mean?", "choices": ["Send back light", "Hide in clouds", "Make heat"], "answer": "Send back light", "hint": "Use the sunlight clue.", "skill": "RI.2.4"}
+      ]
+    },
+    {
+      "id": "G2-migration",
+      "grade": "2",
+      "title": "Monarch Journey",
+      "kind": "informational",
+      "genre": "informational",
+      "subject": "science",
+      "paragraphs": ["Monarch butterflies migrate when seasons change.", "Some travel hundreds of miles to warmer places.", "They rest on milkweed before their journey continues."],
+      "features": ["heading", "map", "sequence"],
+      "paired_with": "",
+      "caption": "Migration is a seasonal trip.",
+      "questions": [
+        {"prompt": "Why do Monarchs migrate?", "choices": ["Seasons change", "They forget flowers", "They need clouds"], "answer": "Seasons change", "hint": "Look at the first sentence.", "skill": "RI.2.1"},
+        {"prompt": "How far can some travel?", "choices": ["Hundreds of miles", "One room", "One block"], "answer": "Hundreds of miles", "hint": "Find the travel detail.", "skill": "RI.2.3"},
+        {"prompt": "What does migrate mean?", "choices": ["Travel seasonally", "Sleep in soil", "Change color"], "answer": "Travel seasonally", "hint": "Use the warmer-place clue.", "skill": "RI.2.4"}
+      ]
+    },
+    {
+      "id": "G2-city",
+      "grade": "2",
+      "title": "A City Map",
+      "kind": "informational",
+      "genre": "informational",
+      "subject": "geography",
+      "paragraphs": ["A map uses symbols and a key to show places.", "A library symbol may stand near the park symbol.", "A compass rose helps readers find north, south, east, and west."],
+      "features": ["heading", "map", "key", "caption"],
+      "paired_with": "",
+      "caption": "Maps use features to share locations.",
+      "questions": [
+        {"prompt": "What explains map symbols?", "choices": ["A key", "A poem", "A clock"], "answer": "A key", "hint": "Look at the first paragraph.", "skill": "RI.2.5"},
+        {"prompt": "What helps find directions?", "choices": ["A compass rose", "A library", "A paragraph"], "answer": "A compass rose", "hint": "Look at the last detail.", "skill": "RI.2.5"},
+        {"prompt": "Where might a library symbol be?", "choices": ["Near a park", "Inside a moon", "Under a page"], "answer": "Near a park", "hint": "Use the second sentence.", "skill": "RI.2.1"}
+      ]
+    },
+    {
+      "id": "G3-community",
+      "grade": "3",
+      "title": "Who Helps a Town?",
+      "kind": "informational",
+      "genre": "informational",
+      "subject": "history",
+      "paragraphs": ["People in a community depend on one another.", "Builders maintain homes and roads. Food workers grow or prepare meals, and helpers keep public places safe.", "When needs change, local plans and new tools can change how jobs are done."],
+      "features": ["heading", "multi-paragraph", "caption"],
+      "paired_with": "",
+      "caption": "Many jobs support the same community.",
+      "questions": [
+        {"prompt": "What is the central idea?", "choices": ["Communities share work", "Everyone has one job", "Builders grow food"], "answer": "Communities share work", "hint": "Combine the examples.", "skill": "RI.3.2"},
+        {"prompt": "How do builders help?", "choices": ["Maintain homes and roads", "Prepare every meal", "Set school times"], "answer": "Maintain homes and roads", "hint": "Look at paragraph two.", "skill": "RI.3.3"},
+        {"prompt": "What can change work?", "choices": ["Changing needs and tools", "A picture alone", "Rain at night"], "answer": "Changing needs and tools", "hint": "Read the final paragraph.", "skill": "RI.3.1"}
+      ]
+    },
+    {
+      "id": "G3-earthquake",
+      "grade": "3",
+      "title": "Why Earthquakes Happen",
+      "kind": "informational",
+      "genre": "informational",
+      "subject": "science",
+      "paragraphs": ["Earth's surface is divided into slow-moving plates.", "When plates press or slide against each other, rocks may break or shift.", "The sudden movement sends waves through the ground, causing an earthquake."],
+      "features": ["heading", "diagram", "caption", "multi-paragraph"],
+      "paired_with": "",
+      "caption": "Plate movement can shift the ground.",
+      "questions": [
+        {"prompt": "What is Earth's surface divided into?", "choices": ["Slow-moving plates", "Moving lakes", "Small boats"], "answer": "Slow-moving plates", "hint": "Look at the first sentence.", "skill": "RI.3.1"},
+        {"prompt": "What sends waves through the ground?", "choices": ["Sudden plate movement", "A passing cloud", "A river bend"], "answer": "Sudden plate movement", "hint": "Read the final paragraph.", "skill": "RI.3.3"},
+        {"prompt": "What does shift mean here?", "choices": ["Move from a position", "Grow warmer", "Lose color"], "answer": "Move from a position", "hint": "Use the rocks and plates clue.", "skill": "RI.3.4"}
+      ]
+    },
+    {
+      "id": "G3-archives",
+      "grade": "3",
+      "title": "Reading a Photograph",
+      "kind": "informational",
+      "genre": "informational",
+      "subject": "history",
+      "paragraphs": ["A historical photograph can show clothing, buildings, or tools.", "The date and location add context. Researchers compare the photograph with letters or maps.", "The image is evidence, but it may not tell the whole story."],
+      "features": ["heading", "photograph", "caption", "multi-paragraph"],
+      "paired_with": "",
+      "caption": "An image is one kind of historical evidence.",
+      "questions": [
+        {"prompt": "What can a photograph show?", "choices": ["Clothing or buildings", "Future weather", "Every name"], "answer": "Clothing or buildings", "hint": "Look at paragraph one.", "skill": "RI.3.7"},
+        {"prompt": "What can add context?", "choices": ["Date and location", "A bright filter", "A favorite color"], "answer": "Date and location", "hint": "Read paragraph two.", "skill": "RI.3.8"},
+        {"prompt": "Why compare sources?", "choices": ["One image may miss details", "Every source agrees", "Pictures need no context"], "answer": "One image may miss details", "hint": "Use the final paragraph.", "skill": "RI.3.9"}
       ]
     },
     {

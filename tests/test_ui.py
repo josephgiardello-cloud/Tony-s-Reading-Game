@@ -521,7 +521,7 @@ class UISmokeTests(unittest.TestCase):
             with patch.object(ui, "text", wraps=ui.text) as text:
                 ui.render()
             lines = [call.args[0] for call in text.call_args_list]
-            self.assertIn("Story stars: 2 | Lessons complete: 0/63", lines)
+            self.assertIn("Story stars: 2 | Lessons complete: 0/64", lines)
             self.assertIn("Unaided C/I: 1/1", lines)
             self.assertIn("Aided C/I: 1/0", lines)
             self.assertIn("Weighted mastery / readiness", lines)

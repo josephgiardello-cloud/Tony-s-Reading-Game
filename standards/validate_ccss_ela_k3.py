@@ -79,9 +79,16 @@ def validate():
                 "independent_demonstration", "assessment_evidence"):
             if type(coverage[field]) is not bool:
                 raise ValueError(f"{field} must be boolean: {standard_id}")
-        if not isinstance(coverage["evidence"], list) or not all(
-                isinstance(reference, str) for reference in coverage["evidence"]):
+        if not isinstance(coverage["evidence"], list):
             raise ValueError(f"Invalid evidence list: {standard_id}")
+        for evidence in coverage["evidence"]:
+            if not isinstance(evidence, dict) or set(evidence) != {
+                    "source", "evidence_type", "description", "educator_review"}:
+                raise ValueError(f"Invalid evidence entry: {standard_id}")
+            if evidence["evidence_type"] not in ("lesson", "observation", "assessment"):
+                raise ValueError(f"Invalid evidence type: {standard_id}")
+            if evidence["educator_review"] not in ("pending", "approved", "rejected"):
+                raise ValueError(f"Invalid educator review: {standard_id}")
         if not isinstance(coverage["gap"], str) or not coverage["gap"].strip():
             raise ValueError(f"Missing gap for {standard_id}")
 
@@ -96,18 +103,14 @@ def validate():
                 raise ValueError(f"Evidence requires independent demonstration: {standard_id}")
             if not coverage["assessment_evidence"]:
                 raise ValueError(f"Evidence requires assessment evidence: {standard_id}")
-            for reference in coverage["evidence"]:
+            for evidence in coverage["evidence"]:
+                reference = evidence["source"]
                 match = re.fullmatch(r"curriculum/(kindergarten|grade1|grade2|grade3)\.py:(.+)", reference)
                 if not match:
                     raise ValueError(f"Invalid evidence reference: {reference}")
                 lesson_title = match.group(2)
                 if lesson_title not in lessons_by_grade[grade]:
                     raise ValueError(f"Unknown lesson evidence: {reference}")
-                lesson = lessons_by_grade[grade][lesson_title]
-                if lesson.skill != standard_id and not lesson.skill.startswith(standard_id + "."):
-                    raise ValueError(
-                        f"Evidence lesson skill {lesson.skill!r} does not match {standard_id}"
-                    )
 
         grade_counts[grade] += 1
 

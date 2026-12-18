@@ -384,23 +384,63 @@ manual_partial = {
     "RF.1.3f", "RF.1.3g", "RF.1.4a", "RF.1.4b",
 }
 
+# Explicit allowlist for evidence. A lesson ID alone is not sufficient.
+# Entries require direct lesson evidence and distinguish the kind of evidence
+# that is actually available.
+EXPLICIT_LESSON_EVIDENCE = {
+    "RF.K.1d": ("Kindergarten", "Letter names",
+                "direct instruction and choice-based independent letter-name assessment"),
+    "RL.K.1": ("Kindergarten", "Read short passages",
+                "guided and independent key-detail questions"),
+    "RL.K.2": ("Kindergarten", "Read short passages",
+                "guided sequencing and retelling prompts"),
+    "RL.K.3": ("Kindergarten", "Read short passages",
+                "character, setting, and event questions"),
+    "RI.K.1": ("Kindergarten", "Read short passages",
+                "guided and independent informational detail questions"),
+    "RI.K.2": ("Kindergarten", "Read short passages",
+                "main-topic and supporting-detail questions"),
+    "RL.1.1": ("1", "Story details and retelling",
+                "guided and independent story-detail questions"),
+    "RL.1.2": ("1", "Story details and retelling",
+                "direct retelling instruction and independent sequence questions"),
+    "RI.1.1": ("1", "Informational details",
+                "guided and independent informational detail questions"),
+    "RI.1.2": ("1", "Informational details",
+                "main-topic and supporting-detail questions"),
+    "RL.2.1": ("2", "Read for meaning",
+                "guided and independent passage-detail questions"),
+    "RL.2.2": ("2", "Informational texts",
+                "main-topic and detail questions"),
+    "RI.2.2": ("2", "Informational texts",
+                "main-topic, detail, and vocabulary-in-context questions"),
+    "RL.3.2": ("3", "Retell a story",
+                "direct retelling instruction and independent sequence questions"),
+    "RL.3.3": ("3", "Story clues",
+                "character and inference questions"),
+    "RI.3.2": ("3", "Informational texts",
+                "main-idea, detail, and vocabulary-in-context questions"),
+}
+
 standards = []
 for row in rows:
+    explicit = EXPLICIT_LESSON_EVIDENCE.get(row["id"])
     evidence = []
-    for lesson in lesson_matches[row["grade"]]:
-        skill = lesson["skill"]
-        if skill == row["id"] or skill.startswith(row["id"] + "."):
-            grade_filename = {
-                "K": "kindergarten",
-                "1": "grade1",
-                "2": "grade2",
-                "3": "grade3",
-            }[row["grade"]]
-            evidence.append(
-                f"curriculum/{grade_filename}.py:"
-                f"{lesson['title']}"
-            )
-    status = "partial" if evidence or row["id"] in manual_partial else "missing"
+    if explicit:
+        _, lesson_title, evidence_description = explicit
+        grade_filename = {
+            "K": "kindergarten",
+            "1": "grade1",
+            "2": "grade2",
+            "3": "grade3",
+        }[row["grade"]]
+        evidence.append({
+            "source": f"curriculum/{grade_filename}.py:{lesson_title}",
+            "evidence_type": "lesson",
+            "description": evidence_description,
+            "educator_review": "pending",
+        })
+    status = "partial" if evidence else "missing"
     direct = bool(evidence)
     guided = bool(evidence)
     independent = bool(evidence)

@@ -3,6 +3,26 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 
 
+PREREQUISITE_SKILLS = {
+    "RF.1.3b": ("RF.K.3a", "RF.K.2d"),
+    "RF.1.3c": ("RF.1.3b",),
+    "RF.2.3": ("RF.1.3b", "RF.1.3a"),
+    "RF.3.3": ("RF.2.3", "RF.1.3e"),
+    "RI.2.2": ("RI.1.2",),
+    "RI.3.2": ("RI.2.2",),
+    "RL.2.2": ("RL.1.2",),
+    "RL.3.2": ("RL.2.2",),
+}
+
+MISCONCEPTION_REMEDIATION = {
+    "main_idea": ("RI.1.2", "RI.2.2", "RI.3.2"),
+    "sequence": ("RL.1.2", "RL.2.2", "RL.3.2"),
+    "vocabulary": ("RI.2.4", "RI.3.4"),
+    "text_evidence": ("RF.3.4a", "RL.3.1"),
+    "theme_or_lesson": ("RL.2.2", "RL.3.2"),
+}
+
+
 @dataclass(frozen=True)
 class Evidence:
     skill: str
@@ -23,10 +43,20 @@ class FluencyObservation:
     expression: bool
     self_corrections: int
     timestamp: str
+    reading_time_seconds: int = 0
+    substitutions: int = 0
+    omissions: int = 0
+    insertions: int = 0
 
     @property
     def accuracy(self) -> float:
         return self.correct_words / self.words_read if self.words_read else 0.0
+
+    @property
+    def words_per_minute(self) -> float:
+        if not self.reading_time_seconds:
+            return 0.0
+        return self.correct_words * 60 / self.reading_time_seconds
 
 
 @dataclass
@@ -49,6 +79,22 @@ class SkillEvidence:
     @property
     def ready(self) -> bool:
         return self.correct + self.incorrect >= 3 and self.mastery >= 0.8
+
+
+def remediation_skills(profile: "LearnerProfile | None" = None,
+                      skill: str = "") -> tuple[str, ...]:
+    """Choose targeted remediation from documented prerequisite or misconception links."""
+    if profile is not None:
+        labels = sorted(profile.misconceptions,
+                        key=lambda label: (-profile.misconceptions[label], label))
+        if labels:
+            return tuple(dict.fromkeys(
+                target
+                for label in labels
+                for target in MISCONCEPTION_REMEDIATION.get(label, ())
+            ))
+    prerequisites = PREREQUISITE_SKILLS.get(skill)
+    return tuple(prerequisites) if prerequisites else ()
 
 
 def recommended_skill(skills: tuple[str, ...],
@@ -90,6 +136,7 @@ class LearnerProfile:
     retry_items: dict[str, set[str]] = field(default_factory=dict)
     active_lessons: dict[str, int] = field(default_factory=dict)
     fluency_observations: list[FluencyObservation] = field(default_factory=list)
+    misconceptions: dict[str, int] = field(default_factory=dict)
 
     def record(self, skill: str, correct: bool, aided: bool, activity: str = "practice") -> None:
         self.evidence.setdefault(skill, SkillEvidence()).record(correct, aided)
@@ -113,3 +160,8 @@ class LearnerProfile:
 
     def record_fluency(self, observation: FluencyObservation) -> None:
         self.fluency_observations.append(observation)
+
+    def record_misconception(self, label: str) -> None:
+        if not label.strip():
+            raise ValueError("Misconception label is required.")
+        self.misconceptions[label] = self.misconceptions.get(label, 0) + 1

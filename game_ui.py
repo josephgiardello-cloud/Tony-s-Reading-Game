@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 from curriculum import WORLDS
 from learning import FluencyObservation
 from phonics_engine import phonemes
+from curriculum.reading_collection import paired_text_for_passage, text_for_passage
 from placement import PlacementCheck
 from reading_adventure import lesson_progress, make_activity, recommended_lesson
 from storage import load_profile, save_profile
@@ -68,6 +69,14 @@ class ReadingUI:
         self.fluency_self_corrections = ""
         self.fluency_rereading = False
         self.fluency_expression = False
+        self.fluency_reading_time = ""
+        self.fluency_substitutions = ""
+        self.fluency_omissions = ""
+        self.fluency_insertions = ""
+        self.fluency_reading_time = ""
+        self.fluency_substitutions = ""
+        self.fluency_omissions = ""
+        self.fluency_insertions = ""
 
     def persist(self):
         try:
@@ -94,6 +103,30 @@ class ReadingUI:
         if line:
             self.text(line, x, y, font, color)
             y += font.get_linesize()
+        return y
+
+    def render_reading_passage(self, passage, x, y, width):
+        paired = paired_text_for_passage(passage)
+        if paired is not None:
+            first, second = paired
+            column_width = (width - 20) // 2
+            bottoms = []
+            for column_x, text in ((x, first), (x + column_width + 20, second)):
+                bottoms.append(self._render_reading_text(text, column_x, y, column_width))
+            return max(bottoms)
+        text = text_for_passage(passage)
+        if text is not None:
+            return self._render_reading_text(text, x, y, width)
+        return self.wrap(passage, x, y, width, self.small) + 8
+
+    def _render_reading_text(self, text, x, y, width):
+        y = self.wrap(text.title, x, y, width, self.small, BLUE) + 2
+        features = ", ".join(text.features)
+        if features:
+            y = self.wrap("Features: " + features, x, y, width, self.small) + 2
+        y = self.wrap(text.passage, x, y, width, self.small) + 4
+        if text.caption:
+            y = self.wrap("Caption: " + text.caption, x, y, width, self.small) + 4
         return y
 
     def button(self, label, rect, action, color=BLUE):
@@ -202,6 +235,10 @@ class ReadingUI:
             words_read = int(self.fluency_words_read)
             correct_words = int(self.fluency_correct_words)
             self_corrections = int(self.fluency_self_corrections or "0")
+            reading_time = int(self.fluency_reading_time or "0")
+            substitutions = int(self.fluency_substitutions or "0")
+            omissions = int(self.fluency_omissions or "0")
+            insertions = int(self.fluency_insertions or "0")
         except ValueError:
             self.notice = "Enter whole numbers for words read, correct words, and self-corrections."
             return
@@ -213,6 +250,9 @@ class ReadingUI:
             return
         if self_corrections < 0:
             self.notice = "Self-corrections cannot be negative."
+            return
+        if (reading_time < 0 or substitutions < 0 or omissions < 0 or insertions < 0):
+            self.notice = "Reading time and error counts cannot be negative."
             return
         passages = self.fluency_passages()
         if not passages:
@@ -230,6 +270,10 @@ class ReadingUI:
             self.fluency_expression,
             self_corrections,
             datetime.now(timezone.utc).isoformat(),
+            reading_time,
+            substitutions,
+            omissions,
+            insertions,
         )
         self.profile.record_fluency(observation)
         self.persist()
@@ -425,6 +469,14 @@ class ReadingUI:
         options = " ".join(
             f"Choice {i + 1}: {choice}."
             for i, choice in enumerate(a.display_choices))
+        passage_text = q.passage
+        paired = paired_text_for_passage(q.passage)
+        if paired is not None:
+            first, second = paired
+            passage_text = (
+                f"{first.title}. {first.passage} "
+                f"Paired text: {second.title}. {second.passage}"
+            )
         hint = " Hint: " + q.hint if self.show_hint else ""
         entry = ""
         if q.kind == "spelling":
@@ -433,13 +485,15 @@ class ReadingUI:
             entry = " Your sound boxes: " + (self.typed_answer or "empty") + "."
         elif q.kind == "rhyme":
             entry = " Your rhyme: " + (self.typed_answer or "empty") + "."
+        elif q.kind == "constructed":
+            entry = " Your answer: " + (self.typed_answer or "empty") + "."
         if a.unscored_review:
             prefix = "Easier practice. Same question, fewer choices. No star or evidence is recorded. "
         elif a.extra_question:
             prefix = "Extra practice. This question counts as help and earns no star. "
         else:
             prefix = ""
-        return f"{prefix}{q.passage} {q.prompt} {options}{hint}{entry}"
+        return f"{prefix}{passage_text} {q.prompt} {options}{hint}{entry}"
 
     def speaker(self):
         self.speak_text(self.screen_text())
@@ -622,6 +676,23 @@ class ReadingUI:
                 self.button(expression_label, (390, toggles_y, 300, 50),
                             lambda: setattr(self, "fluency_expression", not self.fluency_expression),
                             GREEN)
+                detail_y = toggles_y + 65
+                detail_fields = (
+                    ("reading_time", "Seconds", 60),
+                    ("substitutions", "Substitutions", 310),
+                    ("omissions", "Omissions", 560),
+                    ("insertions", "Insertions", 810),
+                )
+                for field_name, label, field_x in detail_fields:
+                    self.text(label, field_x, detail_y)
+                    pygame.draw.rect(self.screen, WHITE, (field_x, detail_y + 30, 220, 50),
+                                     border_radius=8)
+                    value = getattr(self, "fluency_" + field_name)
+                    self.text(value or "0", field_x + 15, detail_y + 42)
+                    self.button("", (field_x, detail_y + 30, 220, 50),
+                                lambda field_name=field_name:
+                                setattr(self, "fluency_field", field_name),
+                                BLUE)
                 self.button("Previous passage", (60, 580, 220, 50),
                             lambda: self.change_fluency_passage(-1))
                 self.button("Next passage", (300, 580, 220, 50),
@@ -709,9 +780,10 @@ class ReadingUI:
         if self.profile.fluency_observations:
             latest = self.profile.fluency_observations[-1]
             accuracy = int(latest.accuracy * 100)
+            wpm = f"{int(latest.words_per_minute)} WPM" if latest.words_per_minute else "timing not set"
             self.text(f"Latest oral reading: {accuracy}% accuracy | "
                       f"{latest.correct_words}/{latest.words_read} correct words | "
-                      f"{latest.self_corrections} self-corrections",
+                      f"{latest.self_corrections} self-corrections | {wpm}",
                       60, 210, self.small)
         self.text("Weighted mastery / readiness", 725, 245, self.small)
         items = sorted(self.profile.evidence.items())
@@ -811,12 +883,12 @@ class ReadingUI:
             self.text(label, 270, 205, self.small)
             y = 240
             if q.passage:
-                y = self.wrap(q.passage, 270, y, 755, self.small) + 8
+                y = self.render_reading_passage(q.passage, 270, y, 755) + 8
             y = self.wrap(q.prompt, 270, y, 755, self.font) + 10
             if self.show_hint:
                 y = self.wrap("Hint: " + q.hint, 270, y, 755, self.small) + 5
             if a.stage == "question":
-                if q.kind in ("spelling", "rhyme"):
+                if q.kind in ("spelling", "rhyme", "constructed"):
                     if q.kind == "spelling" and self.tile_mode:
                         for i, tile in enumerate(self.tile_choices):
                             rect = (270 + i * 55, 335, 48, 45)
@@ -836,7 +908,9 @@ class ReadingUI:
                                 self.screen.blit(image, image.get_rect(center=box.center))
                     else:
                         pygame.draw.rect(self.screen, (255, 242, 191), (270, 400, 320, 55), border_radius=8)
-                        placeholder = "Type a rhyming word" if q.kind == "rhyme" else "Type your word"
+                        placeholder = ("Type a rhyming word" if q.kind == "rhyme"
+                                       else "Type an answer" if q.kind == "constructed"
+                                       else "Type your word")
                         self.text(self.typed_answer or placeholder, 285, 412, self.font)
                     self.button("Check answer", (620, 400, 235, 55), self.submit_typed, GREEN)
                 elif q.kind == "segmenting":
@@ -875,7 +949,7 @@ class ReadingUI:
                     for i, choice in enumerate(a.display_choices):
                         self.button(f"{i + 1}. {choice}", (270 + i * 250, 410, 225, 58),
                                     lambda choice=choice: self.answer(choice))
-                hint_label = "Hint" if q.kind in ("spelling", "rhyme") else "Hint (H)"
+                hint_label = "Hint" if q.kind in ("spelling", "rhyme", "constructed") else "Hint (H)"
                 self.button(hint_label, (270, 535, 155, 52), self.hint, GREEN)
                 self.button("Speaker (F2)", (435, 535, 170, 52), self.speaker, GREEN)
                 if q.kind == "spelling":
@@ -946,7 +1020,7 @@ class ReadingUI:
                 if index < len(self.placement_check.choices):
                     self.answer_placement(self.placement_check.choices[index])
             elif self.page == "activity" and self.activity.stage == "question":
-                if self.activity.question.kind in ("spelling", "segmenting", "rhyme"):
+                if self.activity.question.kind in ("spelling", "segmenting", "rhyme", "constructed"):
                     if self.tile_mode and event.key == pygame.K_BACKSPACE:
                         self.undo_tile()
                     elif self.tile_mode:

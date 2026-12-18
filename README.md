@@ -28,7 +28,7 @@ question may also be offered. Your best score for each lesson is saved. In
 Academy, read the teaching card, answer up to two guided
 questions, then try independent questions when available. Lessons can be chosen
 in any order. Kindergarten has sixteen lessons, Grade 1 has sixteen, Grade 2 has
-fifteen, and Grade 3 has sixteen, including informational comprehension and
+fifteen, and Grade 3 has seventeen, including informational comprehension and
 story-retelling lessons in Grades 2–3. Use Next and Previous to browse lessons
 and skills.
 The K–1 scope now includes a complete uppercase/lowercase letter-name lesson,
@@ -55,7 +55,8 @@ The machine-readable K–3 CCSS ELA gap matrix is
 `py standards/build_ccss_ela_k3.py` and validate it with
 `py standards/validate_ccss_ela_k3.py`. The validator is also covered by
 `tests/test_standards.py`; it checks standard IDs, grade counts, strand fields,
-coverage booleans, and real lesson evidence references.
+coverage booleans, explicit evidence entries, educator-review status, and real
+lesson evidence references. Lesson IDs alone do not grant coverage.
 Set a local nickname and grade using the reader profile button on the home
 screen. The grade is informational; all worlds remain available.
 

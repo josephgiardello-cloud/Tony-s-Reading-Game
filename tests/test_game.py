@@ -9,7 +9,8 @@ from pathlib import Path
 
 from curriculum import WORLDS
 from datetime import datetime, timezone
-from learning import FluencyObservation, LearnerProfile, recommended_skill
+from learning import (FluencyObservation, LearnerProfile,
+                      recommended_skill, remediation_skills)
 from placement import PlacementCheck
 from phonics_engine import (SIGHT_WORDS, WORD_BANK, blend, check_rhyme, check_segmentation,
                             check_spelling, generate_word, phonemes,
@@ -17,7 +18,9 @@ from phonics_engine import (SIGHT_WORDS, WORD_BANK, blend, check_rhyme, check_se
 from reading_adventure import (Activity, lesson_items, lesson_progress, make_activity,
                                question_id, recommended_lesson)
 from storage import load_profile, save_profile
-from curriculum.reading_collection import TEXTS, texts_for_grade
+from curriculum.reading_collection import (
+    TEXTS, paired_text_for_passage, text_for_passage, texts_for_grade,
+)
 
 
 class PhonicsTests(unittest.TestCase):
@@ -376,9 +379,10 @@ class GameTests(unittest.TestCase):
             self.assertEqual(tuple(lesson.title for lesson in world.lessons[:len(titles)]), titles)
 
     def test_curriculum_question_integrity(self):
+        maximum_lessons = {"K": 16, "1": 16, "2": 15, "3": 17}
         for world in WORLDS:
             self.assertGreaterEqual(len(world.lessons), 10)
-            self.assertLessEqual(len(world.lessons), 16)
+            self.assertLessEqual(len(world.lessons), maximum_lessons[world.grade])
             for lesson in world.lessons:
                 self.assertGreaterEqual(len(lesson.questions), 5)
                 for question in lesson.questions:
@@ -398,6 +402,9 @@ class GameTests(unittest.TestCase):
                         self.assertFalse(question.choices)
                         self.assertTrue(question.tiles)
                         self.assertTrue(phonemes(question.answer))
+                    elif question.kind == "constructed":
+                        self.assertFalse(question.choices)
+                        self.assertTrue(question.answer)
                     else:
                         self.assertEqual(question.kind, "rhyme")
                         self.assertFalse(question.choices)
@@ -658,7 +665,7 @@ class GameTests(unittest.TestCase):
                 max(passages.count(passage) for passage in set(passages)), 2)
 
     def test_reading_collection_is_structured_and_varied_by_grade(self):
-        self.assertEqual(len(TEXTS), 14)
+        self.assertEqual(len(TEXTS), 23)
         for grade in ("K", "1", "2", "3"):
             texts = texts_for_grade(grade)
             self.assertGreaterEqual(len(texts), 3)
@@ -677,6 +684,19 @@ class GameTests(unittest.TestCase):
         self.assertGreaterEqual(len(pairs), 6)
         ids = {text.id for text in TEXTS}
         self.assertTrue(all(text.paired_with in ids for text in pairs))
+
+    def test_paired_texts_include_visible_titles_features_and_captions(self):
+        paired_texts = [text for text in TEXTS if text.paired_with]
+        self.assertGreaterEqual(len(paired_texts), 6)
+        for text in paired_texts:
+            pair = paired_text_for_passage(text.passage)
+            self.assertIsNotNone(pair)
+            first, second = pair
+            self.assertTrue(first.title)
+            self.assertTrue(second.title)
+            self.assertTrue(first.features)
+            self.assertTrue(second.features)
+            self.assertIsNotNone(text_for_passage(text.passage))
 
     def test_collection_passages_are_used_in_curriculum_lessons(self):
         lesson_titles = {
@@ -1096,7 +1116,7 @@ class GameTests(unittest.TestCase):
             save_profile(profile, path)
             self.assertEqual(load_profile(path), profile)
             saved = json.loads(path.read_text(encoding="utf-8"))
-            self.assertEqual(saved["version"], 5)
+            self.assertEqual(saved["version"], 6)
             for bad in (["bad-id"], [first, first], [42], first):
                 broken = dict(saved, completed_items={"K:1": bad})
                 path.write_text(json.dumps(broken), encoding="utf-8")
@@ -1110,6 +1130,17 @@ class GameTests(unittest.TestCase):
             path.write_text(json.dumps(broken), encoding="utf-8")
             with self.assertRaises(ValueError):
                 load_profile(path)
+
+    def test_misconception_remediation_uses_cross_context_targets(self):
+        profile = LearnerProfile()
+        profile.record_misconception("main_idea")
+        profile.record_misconception("main_idea")
+        profile.record_misconception("vocabulary")
+        targets = remediation_skills(profile)
+        self.assertIn("RI.1.2", targets)
+        self.assertIn("RI.2.4", targets)
+        self.assertEqual(remediation_skills(skill="RI.3.2"),
+                         ("RI.2.2",))
 
     def test_fluency_observation_is_saved_separately(self):
         observation = FluencyObservation(
@@ -1126,7 +1157,7 @@ class GameTests(unittest.TestCase):
             restored = load_profile(path)
             self.assertEqual(restored.fluency_observations, [observation])
             saved = json.loads(path.read_text(encoding="utf-8"))
-            self.assertEqual(saved["version"], 5)
+            self.assertEqual(saved["version"], 6)
 
     def test_fluency_observation_rejects_invalid_counts(self):
         with tempfile.TemporaryDirectory() as directory:

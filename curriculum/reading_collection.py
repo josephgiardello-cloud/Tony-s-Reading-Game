@@ -24,6 +24,7 @@ class ReadingText:
     paragraphs: tuple[str, ...]
     features: tuple[str, ...]
     paired_with: str
+    caption: str
     questions: tuple[ReadingQuestion, ...]
 
     @property
@@ -56,6 +57,7 @@ def _load_collection():
             paragraphs=tuple(item["paragraphs"]),
             features=tuple(item["features"]),
             paired_with=item["paired_with"],
+            caption=item.get("caption", ""),
             questions=questions,
         ))
     return tuple(texts)
@@ -77,3 +79,16 @@ def comprehension_question_tuples(text_id):
          (), text.passage)
         for question in text.questions
     )
+
+
+def text_for_passage(passage):
+    return next((text for text in TEXTS if text.passage == passage), None)
+
+
+def paired_text_for_passage(passage):
+    text = text_for_passage(passage)
+    if text is None or not text.paired_with:
+        return None
+    pair = next((candidate for candidate in TEXTS
+                 if candidate.id == text.paired_with), None)
+    return (text, pair) if pair is not None else None
