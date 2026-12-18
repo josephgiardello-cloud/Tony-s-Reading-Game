@@ -87,6 +87,51 @@ class PhonicsTests(unittest.TestCase):
         self.assertEqual(matched, ("the problem", "the change"))
         self.assertEqual(missing, ("the result",))
 
+    def test_curated_contradictions_disqualify_only_the_conflicting_criterion(self):
+        lesson = next(
+            lesson for world in WORLDS if world.grade == "3"
+            for lesson in world.lessons
+            if lesson.title == "Constructed reading responses"
+        )
+        conflicts = {
+            "Summarize Lin's problem and solution.": (
+                "The bridge did not sag.", "the problem"),
+            "Explain why the beaver dam changes the habitat.": (
+                "Dams do not slow water.", "what the water does"),
+            "Identify evidence that the river project worked.": (
+                "Erosion increased.", "slower erosion"),
+            "Explain how plate movement may cause an earthquake.": (
+                "The plates did not move.", "plate movement"),
+            "Summarize the photograph text.": (
+                "Researchers do not compare sources.", "source comparison"),
+            "Give one text detail that supports the central idea about beavers.": (
+                "Animals do not use ponds.", "the animal benefit"),
+            "Retell the river project in two sentences.": (
+                "Erosion increased.", "slower erosion"),
+        }
+        for question in lesson.questions:
+            if question.prompt == "Explain the theme of Lin's story.":
+                response = (
+                    "Practice helps. Lin tested a bridge. The revised bridge "
+                    "held the toy, but the toy fell off the bridge."
+                )
+                conflicting_label = "the result"
+            else:
+                conflicting_claim, conflicting_label = conflicts[question.prompt]
+                response = question.passage + " " + conflicting_claim
+            with self.subTest(prompt=question.prompt):
+                matched, missing = _constructed_response_results(
+                    response, question.answer)
+                self.assertIn(conflicting_label, missing)
+                self.assertTrue(all(
+                    label in matched
+                    for label in (
+                        group.partition("=")[0].strip()
+                        for group in question.answer.split(";")
+                        if group.partition("=")[0].strip() != conflicting_label
+                    )
+                ))
+
     def test_partial_constructed_response_identifies_missing_criteria(self):
         matched, missing = _constructed_response_results(
             "The middle sagged.",
