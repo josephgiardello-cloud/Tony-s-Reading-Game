@@ -16,7 +16,8 @@ from placement import PlacementCheck
 from phonics_engine import (SIGHT_WORDS, WORD_BANK, blend, check_rhyme, check_segmentation,
                             check_spelling, generate_word, phonemes,
                             possible_phonemes, rhyming_words, segment_graphemes)
-from reading_adventure import (Activity, lesson_items, lesson_progress, make_activity,
+from reading_adventure import (Activity, _constructed_response_matches,
+                               lesson_items, lesson_progress, make_activity,
                                question_id, recommended_lesson)
 from storage import load_profile, save_profile
 from curriculum.reading_collection import (
@@ -25,6 +26,19 @@ from curriculum.reading_collection import (
 
 
 class PhonicsTests(unittest.TestCase):
+    def test_constructed_response_matches_tokens_and_common_plural_forms(self):
+        self.assertTrue(_constructed_response_matches(
+            "Dams created ponds where an animal found food!", "dam|pond|animals"))
+        self.assertTrue(_constructed_response_matches(
+            "LIN's bridge sagged; she added TRIANGLES.", "lin|bridge|triangles"))
+
+    def test_constructed_response_does_not_match_keywords_inside_other_words(self):
+        self.assertFalse(_constructed_response_matches(
+            "The online bridge used triangles.", "lin|bridge|triangles"))
+        self.assertFalse(_constructed_response_matches(
+            "Dams created ponds.", "dam|pond|animals"))
+        self.assertFalse(_constructed_response_matches("Any response", "dam||pond"))
+
     def test_segmentation_and_reviewed_sounds(self):
         self.assertEqual(segment_graphemes("ship"), ["sh", "i", "p"])
         self.assertEqual(phonemes("ship"), ["sh", "short i", "p"])

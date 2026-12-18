@@ -136,6 +136,9 @@ groups. Hints give a strategy rather than displaying answer tiles.
 Some passage questions reuse the same short text; reread it aloud
 with a grown-up when available. Progress records answer accuracy, not spoken
 reading miscues or words per minute, and the game does not record speech.
+Grade 3 constructed-response feedback checks for listed key terms and simple
+singular/plural forms. It does not evaluate whether the response is factually
+correct or connects its ideas, so it is not a valid measure of comprehension.
 
 Progress includes correct and incorrect attempts, separately for aided and
 unaided work. Guided answers, hinted answers, tile use, read-aloud/focus speech

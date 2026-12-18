@@ -2,6 +2,7 @@
 from dataclasses import dataclass, field, replace
 from functools import lru_cache
 from hashlib import sha256
+import re
 import json
 from random import Random
 from curriculum import Lesson, Question, World, WORLDS
@@ -11,6 +12,24 @@ from phonics_engine import (WORD_BANK, check_rhyme, check_segmentation,
                             segment_graphemes)
 
 QUESTIONS_PER_ACTIVITY = 5
+
+
+def _constructed_response_matches(response: str, rubric: str) -> bool:
+    required_terms = [term.strip().casefold() for term in rubric.split("|")]
+    if not required_terms or any(not term for term in required_terms):
+        return False
+    response_terms = set(re.findall(r"[^\W_]+", response.casefold()))
+    for term in required_terms:
+        accepted = {term}
+        if term.endswith("ies"):
+            accepted.add(term[:-3] + "y")
+        elif term.endswith("s") and not term.endswith(("ss", "us", "is")):
+            accepted.add(term[:-1])
+        elif not term.endswith("s"):
+            accepted.add(term + "s")
+        if not response_terms.intersection(accepted):
+            return False
+    return True
 
 
 def question_id(question: Question, target: str = "") -> str:
@@ -276,9 +295,7 @@ class Activity:
         elif question.kind == "rhyme":
             correct, feedback = check_rhyme(answer, question.answer)
         elif question.kind == "constructed":
-            normalized = " ".join(answer.lower().strip().split())
-            required = [term.strip().lower() for term in question.answer.split("|")]
-            correct = bool(required) and all(term in normalized for term in required)
+            correct = _constructed_response_matches(answer, question.answer)
             feedback = ("Not quite. Include the key evidence or idea."
                         if not correct else "You used key evidence from the text.")
         else:
