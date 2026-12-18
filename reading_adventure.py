@@ -33,15 +33,19 @@ def _accepted_rubric_words(word: str) -> set[str]:
     return accepted
 
 
-def _response_has_phrase(response_terms: list[str], phrase: str) -> bool:
+def _response_has_phrase(
+        response_sentences: list[list[str]], phrase: str) -> bool:
     phrase_terms = _rubric_words(phrase)
-    if not phrase_terms or len(phrase_terms) > len(response_terms):
+    if not phrase_terms:
         return False
-    for start in range(len(response_terms) - len(phrase_terms) + 1):
-        window = response_terms[start:start + len(phrase_terms)]
-        if all(actual in _accepted_rubric_words(expected)
-               for actual, expected in zip(window, phrase_terms)):
-            return True
+    for response_terms in response_sentences:
+        if len(phrase_terms) > len(response_terms):
+            continue
+        for start in range(len(response_terms) - len(phrase_terms) + 1):
+            window = response_terms[start:start + len(phrase_terms)]
+            if all(actual in _accepted_rubric_words(expected)
+                   for actual, expected in zip(window, phrase_terms)):
+                return True
     return False
 
 
@@ -68,12 +72,15 @@ def _constructed_response_results(
         labels.add(label)
         criteria.append((label, phrases, exclusions))
 
-    response_terms = _rubric_words(response)
+    response_sentences = [
+        words for sentence in re.split(r"[.!?;]+", response)
+        if (words := _rubric_words(sentence))
+    ]
     matched = tuple(
         label for label, phrases, exclusions in criteria
-        if (not any(_response_has_phrase(response_terms, phrase)
+        if (not any(_response_has_phrase(response_sentences, phrase)
                     for phrase in exclusions)
-            and any(_response_has_phrase(response_terms, phrase)
+            and any(_response_has_phrase(response_sentences, phrase)
                     for phrase in phrases))
     )
     missing = tuple(label for label, _, _ in criteria if label not in matched)

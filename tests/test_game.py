@@ -67,6 +67,9 @@ class PhonicsTests(unittest.TestCase):
             "problem=middle sagged|bridge sagged;change=she added triangles|added triangles;result=bridge held the toy|held the toy"))
         self.assertFalse(_constructed_response_matches(
             "Dams slow water.", "cause=dams slow water;effect=ponds give animals shelter"))
+        self.assertFalse(_constructed_response_matches(
+            "The middle. Sagged under a toy.",
+            "problem=middle sagged"))
         with self.assertRaisesRegex(ValueError, "rubric criteria"):
             _constructed_response_matches("Any response", "key phrase|")
 
