@@ -551,7 +551,7 @@ class GameTests(unittest.TestCase):
             for world in WORLDS
         }
         targets = {
-            ("K", "Less-common letter sounds"): {"cent", "gem", "fly"},
+            ("K", "Letter names"): {"cent", "gem", "fly"},
             ("1", "Common vowel teams"): {"day", "team", "boat"},
             ("1", "Inflectional endings"): {"jumping", "helped"},
             ("3", "Spell multisyllabic words"): {
@@ -698,6 +698,35 @@ class GameTests(unittest.TestCase):
             self.assertEqual(lesson.skill, f"RF.{world.grade}.1")
             answers = {question.answer for question in lesson.questions}
             self.assertTrue(expected_answers[world.grade] <= answers)
+
+    def test_kindergarten_letter_names_cover_full_alphabet(self):
+        world = WORLDS[0]
+        lesson = next(lesson for lesson in world.lessons
+                      if lesson.title == "Letter names")
+        self.assertEqual(lesson.skill, "RF.K.1d")
+        content = " ".join(question.answer for question in lesson.questions)
+        for letter in "ABCDEFGHIJKLMNOPQRSTUVWXYZ":
+            self.assertIn(letter, content)
+            self.assertIn(letter.lower(), content)
+
+    def test_kindergarten_passages_add_literary_and_informational_content(self):
+        lesson = next(lesson for lesson in WORLDS[0].lessons
+                      if lesson.title == "Read short passages")
+        prompts = {question.prompt for question in lesson.questions}
+        self.assertIn("What happens first?", prompts)
+        self.assertIn("What does the passage teach?", prompts)
+        self.assertIn("What does a seed need to grow?", prompts)
+
+    def test_grade1_literature_and_informational_lessons(self):
+        world = WORLDS[1]
+        story = next(lesson for lesson in world.lessons
+                     if lesson.title == "Story details and retelling")
+        informational = next(lesson for lesson in world.lessons
+                             if lesson.title == "Informational details")
+        self.assertEqual(story.skill, "RL.1.2")
+        self.assertEqual(informational.skill, "RI.1.2")
+        self.assertTrue(all(question.passage for question in story.questions))
+        self.assertTrue(all(question.passage for question in informational.questions))
 
     def test_every_lesson_completes_in_both_modes(self):
         profile = LearnerProfile()

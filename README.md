@@ -31,6 +31,9 @@ in any order. Kindergarten has sixteen lessons, Grade 1 has sixteen, Grade 2 has
 fifteen, and Grade 3 has sixteen, including informational comprehension and
 story-retelling lessons in Grades 2–3. Use Next and Previous to browse lessons
 and skills.
+The K–1 scope now includes a complete uppercase/lowercase letter-name lesson,
+expanded Kindergarten story and informational passages, and Grade 1 story
+detail/retelling and informational main-topic/detail lessons.
 Set a local nickname and grade using the reader profile button on the home
 screen. The grade is informational; all worlds remain available.
 

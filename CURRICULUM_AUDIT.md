@@ -2,6 +2,9 @@
 
 Audit date: 2026-12-16
 
+For an item-by-item kindergarten and grade 1 ELA gap map, see
+[COMMON_CORE_K1_AUDIT.md](COMMON_CORE_K1_AUDIT.md).
+
 This is an inventory of the current in-repository lesson data, not a standards
 certification. The RF identifiers organize lessons; they do not establish that
 every part of a standard is taught or assessed. “Present” means there are
@@ -22,11 +25,11 @@ and segmentation templates remain in the generated-template column.
 
 | Grade | Lessons | Max items across one session per lesson | Candidate records | Choice candidates | Generated template | Typed spelling | Rhyme | Sound boxes |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| K | 16 | 80 | 133 | 97 | 1 | 24 | 3 | 8 |
+| K | 16 | 80 | 191 | 155 | 1 | 24 | 3 | 8 |
 | 1 | 16 | 80 | 134 | 92 | 1 | 33 | 0 | 8 |
 | 2 | 15 | 75 | 123 | 103 | 3 | 17 | 0 | 0 |
 | 3 | 16 | 80 | 144 | 124 | 3 | 17 | 0 | 0 |
-| **Total** | **63** | **315** | **534** | **416** | **8** | **91** | **3** | **16** |
+| **Total** | **63** | **315** | **592** | **474** | **8** | **91** | **3** | **16** |
 
 Generated templates are counted as one candidate record each, not as every
 possible target/distractor combination. Every lesson has at least eight fixed
@@ -52,8 +55,8 @@ than assigning them guessed pronunciations.
 | Encoding and spelling | Typed spelling is present in all grades, with sound-by-sound prompts, tile building, and reviewed-target feedback. Grade 3 has fixed spelling practice for selected vowel teams, r-controlled vowels, inflectional endings, and seven reviewed multisyllabic words; selected Grades 2–3 lessons also include generated reviewed-word dictation. | Not every taught pattern has systematic dictation, sorting, and spelling practice. The Grade 3 multisyllabic spelling bank has only seven distinct words; spelling error analysis is limited to the curated bank. |
 | High-frequency and irregular words | Each grade has a short grade-banded recognition set. Lessons explain that frequent words are not automatically irregular and prompt learners to notice unexpected spelling parts. | The lists are starter selections, not complete research-based lists. Decodable versus irregular word-part analysis is introductory, and cumulative mixed review is limited. |
 | Connected text and fluency | K–1 have short repeated passages; Grades 2–3 have short passage questions, including expression and rereading prompts. | Progress records question answers, not oral-reading miscues or words per minute. There is no speech recording, automated oral accuracy scoring, or timed fluency assessment. Text quantity, genres, and pattern control remain limited. |
-| Print concepts | K and Grade 1 have expanded lessons on directionality, word boundaries, letters-versus-words, and basic book/sentence features. | Coverage is introductory. More book/print features and a later-grade progression are still needed. |
-| Comprehension | Grade 2 includes informational main idea, detail/sequence, and vocabulary-in-context questions. Grade 3 adds story retelling, informational main idea, and vocabulary-in-context; earlier lessons include literal, inference, and text-evidence questions. | Passages are very short and practice is mostly multiple choice. The new comprehension lessons are small sets, not a broad or fully controlled literary/informational text sequence; vocabulary and retelling practice need expansion. |
+| Print concepts and letter names | K and Grade 1 have expanded lessons on directionality, word boundaries, letters-versus-words, and basic book/sentence features. K now also covers all 26 uppercase/lowercase letter names. | Coverage is still introductory. Alphabet sequencing, handwriting, book features, and adult-observed letter naming need expansion. |
+| Comprehension | Kindergarten and Grade 1 now include short character/setting/sequence passages and Grade 1 includes story retelling plus informational main-topic/detail passages. Grade 2 includes informational main idea, detail/sequence, and vocabulary-in-context questions. Grade 3 adds story retelling, informational main idea, and vocabulary-in-context. | Passages are very short and practice is mostly multiple choice. The comprehension sets are not a broad or fully controlled literary/informational text sequence; vocabulary and oral retelling need expansion. |
 | Instruction and adaptation | Academy presents a teaching card and guided then independent questions. A missed or skipped fixed multiple-choice item offers the same question with two choices and a hint, without new scoring evidence. A missed or skipped generated item offers an aided, skippable question with a different reviewed word. Each missed or skipped item remains due until correct on a first try in a later session. A four-item starting-point check suggests one sampled lesson per grade without recording mastery. | At most one extra practice item is offered per session. Fixed spelling, rhyme, and sound-box items do not trigger that immediate extra item. The starting-point check is not validated diagnostic placement, assesses only four selected items, and does not establish mastery of omitted skills. First-try completion is a coverage rule, not a validated measure of reading mastery. Guided teaching is brief and largely static. |
 | Assessment and reporting | Attempts, aided status, stars, skill-level weighted mastery, and a readiness indicator are saved and shown to the learner/parent. Choice positions are shuffled and their balance is regression-tested by grade. | The readiness rule is a practice heuristic, not validated assessment. RF labels are organizational tags rather than a verified standards map; oral-reading accuracy is not measured. |
 | Accessibility and delivery | Mouse, keyboard and touch input; interactive spelling tiles and selected K–3 sound boxes; and opt-in local platform-native text-to-speech are present. | Text-to-speech reads written prompts, not verified phoneme models. There is no native screen-reader accessibility tree or speech recording. |
