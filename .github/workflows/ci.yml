@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: windows-latest
+    env:
+      SDL_VIDEODRIVER: dummy
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Install dependencies
+        run: py -m pip install -r requirements.txt
+      - name: Rebuild standards artifact
+        run: py standards/build_ccss_ela_k3.py
+      - name: Verify standards artifact is reproducible
+        run: git diff --exit-code -- standards/ccss_ela_k3.json
+      - name: Validate standards artifact
+        run: py standards/validate_ccss_ela_k3.py
+      - name: Run tests
+        run: py -m unittest discover -s tests -p "test_*.py"

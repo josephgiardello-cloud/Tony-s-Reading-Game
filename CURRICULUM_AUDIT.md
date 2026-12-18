@@ -2,6 +2,10 @@
 
 Audit date: 2026-12-16
 
+The standards gap matrix has since been extended to a machine-readable K–3
+inventory in `standards/ccss_ela_k3.json`. Its 268 entries are rebuilt and
+validated by the standards generator, validator, tests, and CI workflow.
+
 For an item-by-item kindergarten and grade 1 ELA gap map, see
 [COMMON_CORE_K1_AUDIT.md](COMMON_CORE_K1_AUDIT.md).
 

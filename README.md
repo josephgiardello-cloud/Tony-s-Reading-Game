@@ -38,6 +38,15 @@ Adults can use **Record oral reading** on the home screen to enter words read,
 correct words, self-corrections, rereading, and expression for a selected
 grade-level connected passage. These observations are separate from automated
 question accuracy and stars and appear in Parent progress.
+
+## Standards map
+
+The machine-readable K–3 CCSS ELA gap matrix is
+`standards/ccss_ela_k3.json`. Rebuild it with
+`py standards/build_ccss_ela_k3.py` and validate it with
+`py standards/validate_ccss_ela_k3.py`. The validator is also covered by
+`tests/test_standards.py`; it checks standard IDs, grade counts, strand fields,
+coverage booleans, and real lesson evidence references.
 Set a local nickname and grade using the reader profile button on the home
 screen. The grade is informational; all worlds remain available.
 

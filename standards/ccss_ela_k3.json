@@ -1,0 +1,4114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "schema_version": "1.0",
+  "scope": "National Common Core English Language Arts, Kindergarten through Grade 3",
+  "source": "http://www.corestandards.org/ELA-Literacy/",
+  "description": "Machine-validated curriculum gap matrix. Descriptions are abbreviated planning summaries, not reproduced full standard text.",
+  "standards": [
+    {
+      "id": "RL.K.1",
+      "grade": "K",
+      "strand": "Reading Literature",
+      "description": "With prompting and support, ask and answer questions about key details in a text.",
+      "coverage": {
+        "status": "partial",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+      }
+    },
+    {
+      "id": "RL.K.2",
+      "grade": "K",
+      "strand": "Reading Literature",
+      "description": "With prompting and support, retell familiar stories, including key details.",
+      "coverage": {
+        "status": "partial",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+      }
+    },
+    {
+      "id": "RL.K.3",
+      "grade": "K",
+      "strand": "Reading Literature",
+      "description": "With prompting and support, identify characters, settings, and major events in a story.",
+      "coverage": {
+        "status": "partial",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+      }
+    },
+    {
+      "id": "RL.K.4",
+      "grade": "K",
+      "strand": "Reading Literature",
+      "description": "Ask and answer questions about unknown words in a text.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RL.K.5",
+      "grade": "K",
+      "strand": "Reading Literature",
+      "description": "Recognize common types of text, including stories and poems.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RL.K.6",
+      "grade": "K",
+      "strand": "Reading Literature",
+      "description": "With prompting and support, name the author and illustrator and define their roles.",
+      "coverage": {
+        "status": "partial",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+      }
+    },
+    {
+      "id": "RL.K.7",
+      "grade": "K",
+      "strand": "Reading Literature",
+      "description": "With prompting and support, describe the relationship between illustrations and the story.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RL.K.9",
+      "grade": "K",
+      "strand": "Reading Literature",
+      "description": "With prompting and support, compare and contrast adventures and experiences of characters.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RL.K.10",
+      "grade": "K",
+      "strand": "Reading Literature",
+      "description": "Actively engage in group reading of stories and poems with purpose and understanding.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RI.K.1",
+      "grade": "K",
+      "strand": "Reading Informational Text",
+      "description": "With prompting and support, ask and answer questions about key details in a text.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RI.K.2",
+      "grade": "K",
+      "strand": "Reading Informational Text",
+      "description": "With prompting and support, identify the main topic and retell key details.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RI.K.3",
+      "grade": "K",
+      "strand": "Reading Informational Text",
+      "description": "With prompting and support, describe connections between two individuals, events, ideas, or pieces of information.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RI.K.4",
+      "grade": "K",
+      "strand": "Reading Informational Text",
+      "description": "Ask and answer questions about unknown words in a text.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RI.K.5",
+      "grade": "K",
+      "strand": "Reading Informational Text",
+      "description": "Identify the front cover, back cover, and title page of a book.",
+      "coverage": {
+        "status": "partial",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+      }
+    },
+    {
+      "id": "RI.K.6",
+      "grade": "K",
+      "strand": "Reading Informational Text",
+      "description": "Name the author and illustrator and define their roles in presenting ideas.",
+      "coverage": {
+        "status": "partial",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+      }
+    },
+    {
+      "id": "RI.K.7",
+      "grade": "K",
+      "strand": "Reading Informational Text",
+      "description": "With prompting and support, describe the relationship between illustrations and text.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RI.K.8",
+      "grade": "K",
+      "strand": "Reading Informational Text",
+      "description": "With prompting and support, identify reasons an author gives to support points.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RI.K.9",
+      "grade": "K",
+      "strand": "Reading Informational Text",
+      "description": "Identify similarities and differences between two texts on the same topic.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RI.K.10",
+      "grade": "K",
+      "strand": "Reading Informational Text",
+      "description": "Actively engage in group reading of informational text with purpose and understanding.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RF.K.1a",
+      "grade": "K",
+      "strand": "Reading Foundational Skills",
+      "description": "Follow words from left to right, top to bottom, and page by page.",
+      "coverage": {
+        "status": "partial",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+      }
+    },
+    {
+      "id": "RF.K.1b",
+      "grade": "K",
+      "strand": "Reading Foundational Skills",
+      "description": "Recognize that spoken words are represented in written language by specific sequences of letters.",
+      "coverage": {
+        "status": "partial",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+      }
+    },
+    {
+      "id": "RF.K.1c",
+      "grade": "K",
+      "strand": "Reading Foundational Skills",
+      "description": "Understand that words are separated by spaces in print.",
+      "coverage": {
+        "status": "partial",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+      }
+    },
+    {
+      "id": "RF.K.1d",
+      "grade": "K",
+      "strand": "Reading Foundational Skills",
+      "description": "Recognize and name all upper- and lowercase letters of the alphabet.",
+      "coverage": {
+        "status": "partial",
+        "direct_instruction": true,
+        "guided_practice": true,
+        "independent_demonstration": true,
+        "assessment_evidence": true,
+        "evidence": [
+          "curriculum/kindergarten.py:Letter names"
+        ],
+        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+      }
+    },
+    {
+      "id": "RF.K.2a",
+      "grade": "K",
+      "strand": "Reading Foundational Skills",
+      "description": "Recognize and produce rhyming words.",
+      "coverage": {
+        "status": "partial",
+        "direct_instruction": true,
+        "guided_practice": true,
+        "independent_demonstration": true,
+        "assessment_evidence": true,
+        "evidence": [
+          "curriculum/kindergarten.py:Rhyming pairs"
+        ],
+        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+      }
+    },
+    {
+      "id": "RF.K.2b",
+      "grade": "K",
+      "strand": "Reading Foundational Skills",
+      "description": "Count, pronounce, blend, and segment syllables in spoken words.",
+      "coverage": {
+        "status": "partial",
+        "direct_instruction": true,
+        "guided_practice": true,
+        "independent_demonstration": true,
+        "assessment_evidence": true,
+        "evidence": [
+          "curriculum/kindergarten.py:Clap word beats"
+        ],
+        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+      }
+    },
+    {
+      "id": "RF.K.2c",
+      "grade": "K",
+      "strand": "Reading Foundational Skills",
+      "description": "Blend and segment onsets and rimes of single-syllable spoken words.",
+      "coverage": {
+        "status": "partial",
+        "direct_instruction": true,
+        "guided_practice": true,
+        "independent_demonstration": true,
+        "assessment_evidence": true,
+        "evidence": [
+          "curriculum/kindergarten.py:Start and ending"
+        ],
+        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+      }
+    },
+    {
+      "id": "RF.K.2d",
+      "grade": "K",
+      "strand": "Reading Foundational Skills",
+      "description": "Isolate and pronounce beginning, medial vowel, and final phonemes in CVC words.",
+      "coverage": {
+        "status": "partial",
+        "direct_instruction": true,
+        "guided_practice": true,
+        "independent_demonstration": true,
+        "assessment_evidence": true,
+        "evidence": [
+          "curriculum/kindergarten.py:Blend and spell",
+          "curriculum/kindergarten.py:First and last sounds",
+          "curriculum/kindergarten.py:Type short words",
+          "curriculum/kindergarten.py:Hear the middle vowel",
+          "curriculum/kindergarten.py:Build new CVC words",
+          "curriculum/kindergarten.py:Sound boxes"
+        ],
+        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+      }
+    },
+    {
+      "id": "RF.K.2e",
+      "grade": "K",
+      "strand": "Reading Foundational Skills",
+      "description": "Add or substitute individual sounds to make new spoken words.",
+      "coverage": {
+        "status": "partial",
+        "direct_instruction": true,
+        "guided_practice": true,
+        "independent_demonstration": true,
+        "assessment_evidence": true,
+        "evidence": [
+          "curriculum/kindergarten.py:Change the sounds"
+        ],
+        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+      }
+    },
+    {
+      "id": "RF.K.3a",
+      "grade": "K",
+      "strand": "Reading Foundational Skills",
+      "description": "Demonstrate basic knowledge of letter-sound correspondences.",
+      "coverage": {
+        "status": "partial",
+        "direct_instruction": true,
+        "guided_practice": true,
+        "independent_demonstration": true,
+        "assessment_evidence": true,
+        "evidence": [
+          "curriculum/kindergarten.py:Letter sounds"
+        ],
+        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+      }
+    },
+    {
+      "id": "RF.K.3b",
+      "grade": "K",
+      "strand": "Reading Foundational Skills",
+      "description": "Associate long and short vowel sounds with common spellings.",
+      "coverage": {
+        "status": "partial",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+      }
+    },
+    {
+      "id": "RF.K.3c",
+      "grade": "K",
+      "strand": "Reading Foundational Skills",
+      "description": "Read common high-frequency words by sight.",
+      "coverage": {
+        "status": "partial",
+        "direct_instruction": true,
+        "guided_practice": true,
+        "independent_demonstration": true,
+        "assessment_evidence": true,
+        "evidence": [
+          "curriculum/kindergarten.py:Kindergarten high-frequency words"
+        ],
+        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+      }
+    },
+    {
+      "id": "RF.K.3d",
+      "grade": "K",
+      "strand": "Reading Foundational Skills",
+      "description": "Distinguish between similarly spelled words by identifying sounds of the letters.",
+      "coverage": {
+        "status": "partial",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+      }
+    },
+    {
+      "id": "RF.K.4",
+      "grade": "K",
+      "strand": "Reading Foundational Skills",
+      "description": "Read emergent-reader text with purpose and understanding.",
+      "coverage": {
+        "status": "partial",
+        "direct_instruction": true,
+        "guided_practice": true,
+        "independent_demonstration": true,
+        "assessment_evidence": true,
+        "evidence": [
+          "curriculum/kindergarten.py:Read short passages"
+        ],
+        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+      }
+    },
+    {
+      "id": "W.K.1",
+      "grade": "K",
+      "strand": "Writing",
+      "description": "Use drawing, dictating, and writing to compose opinion pieces.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "W.K.2",
+      "grade": "K",
+      "strand": "Writing",
+      "description": "Use drawing, dictating, and writing to compose informative/explanatory texts.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "W.K.3",
+      "grade": "K",
+      "strand": "Writing",
+      "description": "Use drawing, dictating, and writing to narrate an event or events.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "W.K.5",
+      "grade": "K",
+      "strand": "Writing",
+      "description": "Add details to strengthen writing with support from adults and peers.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "W.K.6",
+      "grade": "K",
+      "strand": "Writing",
+      "description": "With support, explore digital tools and publish writing.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "W.K.7",
+      "grade": "K",
+      "strand": "Writing",
+      "description": "Participate in shared research and writing projects.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "W.K.8",
+      "grade": "K",
+      "strand": "Writing",
+      "description": "Recall information and answer questions using experiences or provided sources.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "SL.K.1a",
+      "grade": "K",
+      "strand": "Speaking and Listening",
+      "description": "Follow agreed-upon rules for discussions.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "SL.K.1b",
+      "grade": "K",
+      "strand": "Speaking and Listening",
+      "description": "Continue a conversation through multiple exchanges.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "SL.K.2",
+      "grade": "K",
+      "strand": "Speaking and Listening",
+      "description": "Confirm understanding of text or information presented orally or through media.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "SL.K.3",
+      "grade": "K",
+      "strand": "Speaking and Listening",
+      "description": "Ask and answer questions to seek help or information.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "SL.K.4",
+      "grade": "K",
+      "strand": "Speaking and Listening",
+      "description": "Describe familiar people, places, things, and events with details.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "SL.K.5",
+      "grade": "K",
+      "strand": "Speaking and Listening",
+      "description": "Add drawing or other visual display to descriptions.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "SL.K.6",
+      "grade": "K",
+      "strand": "Speaking and Listening",
+      "description": "Speak audibly and express thoughts, feelings, and ideas clearly.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.K.1a",
+      "grade": "K",
+      "strand": "Language",
+      "description": "Print many upper- and lowercase letters.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.K.1b",
+      "grade": "K",
+      "strand": "Language",
+      "description": "Use frequently occurring nouns and verbs.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.K.1c",
+      "grade": "K",
+      "strand": "Language",
+      "description": "Form regular plural nouns orally.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.K.1d",
+      "grade": "K",
+      "strand": "Language",
+      "description": "Understand and use question words.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.K.1e",
+      "grade": "K",
+      "strand": "Language",
+      "description": "Use frequently occurring prepositions.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.K.1f",
+      "grade": "K",
+      "strand": "Language",
+      "description": "Produce and expand complete sentences in shared language activities.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.K.2a",
+      "grade": "K",
+      "strand": "Language",
+      "description": "Capitalize the first word in a sentence and the pronoun I.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.K.2b",
+      "grade": "K",
+      "strand": "Language",
+      "description": "Recognize and name end punctuation.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.K.2c",
+      "grade": "K",
+      "strand": "Language",
+      "description": "Write a letter or letters for most consonant and short-vowel sounds.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.K.2d",
+      "grade": "K",
+      "strand": "Language",
+      "description": "Spell simple words phonetically based on phoneme awareness.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.K.4a",
+      "grade": "K",
+      "strand": "Language",
+      "description": "Identify multiple meanings of frequently occurring words.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.K.4b",
+      "grade": "K",
+      "strand": "Language",
+      "description": "Use frequently occurring inflections and affixes as clues to word meaning.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.K.5a",
+      "grade": "K",
+      "strand": "Language",
+      "description": "Sort common objects into categories.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.K.5b",
+      "grade": "K",
+      "strand": "Language",
+      "description": "Define common words by category and one or more key attributes.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.K.5c",
+      "grade": "K",
+      "strand": "Language",
+      "description": "Identify real-life connections between words and uses.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.K.5d",
+      "grade": "K",
+      "strand": "Language",
+      "description": "Distinguish shades of meaning among verbs and adjectives.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.K.6",
+      "grade": "K",
+      "strand": "Language",
+      "description": "Use newly acquired words and phrases in conversation and responses.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RL.1.1",
+      "grade": "1",
+      "strand": "Reading Literature",
+      "description": "Ask and answer questions about key details in a text.",
+      "coverage": {
+        "status": "partial",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+      }
+    },
+    {
+      "id": "RL.1.2",
+      "grade": "1",
+      "strand": "Reading Literature",
+      "description": "Retell stories, including key details, and demonstrate understanding of the central message or lesson.",
+      "coverage": {
+        "status": "partial",
+        "direct_instruction": true,
+        "guided_practice": true,
+        "independent_demonstration": true,
+        "assessment_evidence": true,
+        "evidence": [
+          "curriculum/grade1.py:Story details and retelling"
+        ],
+        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+      }
+    },
+    {
+      "id": "RL.1.3",
+      "grade": "1",
+      "strand": "Reading Literature",
+      "description": "Describe characters, settings, and major events using key details.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RL.1.4",
+      "grade": "1",
+      "strand": "Reading Literature",
+      "description": "Identify words or phrases that suggest feelings or appeal to the senses.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RL.1.5",
+      "grade": "1",
+      "strand": "Reading Literature",
+      "description": "Explain major differences between books that tell stories and books that give information.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RL.1.6",
+      "grade": "1",
+      "strand": "Reading Literature",
+      "description": "Identify who is telling the story at various points.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RL.1.7",
+      "grade": "1",
+      "strand": "Reading Literature",
+      "description": "Use illustrations and details to describe characters, settings, or events.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RL.1.9",
+      "grade": "1",
+      "strand": "Reading Literature",
+      "description": "Compare and contrast adventures and experiences of characters in stories.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RL.1.10",
+      "grade": "1",
+      "strand": "Reading Literature",
+      "description": "Read and comprehend grade-appropriate prose and poetry.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RI.1.1",
+      "grade": "1",
+      "strand": "Reading Informational Text",
+      "description": "Ask and answer questions about key details in informational text.",
+      "coverage": {
+        "status": "partial",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+      }
+    },
+    {
+      "id": "RI.1.2",
+      "grade": "1",
+      "strand": "Reading Informational Text",
+      "description": "Identify the main topic and retell key details.",
+      "coverage": {
+        "status": "partial",
+        "direct_instruction": true,
+        "guided_practice": true,
+        "independent_demonstration": true,
+        "assessment_evidence": true,
+        "evidence": [
+          "curriculum/grade1.py:Informational details"
+        ],
+        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+      }
+    },
+    {
+      "id": "RI.1.3",
+      "grade": "1",
+      "strand": "Reading Informational Text",
+      "description": "Describe connections between two individuals, events, ideas, or pieces of information.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RI.1.4",
+      "grade": "1",
+      "strand": "Reading Informational Text",
+      "description": "Ask and answer questions to determine or clarify unknown words and phrases.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RI.1.5",
+      "grade": "1",
+      "strand": "Reading Informational Text",
+      "description": "Use text features to locate facts or information.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RI.1.6",
+      "grade": "1",
+      "strand": "Reading Informational Text",
+      "description": "Distinguish between information provided by pictures and information provided by words.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RI.1.7",
+      "grade": "1",
+      "strand": "Reading Informational Text",
+      "description": "Use illustrations and details to describe key ideas.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RI.1.8",
+      "grade": "1",
+      "strand": "Reading Informational Text",
+      "description": "Identify reasons an author gives to support points.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RI.1.9",
+      "grade": "1",
+      "strand": "Reading Informational Text",
+      "description": "Identify basic similarities and differences between two texts on the same topic.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RI.1.10",
+      "grade": "1",
+      "strand": "Reading Informational Text",
+      "description": "Read and comprehend grade-appropriate informational text.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RF.1.1a",
+      "grade": "1",
+      "strand": "Reading Foundational Skills",
+      "description": "Recognize the distinguishing features of a sentence.",
+      "coverage": {
+        "status": "partial",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+      }
+    },
+    {
+      "id": "RF.1.2a",
+      "grade": "1",
+      "strand": "Reading Foundational Skills",
+      "description": "Distinguish long from short vowel sounds in one-syllable spoken words.",
+      "coverage": {
+        "status": "partial",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+      }
+    },
+    {
+      "id": "RF.1.2b",
+      "grade": "1",
+      "strand": "Reading Foundational Skills",
+      "description": "Orally produce one-syllable words by blending sounds.",
+      "coverage": {
+        "status": "partial",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+      }
+    },
+    {
+      "id": "RF.1.2c",
+      "grade": "1",
+      "strand": "Reading Foundational Skills",
+      "description": "Isolate and pronounce initial, medial vowel, and final phonemes.",
+      "coverage": {
+        "status": "partial",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+      }
+    },
+    {
+      "id": "RF.1.2d",
+      "grade": "1",
+      "strand": "Reading Foundational Skills",
+      "description": "Segment spoken one-syllable words into complete phoneme sequences.",
+      "coverage": {
+        "status": "partial",
+        "direct_instruction": true,
+        "guided_practice": true,
+        "independent_demonstration": true,
+        "assessment_evidence": true,
+        "evidence": [
+          "curriculum/grade1.py:Segment spoken sounds",
+          "curriculum/grade1.py:Add, remove, change sounds"
+        ],
+        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+      }
+    },
+    {
+      "id": "RF.1.3a",
+      "grade": "1",
+      "strand": "Reading Foundational Skills",
+      "description": "Know spelling-sound correspondences for common consonant digraphs.",
+      "coverage": {
+        "status": "partial",
+        "direct_instruction": true,
+        "guided_practice": true,
+        "independent_demonstration": true,
+        "assessment_evidence": true,
+        "evidence": [
+          "curriculum/grade1.py:Digraph sounds",
+          "curriculum/grade1.py:Read digraph words"
+        ],
+        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+      }
+    },
+    {
+      "id": "RF.1.3b",
+      "grade": "1",
+      "strand": "Reading Foundational Skills",
+      "description": "Decode regularly spelled one-syllable words.",
+      "coverage": {
+        "status": "partial",
+        "direct_instruction": true,
+        "guided_practice": true,
+        "independent_demonstration": true,
+        "assessment_evidence": true,
+        "evidence": [
+          "curriculum/grade1.py:Consonant blends",
+          "curriculum/grade1.py:Type the sounds",
+          "curriculum/grade1.py:Type short vowels",
+          "curriculum/grade1.py:Read beginning blends"
+        ],
+        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+      }
+    },
+    {
+      "id": "RF.1.3c",
+      "grade": "1",
+      "strand": "Reading Foundational Skills",
+      "description": "Know final-e and common vowel-team conventions.",
+      "coverage": {
+        "status": "partial",
+        "direct_instruction": true,
+        "guided_practice": true,
+        "independent_demonstration": true,
+        "assessment_evidence": true,
+        "evidence": [
+          "curriculum/grade1.py:Silent e",
+          "curriculum/grade1.py:Common vowel teams"
+        ],
+        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+      }
+    },
+    {
+      "id": "RF.1.3d",
+      "grade": "1",
+      "strand": "Reading Foundational Skills",
+      "description": "Use knowledge that every syllable must have a vowel sound.",
+      "coverage": {
+        "status": "partial",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+      }
+    },
+    {
+      "id": "RF.1.3e",
+      "grade": "1",
+      "strand": "Reading Foundational Skills",
+      "description": "Decode two-syllable words following basic patterns.",
+      "coverage": {
+        "status": "partial",
+        "direct_instruction": true,
+        "guided_practice": true,
+        "independent_demonstration": true,
+        "assessment_evidence": true,
+        "evidence": [
+          "curriculum/grade1.py:Two-syllable words"
+        ],
+        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+      }
+    },
+    {
+      "id": "RF.1.3f",
+      "grade": "1",
+      "strand": "Reading Foundational Skills",
+      "description": "Read inflectional endings.",
+      "coverage": {
+        "status": "partial",
+        "direct_instruction": true,
+        "guided_practice": true,
+        "independent_demonstration": true,
+        "assessment_evidence": true,
+        "evidence": [
+          "curriculum/grade1.py:Inflectional endings"
+        ],
+        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+      }
+    },
+    {
+      "id": "RF.1.3g",
+      "grade": "1",
+      "strand": "Reading Foundational Skills",
+      "description": "Recognize and read grade-appropriate irregularly spelled words.",
+      "coverage": {
+        "status": "partial",
+        "direct_instruction": true,
+        "guided_practice": true,
+        "independent_demonstration": true,
+        "assessment_evidence": true,
+        "evidence": [
+          "curriculum/grade1.py:Sight words"
+        ],
+        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+      }
+    },
+    {
+      "id": "RF.1.4a",
+      "grade": "1",
+      "strand": "Reading Foundational Skills",
+      "description": "Read with purpose and understanding.",
+      "coverage": {
+        "status": "partial",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+      }
+    },
+    {
+      "id": "RF.1.4b",
+      "grade": "1",
+      "strand": "Reading Foundational Skills",
+      "description": "Read orally with accuracy, appropriate rate, and expression on successive readings.",
+      "coverage": {
+        "status": "partial",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+      }
+    },
+    {
+      "id": "RF.1.4c",
+      "grade": "1",
+      "strand": "Reading Foundational Skills",
+      "description": "Use context to confirm or self-correct word recognition and reread as necessary.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "W.1.1",
+      "grade": "1",
+      "strand": "Writing",
+      "description": "Write opinion pieces that introduce a topic or book and supply a reason for the opinion.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "W.1.2",
+      "grade": "1",
+      "strand": "Writing",
+      "description": "Write informative/explanatory texts that name a topic and supply facts.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "W.1.3",
+      "grade": "1",
+      "strand": "Writing",
+      "description": "Write narratives with two or more ordered events and details.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "W.1.5",
+      "grade": "1",
+      "strand": "Writing",
+      "description": "With support, revise writing to strengthen focus and details.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "W.1.6",
+      "grade": "1",
+      "strand": "Writing",
+      "description": "Use digital tools to produce and publish writing with support.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "W.1.7",
+      "grade": "1",
+      "strand": "Writing",
+      "description": "Participate in shared research and writing projects.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "W.1.8",
+      "grade": "1",
+      "strand": "Writing",
+      "description": "Recall information and gather information from provided sources.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "SL.1.1a",
+      "grade": "1",
+      "strand": "Speaking and Listening",
+      "description": "Follow agreed-upon rules for discussions.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "SL.1.1b",
+      "grade": "1",
+      "strand": "Speaking and Listening",
+      "description": "Build on others' talk and respond to comments.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "SL.1.1c",
+      "grade": "1",
+      "strand": "Speaking and Listening",
+      "description": "Ask questions to clarify information in discussions.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "SL.1.2",
+      "grade": "1",
+      "strand": "Speaking and Listening",
+      "description": "Ask and answer questions about key details in read-alouds or media.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "SL.1.3",
+      "grade": "1",
+      "strand": "Speaking and Listening",
+      "description": "Ask and answer questions about a speaker's information.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "SL.1.4",
+      "grade": "1",
+      "strand": "Speaking and Listening",
+      "description": "Describe people, places, things, and events with details and feelings.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "SL.1.5",
+      "grade": "1",
+      "strand": "Speaking and Listening",
+      "description": "Add drawings or visual displays to clarify ideas.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "SL.1.6",
+      "grade": "1",
+      "strand": "Speaking and Listening",
+      "description": "Produce complete sentences appropriate to task and situation.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.1.1a",
+      "grade": "1",
+      "strand": "Language",
+      "description": "Print all upper- and lowercase letters.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.1.1b",
+      "grade": "1",
+      "strand": "Language",
+      "description": "Use common, proper, and possessive nouns.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.1.1c",
+      "grade": "1",
+      "strand": "Language",
+      "description": "Use singular and plural nouns with matching verbs.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.1.1d",
+      "grade": "1",
+      "strand": "Language",
+      "description": "Use personal, possessive, and indefinite pronouns.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.1.1e",
+      "grade": "1",
+      "strand": "Language",
+      "description": "Use verbs to convey past, present, and future.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.1.1f",
+      "grade": "1",
+      "strand": "Language",
+      "description": "Use frequently occurring adjectives.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.1.1g",
+      "grade": "1",
+      "strand": "Language",
+      "description": "Use conjunctions.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.1.1h",
+      "grade": "1",
+      "strand": "Language",
+      "description": "Use articles and determiners.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.1.1i",
+      "grade": "1",
+      "strand": "Language",
+      "description": "Use frequently occurring prepositions.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.1.1j",
+      "grade": "1",
+      "strand": "Language",
+      "description": "Produce simple and compound declarative, interrogative, imperative, and exclamatory sentences.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.1.2a",
+      "grade": "1",
+      "strand": "Language",
+      "description": "Capitalize dates and names of people.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.1.2b",
+      "grade": "1",
+      "strand": "Language",
+      "description": "Use end punctuation for sentences.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.1.2c",
+      "grade": "1",
+      "strand": "Language",
+      "description": "Use commas in dates and lists.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.1.2d",
+      "grade": "1",
+      "strand": "Language",
+      "description": "Use conventional spelling for common words and patterns.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.1.2e",
+      "grade": "1",
+      "strand": "Language",
+      "description": "Spell unknown words phonetically.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.1.4a",
+      "grade": "1",
+      "strand": "Language",
+      "description": "Use sentence-level context to determine word meaning.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.1.4b",
+      "grade": "1",
+      "strand": "Language",
+      "description": "Use frequently occurring affixes as clues to word meaning.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.1.4c",
+      "grade": "1",
+      "strand": "Language",
+      "description": "Identify frequently occurring root words and their inflections.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.1.5a",
+      "grade": "1",
+      "strand": "Language",
+      "description": "Sort words into categories.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.1.5b",
+      "grade": "1",
+      "strand": "Language",
+      "description": "Define words by category and attributes.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.1.5c",
+      "grade": "1",
+      "strand": "Language",
+      "description": "Identify real-life connections between words and uses.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.1.5d",
+      "grade": "1",
+      "strand": "Language",
+      "description": "Distinguish shades of meaning among verbs and adjectives.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.1.6",
+      "grade": "1",
+      "strand": "Language",
+      "description": "Use learned words and phrases in speech and writing.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RL.2.1",
+      "grade": "2",
+      "strand": "Reading Literature",
+      "description": "Ask and answer who, what, where, when, why, and how questions.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RL.2.2",
+      "grade": "2",
+      "strand": "Reading Literature",
+      "description": "Recount stories and determine their central message, lesson, or moral.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RL.2.3",
+      "grade": "2",
+      "strand": "Reading Literature",
+      "description": "Describe how characters respond to major events and challenges.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RL.2.4",
+      "grade": "2",
+      "strand": "Reading Literature",
+      "description": "Describe how words supply rhythm and meaning in stories, poems, and songs.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RL.2.5",
+      "grade": "2",
+      "strand": "Reading Literature",
+      "description": "Describe the overall structure of a story, including beginning, middle, and end.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RL.2.6",
+      "grade": "2",
+      "strand": "Reading Literature",
+      "description": "Acknowledge differences in characters' points of view.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RL.2.7",
+      "grade": "2",
+      "strand": "Reading Literature",
+      "description": "Use illustrations and words to demonstrate understanding.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RL.2.9",
+      "grade": "2",
+      "strand": "Reading Literature",
+      "description": "Compare and contrast two or more versions of the same story.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RL.2.10",
+      "grade": "2",
+      "strand": "Reading Literature",
+      "description": "Read and comprehend grade-appropriate literature.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RI.2.1",
+      "grade": "2",
+      "strand": "Reading Informational Text",
+      "description": "Ask and answer who, what, where, when, why, and how questions.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RI.2.2",
+      "grade": "2",
+      "strand": "Reading Informational Text",
+      "description": "Identify the main topic of a multiparagraph text and retell key details.",
+      "coverage": {
+        "status": "partial",
+        "direct_instruction": true,
+        "guided_practice": true,
+        "independent_demonstration": true,
+        "assessment_evidence": true,
+        "evidence": [
+          "curriculum/grade2.py:Informational texts"
+        ],
+        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+      }
+    },
+    {
+      "id": "RI.2.3",
+      "grade": "2",
+      "strand": "Reading Informational Text",
+      "description": "Describe connections between historical events, scientific ideas, or steps in procedures.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RI.2.4",
+      "grade": "2",
+      "strand": "Reading Informational Text",
+      "description": "Determine meanings of words and phrases in context.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RI.2.5",
+      "grade": "2",
+      "strand": "Reading Informational Text",
+      "description": "Know and use text features to locate key facts or information.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RI.2.6",
+      "grade": "2",
+      "strand": "Reading Informational Text",
+      "description": "Identify the main purpose of informational text.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RI.2.7",
+      "grade": "2",
+      "strand": "Reading Informational Text",
+      "description": "Explain how images contribute to and clarify text.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RI.2.8",
+      "grade": "2",
+      "strand": "Reading Informational Text",
+      "description": "Describe reasons an author gives to support points.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RI.2.9",
+      "grade": "2",
+      "strand": "Reading Informational Text",
+      "description": "Compare important points and details in two texts on the same topic.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RI.2.10",
+      "grade": "2",
+      "strand": "Reading Informational Text",
+      "description": "Read and comprehend grade-appropriate informational text.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RF.2.3a",
+      "grade": "2",
+      "strand": "Reading Foundational Skills",
+      "description": "Distinguish long and short vowels and read regularly spelled one-syllable words.",
+      "coverage": {
+        "status": "partial",
+        "direct_instruction": true,
+        "guided_practice": true,
+        "independent_demonstration": true,
+        "assessment_evidence": true,
+        "evidence": [
+          "curriculum/grade2.py:Silent-e review"
+        ],
+        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+      }
+    },
+    {
+      "id": "RF.2.3b",
+      "grade": "2",
+      "strand": "Reading Foundational Skills",
+      "description": "Know common vowel teams.",
+      "coverage": {
+        "status": "partial",
+        "direct_instruction": true,
+        "guided_practice": true,
+        "independent_demonstration": true,
+        "assessment_evidence": true,
+        "evidence": [
+          "curriculum/grade2.py:Long a teams",
+          "curriculum/grade2.py:Long e and o teams",
+          "curriculum/grade2.py:Type vowel teams",
+          "curriculum/grade2.py:R-controlled vowels",
+          "curriculum/grade2.py:Long i with igh",
+          "curriculum/grade2.py:Complex vowel teams"
+        ],
+        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+      }
+    },
+    {
+      "id": "RF.2.3c",
+      "grade": "2",
+      "strand": "Reading Foundational Skills",
+      "description": "Decode regularly spelled two-syllable words with long vowels.",
+      "coverage": {
+        "status": "partial",
+        "direct_instruction": true,
+        "guided_practice": true,
+        "independent_demonstration": true,
+        "assessment_evidence": true,
+        "evidence": [
+          "curriculum/grade2.py:Two word parts",
+          "curriculum/grade2.py:Two-syllable decoding"
+        ],
+        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+      }
+    },
+    {
+      "id": "RF.2.3d",
+      "grade": "2",
+      "strand": "Reading Foundational Skills",
+      "description": "Decode words with common prefixes and suffixes.",
+      "coverage": {
+        "status": "partial",
+        "direct_instruction": true,
+        "guided_practice": true,
+        "independent_demonstration": true,
+        "assessment_evidence": true,
+        "evidence": [
+          "curriculum/grade2.py:Prefixes and suffixes"
+        ],
+        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+      }
+    },
+    {
+      "id": "RF.2.3e",
+      "grade": "2",
+      "strand": "Reading Foundational Skills",
+      "description": "Identify words with inconsistent but common spelling-sound correspondences.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RF.2.3f",
+      "grade": "2",
+      "strand": "Reading Foundational Skills",
+      "description": "Recognize and read grade-appropriate irregularly spelled words.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RF.2.4a",
+      "grade": "2",
+      "strand": "Reading Foundational Skills",
+      "description": "Read text with purpose and understanding.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RF.2.4b",
+      "grade": "2",
+      "strand": "Reading Foundational Skills",
+      "description": "Read orally with accuracy, appropriate rate, and expression on successive readings.",
+      "coverage": {
+        "status": "partial",
+        "direct_instruction": true,
+        "guided_practice": true,
+        "independent_demonstration": true,
+        "assessment_evidence": true,
+        "evidence": [
+          "curriculum/grade2.py:Read a small story"
+        ],
+        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+      }
+    },
+    {
+      "id": "RF.2.4c",
+      "grade": "2",
+      "strand": "Reading Foundational Skills",
+      "description": "Use context to confirm or self-correct and reread as necessary.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "W.2.1",
+      "grade": "2",
+      "strand": "Writing",
+      "description": "Write opinion pieces that introduce a topic and connect opinion and reasons.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "W.2.2",
+      "grade": "2",
+      "strand": "Writing",
+      "description": "Write informative/explanatory texts to introduce a topic and use facts and definitions.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "W.2.3",
+      "grade": "2",
+      "strand": "Writing",
+      "description": "Write narratives with an ordered event sequence and details.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "W.2.4",
+      "grade": "2",
+      "strand": "Writing",
+      "description": "Produce writing in which development and organization are appropriate to task and purpose.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "W.2.5",
+      "grade": "2",
+      "strand": "Writing",
+      "description": "Focus on a topic and strengthen writing with support.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "W.2.6",
+      "grade": "2",
+      "strand": "Writing",
+      "description": "Use digital tools to produce and publish writing.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "W.2.7",
+      "grade": "2",
+      "strand": "Writing",
+      "description": "Participate in shared research and writing projects.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "W.2.8",
+      "grade": "2",
+      "strand": "Writing",
+      "description": "Recall information or gather information from sources.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "SL.2.1a",
+      "grade": "2",
+      "strand": "Speaking and Listening",
+      "description": "Follow agreed-upon rules for discussions.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "SL.2.1b",
+      "grade": "2",
+      "strand": "Speaking and Listening",
+      "description": "Build on others' talk and link comments to remarks.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "SL.2.1c",
+      "grade": "2",
+      "strand": "Speaking and Listening",
+      "description": "Ask for clarification and follow agreed discussion rules.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "SL.2.2",
+      "grade": "2",
+      "strand": "Speaking and Listening",
+      "description": "Recount or describe key ideas from text or media.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "SL.2.3",
+      "grade": "2",
+      "strand": "Speaking and Listening",
+      "description": "Ask and answer questions about reasons for ideas or explanations.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "SL.2.4",
+      "grade": "2",
+      "strand": "Speaking and Listening",
+      "description": "Tell a story or recount experiences with facts and details.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "SL.2.5",
+      "grade": "2",
+      "strand": "Speaking and Listening",
+      "description": "Create recordings or visual displays to clarify ideas.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "SL.2.6",
+      "grade": "2",
+      "strand": "Speaking and Listening",
+      "description": "Produce complete sentences when appropriate.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.2.1a",
+      "grade": "2",
+      "strand": "Language",
+      "description": "Use collective nouns.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.2.1b",
+      "grade": "2",
+      "strand": "Language",
+      "description": "Form and use frequently occurring irregular plural nouns.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.2.1c",
+      "grade": "2",
+      "strand": "Language",
+      "description": "Use reflexive pronouns.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.2.1d",
+      "grade": "2",
+      "strand": "Language",
+      "description": "Form and use past tense of irregular verbs.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.2.1e",
+      "grade": "2",
+      "strand": "Language",
+      "description": "Use adjectives and adverbs and choose between them.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.2.1f",
+      "grade": "2",
+      "strand": "Language",
+      "description": "Produce and expand complete simple and compound sentences.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.2.2a",
+      "grade": "2",
+      "strand": "Language",
+      "description": "Capitalize holidays, product names, and geographic names.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.2.2b",
+      "grade": "2",
+      "strand": "Language",
+      "description": "Use commas in greetings and closings.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.2.2c",
+      "grade": "2",
+      "strand": "Language",
+      "description": "Use apostrophes for contractions and possessives.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.2.2d",
+      "grade": "2",
+      "strand": "Language",
+      "description": "Generalize spelling patterns and consult references.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.2.2e",
+      "grade": "2",
+      "strand": "Language",
+      "description": "Spell irregularly spelled words.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.2.3a",
+      "grade": "2",
+      "strand": "Language",
+      "description": "Compare formal and informal uses of English.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.2.4a",
+      "grade": "2",
+      "strand": "Language",
+      "description": "Use sentence-level context as a clue.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.2.4b",
+      "grade": "2",
+      "strand": "Language",
+      "description": "Determine meanings of compound words.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.2.4c",
+      "grade": "2",
+      "strand": "Language",
+      "description": "Use individual words and parts of words to determine meaning.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.2.4d",
+      "grade": "2",
+      "strand": "Language",
+      "description": "Use glossaries and beginning dictionaries.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.2.5a",
+      "grade": "2",
+      "strand": "Language",
+      "description": "Identify real-life connections between words and uses.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.2.5b",
+      "grade": "2",
+      "strand": "Language",
+      "description": "Distinguish shades of meaning among closely related verbs.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.2.6",
+      "grade": "2",
+      "strand": "Language",
+      "description": "Use grade-appropriate words and phrases.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RL.3.1",
+      "grade": "3",
+      "strand": "Reading Literature",
+      "description": "Ask and answer questions to demonstrate understanding and refer explicitly to details.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RL.3.2",
+      "grade": "3",
+      "strand": "Reading Literature",
+      "description": "Recount stories and determine central message, lesson, or moral.",
+      "coverage": {
+        "status": "partial",
+        "direct_instruction": true,
+        "guided_practice": true,
+        "independent_demonstration": true,
+        "assessment_evidence": true,
+        "evidence": [
+          "curriculum/grade3.py:Retell a story"
+        ],
+        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+      }
+    },
+    {
+      "id": "RL.3.3",
+      "grade": "3",
+      "strand": "Reading Literature",
+      "description": "Describe characters and explain how their actions contribute to events.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RL.3.4",
+      "grade": "3",
+      "strand": "Reading Literature",
+      "description": "Determine meanings of literal and nonliteral words and phrases.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RL.3.5",
+      "grade": "3",
+      "strand": "Reading Literature",
+      "description": "Refer to parts of stories, dramas, and poems and describe structure.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RL.3.6",
+      "grade": "3",
+      "strand": "Reading Literature",
+      "description": "Distinguish own point of view from that of narrator or characters.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RL.3.7",
+      "grade": "3",
+      "strand": "Reading Literature",
+      "description": "Explain how words and illustrations contribute to a story.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RL.3.9",
+      "grade": "3",
+      "strand": "Reading Literature",
+      "description": "Compare and contrast themes, settings, and plots.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RL.3.10",
+      "grade": "3",
+      "strand": "Reading Literature",
+      "description": "Read and comprehend grade-appropriate literature.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RI.3.1",
+      "grade": "3",
+      "strand": "Reading Informational Text",
+      "description": "Ask and answer questions to demonstrate understanding and refer explicitly to text.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RI.3.2",
+      "grade": "3",
+      "strand": "Reading Informational Text",
+      "description": "Determine main idea and recount key details.",
+      "coverage": {
+        "status": "partial",
+        "direct_instruction": true,
+        "guided_practice": true,
+        "independent_demonstration": true,
+        "assessment_evidence": true,
+        "evidence": [
+          "curriculum/grade3.py:Informational texts"
+        ],
+        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+      }
+    },
+    {
+      "id": "RI.3.3",
+      "grade": "3",
+      "strand": "Reading Informational Text",
+      "description": "Describe relationships among events, ideas, concepts, or steps.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RI.3.4",
+      "grade": "3",
+      "strand": "Reading Informational Text",
+      "description": "Determine meanings of general academic and domain-specific words.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RI.3.5",
+      "grade": "3",
+      "strand": "Reading Informational Text",
+      "description": "Use text features and search tools to locate information.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RI.3.6",
+      "grade": "3",
+      "strand": "Reading Informational Text",
+      "description": "Distinguish own point of view from that of the author.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RI.3.7",
+      "grade": "3",
+      "strand": "Reading Informational Text",
+      "description": "Use information gained from illustrations and text.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RI.3.8",
+      "grade": "3",
+      "strand": "Reading Informational Text",
+      "description": "Describe logical connections between sentences and paragraphs.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RI.3.9",
+      "grade": "3",
+      "strand": "Reading Informational Text",
+      "description": "Compare and contrast important points and details in two texts.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RI.3.10",
+      "grade": "3",
+      "strand": "Reading Informational Text",
+      "description": "Read and comprehend grade-appropriate informational text.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "RF.3.3a",
+      "grade": "3",
+      "strand": "Reading Foundational Skills",
+      "description": "Identify and know meanings of common prefixes and derivational suffixes.",
+      "coverage": {
+        "status": "partial",
+        "direct_instruction": true,
+        "guided_practice": true,
+        "independent_demonstration": true,
+        "assessment_evidence": true,
+        "evidence": [
+          "curriculum/grade3.py:Word beginnings and endings",
+          "curriculum/grade3.py:Prefixes and suffixes"
+        ],
+        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+      }
+    },
+    {
+      "id": "RF.3.3b",
+      "grade": "3",
+      "strand": "Reading Foundational Skills",
+      "description": "Decode words with common Latin suffixes.",
+      "coverage": {
+        "status": "partial",
+        "direct_instruction": true,
+        "guided_practice": true,
+        "independent_demonstration": true,
+        "assessment_evidence": true,
+        "evidence": [
+          "curriculum/grade3.py:Latin-derived suffixes"
+        ],
+        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+      }
+    },
+    {
+      "id": "RF.3.3c",
+      "grade": "3",
+      "strand": "Reading Foundational Skills",
+      "description": "Decode multisyllabic words.",
+      "coverage": {
+        "status": "partial",
+        "direct_instruction": true,
+        "guided_practice": true,
+        "independent_demonstration": true,
+        "assessment_evidence": true,
+        "evidence": [
+          "curriculum/grade3.py:Syllable types",
+          "curriculum/grade3.py:Vowel teams in words",
+          "curriculum/grade3.py:Multisyllabic decoding",
+          "curriculum/grade3.py:Spell multisyllabic words"
+        ],
+        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+      }
+    },
+    {
+      "id": "RF.3.4a",
+      "grade": "3",
+      "strand": "Reading Foundational Skills",
+      "description": "Read text with purpose and understanding.",
+      "coverage": {
+        "status": "partial",
+        "direct_instruction": true,
+        "guided_practice": true,
+        "independent_demonstration": true,
+        "assessment_evidence": true,
+        "evidence": [
+          "curriculum/grade3.py:Meaning from stories",
+          "curriculum/grade3.py:Story clues",
+          "curriculum/grade3.py:Use details as evidence"
+        ],
+        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+      }
+    },
+    {
+      "id": "RF.3.4b",
+      "grade": "3",
+      "strand": "Reading Foundational Skills",
+      "description": "Read orally with accuracy, appropriate rate, and expression on successive readings.",
+      "coverage": {
+        "status": "partial",
+        "direct_instruction": true,
+        "guided_practice": true,
+        "independent_demonstration": true,
+        "assessment_evidence": true,
+        "evidence": [
+          "curriculum/grade3.py:Read with expression"
+        ],
+        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+      }
+    },
+    {
+      "id": "RF.3.4c",
+      "grade": "3",
+      "strand": "Reading Foundational Skills",
+      "description": "Use context to confirm or self-correct and reread as necessary.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "W.3.1",
+      "grade": "3",
+      "strand": "Writing",
+      "description": "Write opinion pieces supporting a point of view with reasons.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "W.3.2",
+      "grade": "3",
+      "strand": "Writing",
+      "description": "Write informative/explanatory texts with a topic and supporting facts.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "W.3.3",
+      "grade": "3",
+      "strand": "Writing",
+      "description": "Write narratives with coherent event sequences and details.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "W.3.4",
+      "grade": "3",
+      "strand": "Writing",
+      "description": "Produce writing appropriate to task and purpose.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "W.3.5",
+      "grade": "3",
+      "strand": "Writing",
+      "description": "Develop and strengthen writing by planning, revising, and editing.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "W.3.6",
+      "grade": "3",
+      "strand": "Writing",
+      "description": "Use digital tools to produce and publish writing.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "W.3.7",
+      "grade": "3",
+      "strand": "Writing",
+      "description": "Conduct short research projects.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "W.3.8",
+      "grade": "3",
+      "strand": "Writing",
+      "description": "Gather information from sources and take brief notes.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "W.3.10",
+      "grade": "3",
+      "strand": "Writing",
+      "description": "Write routinely over varied time frames.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "SL.3.1a",
+      "grade": "3",
+      "strand": "Speaking and Listening",
+      "description": "Come prepared and explicitly follow agreed discussion rules.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "SL.3.1b",
+      "grade": "3",
+      "strand": "Speaking and Listening",
+      "description": "Build on others' talk and link comments to evidence.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "SL.3.1c",
+      "grade": "3",
+      "strand": "Speaking and Listening",
+      "description": "Ask for clarification and explain own ideas.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "SL.3.1d",
+      "grade": "3",
+      "strand": "Speaking and Listening",
+      "description": "Review key ideas and conclude discussions.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "SL.3.2",
+      "grade": "3",
+      "strand": "Speaking and Listening",
+      "description": "Determine main ideas and supporting details from text or media.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "SL.3.3",
+      "grade": "3",
+      "strand": "Speaking and Listening",
+      "description": "Ask and answer questions about information from a speaker.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "SL.3.4",
+      "grade": "3",
+      "strand": "Speaking and Listening",
+      "description": "Report on topics or texts with appropriate facts and details.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "SL.3.5",
+      "grade": "3",
+      "strand": "Speaking and Listening",
+      "description": "Create engaging audio or visual displays.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "SL.3.6",
+      "grade": "3",
+      "strand": "Speaking and Listening",
+      "description": "Speak in complete sentences for appropriate detail.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.3.1a",
+      "grade": "3",
+      "strand": "Language",
+      "description": "Explain function of nouns, pronouns, verbs, adjectives, and adverbs.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.3.1b",
+      "grade": "3",
+      "strand": "Language",
+      "description": "Form and use regular and irregular plural nouns.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.3.1c",
+      "grade": "3",
+      "strand": "Language",
+      "description": "Use abstract nouns.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.3.1d",
+      "grade": "3",
+      "strand": "Language",
+      "description": "Form and use regular and irregular verbs.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.3.1e",
+      "grade": "3",
+      "strand": "Language",
+      "description": "Form and use simple verb tenses.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.3.1f",
+      "grade": "3",
+      "strand": "Language",
+      "description": "Ensure subject-verb and pronoun-antecedent agreement.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.3.1g",
+      "grade": "3",
+      "strand": "Language",
+      "description": "Form and use comparative and superlative adjectives and adverbs.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.3.1h",
+      "grade": "3",
+      "strand": "Language",
+      "description": "Use coordinating and subordinating conjunctions.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.3.1i",
+      "grade": "3",
+      "strand": "Language",
+      "description": "Produce simple, compound, and complex sentences.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.3.2a",
+      "grade": "3",
+      "strand": "Language",
+      "description": "Capitalize appropriate words.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.3.2b",
+      "grade": "3",
+      "strand": "Language",
+      "description": "Use commas in addresses.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.3.2c",
+      "grade": "3",
+      "strand": "Language",
+      "description": "Use apostrophes for possessives.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.3.2d",
+      "grade": "3",
+      "strand": "Language",
+      "description": "Form and use possessives.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.3.2e",
+      "grade": "3",
+      "strand": "Language",
+      "description": "Use conventional spelling for regular and irregular words.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.3.2f",
+      "grade": "3",
+      "strand": "Language",
+      "description": "Use spelling patterns and dictionaries.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.3.2g",
+      "grade": "3",
+      "strand": "Language",
+      "description": "Consult reference materials.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.3.3a",
+      "grade": "3",
+      "strand": "Language",
+      "description": "Choose words and phrases for effect.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.3.3b",
+      "grade": "3",
+      "strand": "Language",
+      "description": "Recognize and observe differences between formal and informal language.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.3.4a",
+      "grade": "3",
+      "strand": "Language",
+      "description": "Use sentence-level context.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.3.4b",
+      "grade": "3",
+      "strand": "Language",
+      "description": "Determine meanings of known root words and affixes.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.3.4c",
+      "grade": "3",
+      "strand": "Language",
+      "description": "Use a known root word as a clue.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.3.4d",
+      "grade": "3",
+      "strand": "Language",
+      "description": "Use glossaries and dictionaries.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.3.5a",
+      "grade": "3",
+      "strand": "Language",
+      "description": "Distinguish literal from nonliteral language.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.3.5b",
+      "grade": "3",
+      "strand": "Language",
+      "description": "Identify real-life connections between words and uses.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.3.5c",
+      "grade": "3",
+      "strand": "Language",
+      "description": "Distinguish shades of meaning among related words.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    },
+    {
+      "id": "L.3.6",
+      "grade": "3",
+      "strand": "Language",
+      "description": "Use grade-appropriate conversational and domain-specific words.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+      }
+    }
+  ]
+}
