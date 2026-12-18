@@ -70,6 +70,23 @@ class PhonicsTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "rubric criteria"):
             _constructed_response_matches("Any response", "key phrase|")
 
+    def test_explicit_contradiction_disqualifies_a_matched_criterion(self):
+        lesson = next(
+            lesson for world in WORLDS if world.grade == "3"
+            for lesson in world.lessons
+            if lesson.title == "Constructed reading responses"
+        )
+        question = next(
+            question for question in lesson.questions
+            if question.prompt == "Summarize Lin's problem and solution."
+        )
+        matched, missing = _constructed_response_results(
+            "The bridge sagged. She added triangles. The bridge held the toy, "
+            "but it fell off the bridge.",
+            question.answer)
+        self.assertEqual(matched, ("the problem", "the change"))
+        self.assertEqual(missing, ("the result",))
+
     def test_partial_constructed_response_identifies_missing_criteria(self):
         matched, missing = _constructed_response_results(
             "The middle sagged.",
@@ -374,6 +391,12 @@ class GameTests(unittest.TestCase):
                         answer = " | ".join(phonemes(answer))
                     elif question.kind == "rhyme":
                         answer = rhyming_words(answer)[0]
+                    elif question.kind == "constructed":
+                        answer = question.passage
+                        if question.prompt == "Explain the theme of Lin's story.":
+                            answer = ("Practice and revision help. Lin tested a "
+                                      "bridge, then revised it. The revised bridge "
+                                      "held the toy.")
                     self.assertTrue(activity.answer(answer))
                     activity.advance()
 
@@ -902,6 +925,12 @@ class GameTests(unittest.TestCase):
                                 answer = " | ".join(phonemes(answer))
                             elif activity.question.kind == "rhyme":
                                 answer = rhyming_words(answer)[0]
+                            elif activity.question.kind == "constructed":
+                                answer = activity.question.passage
+                                if activity.question.prompt == "Explain the theme of Lin's story.":
+                                    answer = ("Practice and revision help. Lin tested a "
+                                              "bridge, then revised it. The revised bridge "
+                                              "held the toy.")
                             self.assertTrue(activity.answer(answer))
                             activity.advance()
                         self.assertEqual(activity.stage, "complete")

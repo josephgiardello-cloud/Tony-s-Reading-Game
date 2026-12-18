@@ -52,19 +52,31 @@ def _constructed_response_results(
     for group in rubric.split(";"):
         label, separator, options = group.partition("=")
         label = label.strip()
-        phrases = tuple(option.strip().casefold() for option in options.split("|"))
+        positive_options, has_exclusions, exclusion_options = options.partition("!")
+        phrases = tuple(
+            option.strip().casefold() for option in positive_options.split("|")
+        )
+        exclusions = (
+            tuple(option.strip().casefold() for option in exclusion_options.split("|"))
+            if has_exclusions else ()
+        )
         if (not separator or not label or label in labels or
-                any(not phrase for phrase in phrases)):
+                any(not phrase for phrase in phrases) or
+                any(not phrase for phrase in exclusions) or
+                "!" in exclusion_options):
             raise ValueError("Invalid constructed-response rubric criteria.")
         labels.add(label)
-        criteria.append((label, phrases))
+        criteria.append((label, phrases, exclusions))
 
     response_terms = _rubric_words(response)
     matched = tuple(
-        label for label, phrases in criteria
-        if any(_response_has_phrase(response_terms, phrase) for phrase in phrases)
+        label for label, phrases, exclusions in criteria
+        if (not any(_response_has_phrase(response_terms, phrase)
+                    for phrase in exclusions)
+            and any(_response_has_phrase(response_terms, phrase)
+                    for phrase in phrases))
     )
-    missing = tuple(label for label, _ in criteria if label not in matched)
+    missing = tuple(label for label, _, _ in criteria if label not in matched)
     return matched, missing
 
 
