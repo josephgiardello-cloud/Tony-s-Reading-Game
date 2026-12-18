@@ -28,6 +28,9 @@ def _accepted_rubric_words(word: str) -> set[str]:
         accepted.add(word[:-3] + "y")
     elif word.endswith("s") and not word.endswith(("ss", "us", "is")):
         accepted.add(word[:-1])
+    elif (len(word) > 1 and word.endswith("y") and
+          word[-2] not in "aeiou"):
+        accepted.add(word[:-1] + "ies")
     elif not word.endswith("s"):
         accepted.add(word + "s")
     return accepted

@@ -34,6 +34,10 @@ class PhonicsTests(unittest.TestCase):
         self.assertTrue(_constructed_response_matches(
             "LIN's bridge sagged; she added TRIANGLES.",
             "problem=middle sagged|bridge sagged;change=she added triangles|added triangles"))
+        self.assertTrue(_constructed_response_matches(
+            "The cities grew.", "places=city"))
+        self.assertFalse(_constructed_response_matches(
+            "The citys grew.", "places=city"))
 
     def test_constructed_response_accepts_curated_paraphrases(self):
         lesson = next(
