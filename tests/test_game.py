@@ -26,18 +26,41 @@ from curriculum.reading_collection import (
 
 
 class PhonicsTests(unittest.TestCase):
-    def test_constructed_response_matches_tokens_and_common_plural_forms(self):
+    def test_constructed_response_matches_required_phrases_and_plural_forms(self):
         self.assertTrue(_constructed_response_matches(
-            "Dams created ponds where an animal found food!", "dam|pond|animals"))
+            "Dams slow water. A pond gives animals shelter!",
+            "dams slow water|dam slows water;ponds give animals shelter"))
         self.assertTrue(_constructed_response_matches(
-            "LIN's bridge sagged; she added TRIANGLES.", "lin|bridge|triangles"))
+            "LIN's bridge sagged; she added TRIANGLES.",
+            "middle sagged|bridge sagged;she added triangles|added triangles"))
 
-    def test_constructed_response_does_not_match_keywords_inside_other_words(self):
+    def test_constructed_response_requires_each_phrase_group(self):
         self.assertFalse(_constructed_response_matches(
-            "The online bridge used triangles.", "lin|bridge|triangles"))
+            "The online bridge used triangles.",
+            "middle sagged|bridge sagged;she added triangles|added triangles"))
         self.assertFalse(_constructed_response_matches(
-            "Dams created ponds.", "dam|pond|animals"))
+            "The bridge did not sag, triangles did not help, and the toy fell.",
+            "middle sagged|bridge sagged;she added triangles|added triangles;bridge held the toy|held the toy"))
+        self.assertFalse(_constructed_response_matches(
+            "Dams slow water.", "dams slow water;ponds give animals shelter"))
         self.assertFalse(_constructed_response_matches("Any response", "dam||pond"))
+
+    def test_constructed_rubrics_match_their_source_passages(self):
+        lesson = next(
+            lesson for world in WORLDS if world.grade == "3"
+            for lesson in world.lessons
+            if lesson.title == "Constructed reading responses"
+        )
+        for question in lesson.questions:
+            if question.prompt == "Explain the theme of Lin's story.":
+                self.assertTrue(_constructed_response_matches(
+                    "Practice and revision help. Lin tested a bridge, then "
+                    "revised it. The revised bridge held the toy.",
+                    question.answer))
+            else:
+                with self.subTest(prompt=question.prompt):
+                    self.assertTrue(_constructed_response_matches(
+                        question.passage, question.answer))
 
     def test_segmentation_and_reviewed_sounds(self):
         self.assertEqual(segment_graphemes("ship"), ["sh", "i", "p"])

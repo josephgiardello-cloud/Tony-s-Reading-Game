@@ -2,8 +2,8 @@
 from dataclasses import dataclass, field, replace
 from functools import lru_cache
 from hashlib import sha256
-import re
 import json
+import re
 from random import Random
 from curriculum import Lesson, Question, World, WORLDS
 from learning import LearnerProfile, remediation_skills
@@ -15,19 +15,42 @@ QUESTIONS_PER_ACTIVITY = 5
 
 
 def _constructed_response_matches(response: str, rubric: str) -> bool:
-    required_terms = [term.strip().casefold() for term in rubric.split("|")]
-    if not required_terms or any(not term for term in required_terms):
+    required_groups = [
+        [phrase.strip().casefold() for phrase in group.split("|")]
+        for group in rubric.split(";")
+    ]
+    if not required_groups or any(
+            not group or any(not phrase for phrase in group)
+            for group in required_groups):
         return False
-    response_terms = set(re.findall(r"[^\W_]+", response.casefold()))
-    for term in required_terms:
-        accepted = {term}
-        if term.endswith("ies"):
-            accepted.add(term[:-3] + "y")
-        elif term.endswith("s") and not term.endswith(("ss", "us", "is")):
-            accepted.add(term[:-1])
-        elif not term.endswith("s"):
-            accepted.add(term + "s")
-        if not response_terms.intersection(accepted):
+    response_terms = re.findall(r"[^\W_]+", response.casefold())
+    for group in required_groups:
+        matched_group = False
+        for phrase in group:
+            phrase_terms = re.findall(r"[^\W_]+", phrase)
+            if not phrase_terms or len(phrase_terms) > len(response_terms):
+                continue
+            for start in range(len(response_terms) - len(phrase_terms) + 1):
+                matched = True
+                for actual, expected in zip(
+                        response_terms[start:], phrase_terms):
+                    accepted = {expected}
+                    if expected.endswith("ies"):
+                        accepted.add(expected[:-3] + "y")
+                    elif expected.endswith("s") and not expected.endswith(
+                            ("ss", "us", "is")):
+                        accepted.add(expected[:-1])
+                    elif not expected.endswith("s"):
+                        accepted.add(expected + "s")
+                    if actual not in accepted:
+                        matched = False
+                        break
+                if matched:
+                    matched_group = True
+                    break
+            if matched_group:
+                break
+        if not matched_group:
             return False
     return True
 
