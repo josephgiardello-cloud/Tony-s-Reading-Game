@@ -57,6 +57,14 @@ The machine-readable K–3 CCSS ELA gap matrix is
 `tests/test_standards.py`; it checks standard IDs, grade counts, strand fields,
 coverage booleans, explicit evidence entries, educator-review status, and real
 lesson evidence references. Lesson IDs alone do not grant coverage.
+
+## Diagnostic adaptation
+
+Starting-point results are saved per skill. Incorrect reading responses are
+classified into misconceptions; the lesson recommender prioritizes matching
+prerequisite or cross-context remediation lessons. Cross-context mastery
+requires unaided evidence across at least two distinct activities and 80%
+accuracy.
 Set a local nickname and grade using the reader profile button on the home
 screen. The grade is informational; all worlds remain available.
 

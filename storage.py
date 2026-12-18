@@ -22,7 +22,7 @@ def load_profile(path: Path | None = None) -> LearnerProfile:
     try:
         with path.open(encoding="utf-8") as file:
             data = json.load(file)
-        if not isinstance(data, dict) or type(data.get("version")) is not int or data["version"] not in (1, 2, 3, 4, 5, 6):
+        if not isinstance(data, dict) or type(data.get("version")) is not int or data["version"] not in (1, 2, 3, 4, 5, 6, 7):
             raise ValueError("Unsupported save format")
         evidence, stars = data["evidence"], data["stars"]
         if not isinstance(evidence, dict) or not isinstance(stars, dict):
@@ -129,9 +129,14 @@ def load_profile(path: Path | None = None) -> LearnerProfile:
                 type(count) is not int or count < 1
                 for label, count in misconceptions.items()):
             raise ValueError("Invalid misconceptions")
+        diagnostic_results = data.get("diagnostic_results", {}) if data["version"] >= 7 else {}
+        if not isinstance(diagnostic_results, dict) or any(
+                not isinstance(skill, str) or not skill or type(result) is not bool
+                for skill, result in diagnostic_results.items()):
+            raise ValueError("Invalid diagnostic results")
         return LearnerProfile(parsed, stars, name, grade, history, placement,
                               completed_items, retry_items, active_lessons,
-                              fluency_observations, misconceptions)
+                              fluency_observations, misconceptions, diagnostic_results)
     except (OSError, ValueError, KeyError, TypeError) as exc:
         raise ValueError(f"Could not load progress from {path}: {exc}") from exc
 
@@ -139,7 +144,7 @@ def load_profile(path: Path | None = None) -> LearnerProfile:
 def save_profile(profile: LearnerProfile, path: Path | None = None) -> None:
     path = path or default_path()
     path.parent.mkdir(parents=True, exist_ok=True)
-    data = {"version": 6, "evidence": {k: vars(v) for k, v in profile.evidence.items()},
+    data = {"version": 7, "evidence": {k: vars(v) for k, v in profile.evidence.items()},
             "stars": profile.stars, "name": profile.name, "grade": profile.grade,
             "history": [vars(item) for item in profile.history],
             "placement": profile.placement,
@@ -147,7 +152,8 @@ def save_profile(profile: LearnerProfile, path: Path | None = None) -> None:
             "retry_items": {k: sorted(v) for k, v in profile.retry_items.items() if v},
             "active_lessons": profile.active_lessons,
             "fluency_observations": [vars(item) for item in profile.fluency_observations],
-            "misconceptions": profile.misconceptions}
+            "misconceptions": profile.misconceptions,
+            "diagnostic_results": profile.diagnostic_results}
     temp_name = None
     try:
         with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=path.parent,

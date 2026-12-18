@@ -329,6 +329,10 @@ class ReadingUI:
         self.placement_check.answer(choice)
         self.selected = 0
         if self.placement_check.complete:
+            for (index, question), result in zip(
+                    self.placement_check.probes, self.placement_check.results):
+                if result is not None:
+                    self.profile.diagnostic_results[question.skill] = result
             suggestion = self.placement_check.suggestion()
             if suggestion is not None:
                 self.profile.placement[self.placement_check.world.grade] = suggestion

@@ -10,7 +10,8 @@ from pathlib import Path
 from curriculum import WORLDS
 from datetime import datetime, timezone
 from learning import (FluencyObservation, LearnerProfile,
-                      recommended_skill, remediation_skills)
+                      recommended_skill, remediation_skills,
+                      cross_context_mastery, prerequisite_ready)
 from placement import PlacementCheck
 from phonics_engine import (SIGHT_WORDS, WORD_BANK, blend, check_rhyme, check_segmentation,
                             check_spelling, generate_word, phonemes,
@@ -1116,7 +1117,7 @@ class GameTests(unittest.TestCase):
             save_profile(profile, path)
             self.assertEqual(load_profile(path), profile)
             saved = json.loads(path.read_text(encoding="utf-8"))
-            self.assertEqual(saved["version"], 6)
+            self.assertEqual(saved["version"], 7)
             for bad in (["bad-id"], [first, first], [42], first):
                 broken = dict(saved, completed_items={"K:1": bad})
                 path.write_text(json.dumps(broken), encoding="utf-8")
@@ -1130,6 +1131,39 @@ class GameTests(unittest.TestCase):
             path.write_text(json.dumps(broken), encoding="utf-8")
             with self.assertRaises(ValueError):
                 load_profile(path)
+
+    def test_cross_context_mastery_requires_transfer_evidence(self):
+        profile = LearnerProfile()
+        for activity, correct in (
+                ("story:choice", True),
+                ("academy:guided", True),
+                ("story:choice", True)):
+            profile.record("RI.2.2", correct, False, activity)
+        self.assertTrue(cross_context_mastery(profile, "RI.2.2"))
+        profile.record("RI.2.2", False, False, "academy:independent")
+        self.assertFalse(cross_context_mastery(profile, "RI.2.2"))
+
+    def test_prerequisites_and_diagnostic_results_survive_save(self):
+        profile = LearnerProfile()
+        profile.diagnostic_results["RI.2.2"] = False
+        self.assertFalse(prerequisite_ready(profile, "RI.3.2"))
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "progress.json"
+            save_profile(profile, path)
+            restored = load_profile(path)
+            self.assertEqual(restored.diagnostic_results, {"RI.2.2": False})
+
+    def test_recommended_lesson_uses_misconception_remediation(self):
+        profile = LearnerProfile()
+        profile.record_misconception("main_idea")
+        world = WORLDS[2]
+        suggested = recommended_lesson(profile, world)
+        lesson = world.lessons[suggested]
+        self.assertTrue(
+            lesson.skill == "RI.2.2"
+            or lesson.skill.startswith("RI.2.2.")
+            or lesson.skill == "RI.1.2"
+        )
 
     def test_misconception_remediation_uses_cross_context_targets(self):
         profile = LearnerProfile()
@@ -1157,7 +1191,7 @@ class GameTests(unittest.TestCase):
             restored = load_profile(path)
             self.assertEqual(restored.fluency_observations, [observation])
             saved = json.loads(path.read_text(encoding="utf-8"))
-            self.assertEqual(saved["version"], 6)
+            self.assertEqual(saved["version"], 7)
 
     def test_fluency_observation_rejects_invalid_counts(self):
         with tempfile.TemporaryDirectory() as directory:

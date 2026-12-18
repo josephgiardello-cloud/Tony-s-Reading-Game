@@ -97,6 +97,30 @@ def remediation_skills(profile: "LearnerProfile | None" = None,
     return tuple(prerequisites) if prerequisites else ()
 
 
+def cross_context_mastery(profile: "LearnerProfile",
+                          skill: str) -> bool:
+    """Require evidence in at least two distinct activities for transfer."""
+    evidence = [
+        item for item in profile.history
+        if item.skill == skill or item.skill.startswith(skill + ".")
+    ]
+    unaided = [item for item in evidence if not item.aided]
+    if len(unaided) < 3:
+        return False
+    return (
+        len({item.activity for item in unaided}) >= 2
+        and sum(item.correct for item in unaided) / len(unaided) >= 0.8
+    )
+
+
+def prerequisite_ready(profile: "LearnerProfile", skill: str) -> bool:
+    """Return whether all documented prerequisites have practice readiness."""
+    return all(
+        profile.evidence.get(prerequisite, SkillEvidence()).ready
+        for prerequisite in PREREQUISITE_SKILLS.get(skill, ())
+    )
+
+
 def recommended_skill(skills: tuple[str, ...],
                       evidence: dict[str, SkillEvidence]) -> str:
     """Choose a weak practiced skill, then unseen skills, without locking lessons."""
@@ -137,6 +161,7 @@ class LearnerProfile:
     active_lessons: dict[str, int] = field(default_factory=dict)
     fluency_observations: list[FluencyObservation] = field(default_factory=list)
     misconceptions: dict[str, int] = field(default_factory=dict)
+    diagnostic_results: dict[str, bool] = field(default_factory=dict)
 
     def record(self, skill: str, correct: bool, aided: bool, activity: str = "practice") -> None:
         self.evidence.setdefault(skill, SkillEvidence()).record(correct, aided)

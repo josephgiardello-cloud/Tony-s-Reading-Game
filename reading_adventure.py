@@ -5,7 +5,7 @@ from hashlib import sha256
 import json
 from random import Random
 from curriculum import Lesson, Question, World, WORLDS
-from learning import LearnerProfile
+from learning import LearnerProfile, remediation_skills
 from phonics_engine import (WORD_BANK, check_rhyme, check_segmentation,
                             check_spelling, generate_word, phonemes,
                             segment_graphemes)
@@ -40,6 +40,13 @@ def lesson_progress(profile: LearnerProfile, lesson_id: str, lesson: Lesson) -> 
 
 
 def recommended_lesson(profile: LearnerProfile, world: World) -> int | None:
+    for target in remediation_skills(profile):
+        for index, lesson in enumerate(world.lessons):
+            if lesson.skill == target or lesson.skill.startswith(target + "."):
+                completed, total = lesson_progress(
+                    profile, f"{world.grade}:{index}", lesson)
+                if completed < total:
+                    return index
     for suggestion in (profile.placement.get(world.grade),
                        profile.active_lessons.get(world.grade)):
         if suggestion is not None:
