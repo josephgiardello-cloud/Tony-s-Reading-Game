@@ -137,10 +137,11 @@ Some passage questions reuse the same short text; reread it aloud
 with a grown-up when available. Progress records answer accuracy, not spoken
 reading miscues or words per minute, and the game does not record speech.
 Grade 3 constructed-response feedback checks labeled idea-phrase groups,
-with simple singular/plural variants. When an answer is incomplete, feedback
-names the missing rubric criteria. It does not establish whether claims are
-factually correct or logically connected, so it is not a valid measure of
-comprehension.
+with curated paraphrases, article-insensitive matching, and simple
+singular/plural variants. When an answer is incomplete, feedback names missing
+rubric criteria. This automatic lexical check cannot establish factual accuracy
+or semantic understanding; there is no human-review workflow, so it is not a
+valid measure of comprehension.
 
 Progress includes correct and incorrect attempts, separately for aided and
 unaided work. Guided answers, hinted answers, tile use, read-aloud/focus speech

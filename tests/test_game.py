@@ -35,6 +35,29 @@ class PhonicsTests(unittest.TestCase):
             "LIN's bridge sagged; she added TRIANGLES.",
             "problem=middle sagged|bridge sagged;change=she added triangles|added triangles"))
 
+    def test_constructed_response_accepts_curated_paraphrases(self):
+        lesson = next(
+            lesson for world in WORLDS if world.grade == "3"
+            for lesson in world.lessons
+            if lesson.title == "Constructed reading responses"
+        )
+        bridge_question = next(
+            question for question in lesson.questions
+            if question.prompt == "Summarize Lin's problem and solution."
+        )
+        self.assertTrue(_constructed_response_matches(
+            "The paper bridge dipped under a toy. She strengthened it with "
+            "triangles, so the toy stayed on the bridge.",
+            bridge_question.answer))
+        beaver_question = next(
+            question for question in lesson.questions
+            if question.prompt == "Explain why the beaver dam changes the habitat."
+        )
+        self.assertTrue(_constructed_response_matches(
+            "Dams hold back stream water and form ponds. Ponds provide animals "
+            "with food and shelter.",
+            beaver_question.answer))
+
     def test_constructed_response_requires_each_phrase_group(self):
         self.assertFalse(_constructed_response_matches(
             "The online bridge used triangles.",

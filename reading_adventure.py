@@ -12,6 +12,14 @@ from phonics_engine import (WORD_BANK, check_rhyme, check_segmentation,
                             segment_graphemes)
 
 QUESTIONS_PER_ACTIVITY = 5
+IGNORED_RUBRIC_WORDS = {"a", "an", "the"}
+
+
+def _rubric_words(text: str) -> list[str]:
+    return [
+        word for word in re.findall(r"[^\W_]+", text.casefold())
+        if word not in IGNORED_RUBRIC_WORDS
+    ]
 
 
 def _accepted_rubric_words(word: str) -> set[str]:
@@ -26,7 +34,7 @@ def _accepted_rubric_words(word: str) -> set[str]:
 
 
 def _response_has_phrase(response_terms: list[str], phrase: str) -> bool:
-    phrase_terms = re.findall(r"[^\W_]+", phrase.casefold())
+    phrase_terms = _rubric_words(phrase)
     if not phrase_terms or len(phrase_terms) > len(response_terms):
         return False
     for start in range(len(response_terms) - len(phrase_terms) + 1):
@@ -51,7 +59,7 @@ def _constructed_response_results(
         labels.add(label)
         criteria.append((label, phrases))
 
-    response_terms = re.findall(r"[^\W_]+", response.casefold())
+    response_terms = _rubric_words(response)
     matched = tuple(
         label for label, phrases in criteria
         if any(_response_has_phrase(response_terms, phrase) for phrase in phrases)
