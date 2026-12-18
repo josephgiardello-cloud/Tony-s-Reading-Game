@@ -5,14 +5,23 @@ from hashlib import sha256
 import json
 import re
 from random import Random
+from typing import Protocol
 from curriculum import Lesson, Question, World, WORLDS
 from learning import LearnerProfile, remediation_skills
 from phonics_engine import (WORD_BANK, check_rhyme, check_segmentation,
                             check_spelling, generate_word, phonemes,
                             segment_graphemes)
+from semantic_scoring import NliScores
 
 QUESTIONS_PER_ACTIVITY = 5
 IGNORED_RUBRIC_WORDS = {"a", "an", "the"}
+NLI_ENTAILMENT_THRESHOLD = 0.80
+NLI_CONTRADICTION_THRESHOLD = 0.95
+
+
+class ResponseScorer(Protocol):
+    def score_pairs(self, pairs: list[tuple[str, str]]) -> list[NliScores]:
+        ...
 
 
 def _rubric_words(text: str) -> list[str]:
@@ -61,8 +70,26 @@ def _response_sentence_count(response: str) -> int:
 
 def _constructed_response_results(
         response: str, rubric: str) -> tuple[tuple[str, ...], tuple[str, ...]]:
-    criteria = []
-    labels = set()
+    criteria = _parse_constructed_response_rubric(rubric)
+    response_sentences = [
+        words for sentence in re.split(r"[.!?;]+", response)
+        if (words := _rubric_words(sentence))
+    ]
+    matched = tuple(
+        label for label, phrases, exclusions in criteria
+        if (not any(_response_has_phrase(response_sentences, phrase)
+                    for phrase in exclusions)
+            and any(_response_has_phrase(response_sentences, phrase)
+                    for phrase in phrases))
+    )
+    missing = tuple(label for label, _, _ in criteria if label not in matched)
+    return matched, missing
+
+
+def _parse_constructed_response_rubric(
+        rubric: str) -> list[tuple[str, tuple[str, ...], tuple[str, ...]]]:
+    criteria: list[tuple[str, tuple[str, ...], tuple[str, ...]]] = []
+    labels: set[str] = set()
     for group in rubric.split(";"):
         label, separator, options = group.partition("=")
         label = label.strip()
@@ -81,20 +108,58 @@ def _constructed_response_results(
             raise ValueError("Invalid constructed-response rubric criteria.")
         labels.add(label)
         criteria.append((label, phrases, exclusions))
+    return criteria
+
+
+def _semantic_constructed_response_results(
+        response: str, rubric: str, passage: str,
+        semantic_claims: tuple[tuple[str, str], ...],
+        scorer: ResponseScorer) -> tuple[tuple[str, ...], tuple[str, ...], bool]:
+    criteria = _parse_constructed_response_rubric(rubric)
+    claim_by_label = dict(semantic_claims)
+    if set(claim_by_label) != {label for label, _, _ in criteria}:
+        raise ValueError("Semantic claims must match constructed-response criteria.")
 
     response_sentences = [
-        words for sentence in re.split(r"[.!?;]+", response)
-        if (words := _rubric_words(sentence))
+        sentence.strip() for sentence in re.split(r"[.!?;]+", response)
+        if _rubric_words(sentence)
     ]
-    matched = tuple(
-        label for label, phrases, exclusions in criteria
-        if (not any(_response_has_phrase(response_sentences, phrase)
-                    for phrase in exclusions)
-            and any(_response_has_phrase(response_sentences, phrase)
-                    for phrase in phrases))
-    )
+    claim_pairs = [
+        (sentence, claim_by_label[label])
+        for label, _, _ in criteria
+        for sentence in response_sentences
+    ]
+    passage_pairs = [(passage, sentence) for sentence in response_sentences]
+    scores = scorer.score_pairs(claim_pairs + passage_pairs)
+    claim_scores = scores[:len(claim_pairs)]
+    passage_scores = scores[len(claim_pairs):]
+    lexical_matched, _ = _constructed_response_results(response, rubric)
+    lexical_matched_set = set(lexical_matched)
+    response_word_sentences = [_rubric_words(sentence)
+                               for sentence in response_sentences]
+    matched_labels: list[str] = []
+    claim_score_index = 0
+    for label, _, exclusions in criteria:
+        criterion_scores = claim_scores[
+            claim_score_index:claim_score_index + len(response_sentences)]
+        claim_score_index += len(response_sentences)
+        contradicted = any(
+            _response_has_phrase(response_word_sentences, phrase)
+            for phrase in exclusions
+        )
+        if (not contradicted and
+                (label in lexical_matched_set or any(
+                    score.entailment >= NLI_ENTAILMENT_THRESHOLD
+                    for score in criterion_scores
+                ))):
+            matched_labels.append(label)
+    matched = tuple(matched_labels)
     missing = tuple(label for label, _, _ in criteria if label not in matched)
-    return matched, missing
+    source_conflict = any(
+        score.contradiction >= NLI_CONTRADICTION_THRESHOLD
+        for score in passage_scores
+    )
+    return matched, missing, source_conflict
 
 
 def _constructed_response_matches(response: str, rubric: str) -> bool:
@@ -104,9 +169,16 @@ def _constructed_response_matches(response: str, rubric: str) -> bool:
 
 def question_id(question: Question, target: str = "") -> str:
     if question.generator:
-        fields = ("generated", question.generator, question.pattern, target or question.answer)
+        fields: tuple[object, ...] = (
+            "generated", question.generator, question.pattern, target or question.answer)
     else:
         fields = (question.kind, question.prompt, question.answer, question.passage)
+        if (question.kind == "constructed" and
+                (question.minimum_response_sentences or question.semantic_claims)):
+            fields += (
+                question.minimum_response_sentences,
+                question.semantic_claims,
+            )
     return sha256(json.dumps(fields, ensure_ascii=True).encode("utf-8")).hexdigest()
 
 
@@ -163,6 +235,8 @@ class Activity:
     earned: int = 0
     feedback: str = ""
     rng: Random = field(default_factory=Random, repr=False, compare=False)
+    semantic_scorer: ResponseScorer | None = field(
+        default=None, repr=False, compare=False)
     questions: tuple[Question, ...] = field(init=False, default=())
     display_choices: tuple[str, ...] = field(init=False, default=())
     extra_question: Question | None = field(init=False, default=None)
@@ -350,6 +424,7 @@ class Activity:
         if self.stage != "question":
             raise ValueError("No question is awaiting an answer")
         question = self.question
+        scoring_notice = ""
         if question.kind == "choice":
             if answer not in question.choices:
                 raise ValueError("Answer must be one of the choices")
@@ -365,11 +440,30 @@ class Activity:
         elif question.kind == "rhyme":
             correct, feedback = check_rhyme(answer, question.answer)
         elif question.kind == "constructed":
-            matched, missing = _constructed_response_results(answer, question.answer)
+            source_conflict = False
+            if self.semantic_scorer and question.semantic_claims:
+                try:
+                    matched, missing, source_conflict = (
+                        _semantic_constructed_response_results(
+                            answer, question.answer, question.passage,
+                            question.semantic_claims, self.semantic_scorer))
+                except FileNotFoundError:
+                    matched, missing = _constructed_response_results(
+                        answer, question.answer)
+                    scoring_notice = (
+                        "Semantic model unavailable; using phrase checks. "
+                        "Run 'python -m tools.download_semantic_model' to install it."
+                    )
+            else:
+                matched, missing = _constructed_response_results(
+                    answer, question.answer)
             sentence_count = _response_sentence_count(answer)
             required_sentences = question.minimum_response_sentences
-            correct = not missing and sentence_count >= required_sentences
-            if sentence_count < required_sentences:
+            correct = (not missing and not source_conflict and
+                       sentence_count >= required_sentences)
+            if source_conflict:
+                feedback = "One detail conflicts with the text. Recheck your evidence."
+            elif sentence_count < required_sentences:
                 sentence_feedback = (
                     f"Use at least {required_sentences} sentences."
                 )
@@ -430,6 +524,8 @@ class Activity:
             else:
                 label = "literal_detail"
             self.profile.record_misconception(label)
+        if scoring_notice:
+            self.feedback += " " + scoring_notice
         return correct
 
     def advance(self) -> None:
@@ -471,13 +567,16 @@ class Activity:
 
 
 def make_activity(profile: LearnerProfile, world_index: int, lesson_index: int,
-                  mode: str, rng: Random | None = None) -> Activity:
+                  mode: str, rng: Random | None = None,
+                  semantic_scorer: ResponseScorer | None = None) -> Activity:
     world = WORLDS[world_index]
     if rng is None:
         return Activity(world.lessons[lesson_index],
-                        f"{world.grade}:{lesson_index}", mode, profile)
+                        f"{world.grade}:{lesson_index}", mode, profile,
+                        semantic_scorer=semantic_scorer)
     return Activity(world.lessons[lesson_index],
-                    f"{world.grade}:{lesson_index}", mode, profile, rng=rng)
+                    f"{world.grade}:{lesson_index}", mode, profile, rng=rng,
+                    semantic_scorer=semantic_scorer)
 
 
 def main() -> None:

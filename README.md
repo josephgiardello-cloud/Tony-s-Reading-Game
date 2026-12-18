@@ -140,11 +140,28 @@ Grade 3 constructed-response feedback checks labeled idea-phrase groups,
 with curated paraphrases, article-insensitive matching, and common regular
 singular/plural variants, including consonant-y plurals. Phrase matches must
 occur within one sentence, and selected criteria reject curated contradiction
-phrases. The river-project retelling also requires at least two sentences.
-When an answer is incomplete, feedback names missing rubric criteria. This
-automatic lexical check cannot establish factual accuracy or semantic
-understanding; there is no human-review workflow, so it is not a valid measure
-of comprehension.
+phrases. A local natural-language-inference model can also recognize
+high-confidence entailment of authored claims and reject high-confidence
+contradictions with the passage. The river-project retelling requires at least
+two sentences. When the model is unavailable, the game explicitly falls back
+to phrase checks.
+
+Install the declared dependencies and download the pinned, quantized model
+(about 84 MB) once before using semantic scoring:
+
+```powershell
+python -m pip install -r requirements.txt
+python -m tools.download_semantic_model
+```
+
+The model files are cached locally; learner responses are not sent to a
+service. Provisional model-score cutoffs are 0.80 for entailment and 0.95 for
+contradiction; they have not been calibrated. This general-purpose NLI model
+was trained on SNLI and MultiNLI, not validated for K–3 assessment, and its
+scores are supporting evidence, not proof of comprehension or factual
+accuracy. The game has no human-review workflow.
+Model: [cross-encoder/nli-MiniLM2-L6-H768](https://huggingface.co/cross-encoder/nli-MiniLM2-L6-H768),
+Apache-2.0, pinned to revision `b95119ce93d3e065de6214e38cd4a97b0f2f2c6d`.
 
 Progress includes correct and incorrect attempts, separately for aided and
 unaided work. Guided answers, hinted answers, tile use, read-aloud/focus speech

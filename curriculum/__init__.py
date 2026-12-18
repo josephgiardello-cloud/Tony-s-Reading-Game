@@ -1,5 +1,7 @@
 """Curated starter lessons and worlds."""
 from dataclasses import dataclass
+from types import ModuleType
+from typing import Callable, Protocol, cast
 from . import kindergarten, grade1, grade2, grade3
 
 
@@ -16,6 +18,7 @@ class Question:
     pattern: str = ""
     generator: str = ""
     minimum_response_sentences: int = 0
+    semantic_claims: tuple[tuple[str, str], ...] = ()
 
 
 @dataclass(frozen=True)
@@ -34,16 +37,27 @@ class World:
     lessons: tuple[Lesson, ...]
 
 
-def _load(module):
-    def load_question(skill, question):
+class _CurriculumModule(Protocol):
+    GRADE: str
+    NAME: str
+    DESCRIPTION: str
+    LESSONS: tuple[tuple[str, str, str, tuple[tuple[object, ...], ...]], ...]
+
+
+def _load(module: ModuleType) -> World:
+    curriculum = cast(_CurriculumModule, module)
+    question_factory = cast(Callable[..., Question], Question)
+
+    def load_question(skill: str, question: tuple[object, ...]) -> Question:
         if isinstance(question[-1], dict):
-            return Question(skill, *question[:-1], **question[-1])
-        return Question(skill, *question)
+            return question_factory(skill, *question[:-1], **cast(
+                dict[str, object], question[-1]))
+        return question_factory(skill, *question)
 
     lessons = tuple(Lesson(title, skill, teaching, tuple(
         load_question(skill, question) for question in questions
-    )) for title, skill, teaching, questions in module.LESSONS)
-    return World(module.GRADE, module.NAME, module.DESCRIPTION, lessons)
+    )) for title, skill, teaching, questions in curriculum.LESSONS)
+    return World(curriculum.GRADE, curriculum.NAME, curriculum.DESCRIPTION, lessons)
 
 
 WORLDS = tuple(_load(m) for m in (kindergarten, grade1, grade2, grade3))

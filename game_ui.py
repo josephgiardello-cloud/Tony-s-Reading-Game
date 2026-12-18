@@ -8,6 +8,7 @@ from phonics_engine import phonemes
 from curriculum.reading_collection import paired_text_for_passage, text_for_passage
 from placement import PlacementCheck
 from reading_adventure import lesson_progress, make_activity, recommended_lesson
+from semantic_scoring import LocalNliScorer
 from storage import load_profile, save_profile
 from voice import LocalVoice
 from visuals import background, character, companion, font, world_card
@@ -45,6 +46,7 @@ class ReadingUI:
         self.lesson_page = 0
         self.progress_page = 0
         self.activity = None
+        self.semantic_scorer = LocalNliScorer()
         self.placement_check = None
         self.buttons = []
         self.button_art = {}
@@ -311,7 +313,9 @@ class ReadingUI:
         self.go_home()
 
     def start_lesson(self, index):
-        self.activity = make_activity(self.profile, self.world_index, index, self.mode)
+        self.activity = make_activity(
+            self.profile, self.world_index, index, self.mode,
+            semantic_scorer=self.semantic_scorer)
         grade = WORLDS[self.world_index].grade
         completed, total = lesson_progress(self.profile, self.activity.lesson_id, self.activity.lesson)
         changed = False

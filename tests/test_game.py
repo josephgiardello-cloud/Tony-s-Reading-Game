@@ -17,9 +17,11 @@ from phonics_engine import (SIGHT_WORDS, WORD_BANK, blend, check_rhyme, check_se
                             check_spelling, generate_word, phonemes,
                             possible_phonemes, rhyming_words, segment_graphemes)
 from reading_adventure import (Activity, _constructed_response_matches,
-                               _constructed_response_results, lesson_items,
-                               lesson_progress, make_activity, question_id,
-                               recommended_lesson)
+                               _constructed_response_results,
+                               _semantic_constructed_response_results,
+                               lesson_items, lesson_progress, make_activity,
+                               question_id, recommended_lesson)
+from semantic_scoring import LocalNliScorer, NliScores
 from storage import load_profile, save_profile
 from curriculum.reading_collection import (
     TEXTS, paired_text_for_passage, text_for_passage, texts_for_grade,
@@ -27,6 +29,16 @@ from curriculum.reading_collection import (
 
 
 class PhonicsTests(unittest.TestCase):
+    class FakeNliScorer:
+        def __init__(self, scores):
+            self.scores = scores
+
+        def score_pairs(self, pairs):
+            return [
+                self.scores.get(pair, NliScores(0.0, 0.0, 1.0))
+                for pair in pairs
+            ]
+
     def test_constructed_response_matches_required_phrases_and_plural_forms(self):
         self.assertTrue(_constructed_response_matches(
             "Dams slow water. A pond gives animals shelter!",
@@ -61,6 +73,86 @@ class PhonicsTests(unittest.TestCase):
             "Dams hold back stream water and form ponds. Ponds provide animals "
             "with food and shelter.",
             beaver_question.answer))
+
+    def test_semantic_entailment_accepts_an_unlisted_paraphrase(self):
+        lesson = next(
+            lesson for world in WORLDS if world.grade == "3"
+            for lesson in world.lessons
+            if lesson.title == "Constructed reading responses"
+        )
+        question = next(
+            question for question in lesson.questions
+            if question.prompt == "Identify evidence that the river project worked."
+        )
+        response = "The river project made fresh pools where fish can live."
+        response_sentence = response.rstrip(".")
+        fish_pool_claim = dict(question.semantic_claims)["new fish pools"]
+        scorer = self.FakeNliScorer({
+            (response_sentence, fish_pool_claim): NliScores(0.01, 0.98, 0.01),
+        })
+
+        matched, missing, source_conflict = _semantic_constructed_response_results(
+            response, question.answer, question.passage,
+            question.semantic_claims, scorer)
+
+        self.assertEqual(matched, ("new fish pools",))
+        self.assertEqual(
+            missing, ("slower erosion",))
+        self.assertFalse(source_conflict)
+
+    def test_missing_local_model_reports_explicit_setup_command(self):
+        with tempfile.TemporaryDirectory() as model_directory:
+            scorer = LocalNliScorer(Path(model_directory))
+            with self.assertRaisesRegex(
+                    FileNotFoundError, "python -m tools.download_semantic_model"):
+                scorer.score_pairs([("A premise.", "A hypothesis.")])
+
+    def test_activity_discloses_phrase_fallback_when_model_is_missing(self):
+        world_index = next(index for index, world in enumerate(WORLDS)
+                           if world.grade == "3")
+        world = WORLDS[world_index]
+        lesson_index = next(index for index, lesson in enumerate(world.lessons)
+                            if lesson.title == "Constructed reading responses")
+        question = next(
+            question for question in world.lessons[lesson_index].questions
+            if question.prompt == "Summarize Lin's problem and solution."
+        )
+        with tempfile.TemporaryDirectory() as model_directory:
+            activity = make_activity(
+                LearnerProfile(), world_index, lesson_index, "story",
+                semantic_scorer=LocalNliScorer(Path(model_directory)))
+            activity.questions = (question,)
+            response = (
+                "The middle sagged under the toy. She added folded triangles. "
+                "The bridge held the toy."
+            )
+
+            self.assertTrue(activity.answer(response))
+            self.assertIn("using phrase checks", activity.feedback)
+
+    def test_semantic_contradiction_with_passage_blocks_response(self):
+        lesson = next(
+            lesson for world in WORLDS if world.grade == "3"
+            for lesson in world.lessons
+            if lesson.title == "Constructed reading responses"
+        )
+        question = next(
+            question for question in lesson.questions
+            if question.prompt == "Summarize Lin's problem and solution."
+        )
+        response = "The bridge stayed straight under the toy."
+        response_sentence = response.rstrip(".")
+        scorer = self.FakeNliScorer({
+            (question.passage, response_sentence): NliScores(0.98, 0.01, 0.01),
+        })
+
+        matched, missing, source_conflict = _semantic_constructed_response_results(
+            response, question.answer, question.passage,
+            question.semantic_claims, scorer)
+
+        self.assertFalse(matched)
+        self.assertEqual(len(missing), 3)
+        self.assertTrue(source_conflict)
 
     def test_constructed_response_requires_each_phrase_group(self):
         self.assertFalse(_constructed_response_matches(
@@ -117,6 +209,12 @@ class PhonicsTests(unittest.TestCase):
                 "Erosion increased.", "slower erosion"),
         }
         for question in lesson.questions:
+            criteria = tuple(
+                group.partition("=")[0].strip()
+                for group in question.answer.split(";")
+            )
+            self.assertEqual(
+                tuple(label for label, _ in question.semantic_claims), criteria)
             if question.prompt == "Explain the theme of Lin's story.":
                 response = (
                     "Practice helps. Lin tested a bridge. The revised bridge "
@@ -354,6 +452,18 @@ class GameTests(unittest.TestCase):
         generated = activity._generate_question(template, target="cat")
         self.assertEqual(question_id(template, "cat"), question_id(generated))
         self.assertNotEqual(question_id(template, "cat"), question_id(template, "sun"))
+        constructed = next(
+            question for world in WORLDS if world.grade == "3"
+            for lesson in world.lessons for question in lesson.questions
+            if question.kind == "constructed"
+        )
+        self.assertNotEqual(
+            question_id(constructed),
+            question_id(replace(
+                constructed,
+                semantic_claims=constructed.semantic_claims + (("extra", "claim"),),
+            )),
+        )
 
     def test_first_try_progress_retries_and_survives_reload(self):
         lesson = WORLDS[1].lessons[4]
