@@ -183,6 +183,38 @@ class PhonicsTests(unittest.TestCase):
         self.assertIn("the change", activity.feedback)
         self.assertIn("the result", activity.feedback)
 
+    def test_constructed_response_enforces_required_sentence_count(self):
+        world_index = next(index for index, world in enumerate(WORLDS)
+                           if world.grade == "3")
+        world = WORLDS[world_index]
+        lesson_index = next(index for index, lesson in enumerate(world.lessons)
+                            if lesson.title == "Constructed reading responses")
+        lesson = world.lessons[lesson_index]
+        question = next(
+            question for question in lesson.questions
+            if question.prompt == "Retell the river project in two sentences."
+        )
+        self.assertEqual(question.minimum_response_sentences, 2)
+
+        one_sentence = (
+            "Moving water carried soil away, engineers restored bends, "
+            "engineers added stones, erosion slowed, and fish pools formed."
+        )
+        activity = make_activity(
+            LearnerProfile(), world_index, lesson_index, "story", rng=Random(4))
+        activity.questions = (question,)
+        self.assertFalse(activity.answer(one_sentence))
+        self.assertIn("at least 2 sentences", activity.feedback)
+
+        two_sentences = (
+            "Moving water carried soil away, and engineers restored bends. "
+            "Engineers added stones, erosion slowed, and fish pools formed."
+        )
+        activity = make_activity(
+            LearnerProfile(), world_index, lesson_index, "story", rng=Random(4))
+        activity.questions = (question,)
+        self.assertTrue(activity.answer(two_sentences))
+
     def test_segmentation_and_reviewed_sounds(self):
         self.assertEqual(segment_graphemes("ship"), ["sh", "i", "p"])
         self.assertEqual(phonemes("ship"), ["sh", "short i", "p"])

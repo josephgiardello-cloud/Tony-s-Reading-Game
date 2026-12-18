@@ -15,6 +15,7 @@ class Question:
     kind: str = "choice"
     pattern: str = ""
     generator: str = ""
+    minimum_response_sentences: int = 0
 
 
 @dataclass(frozen=True)
@@ -34,8 +35,13 @@ class World:
 
 
 def _load(module):
+    def load_question(skill, question):
+        if isinstance(question[-1], dict):
+            return Question(skill, *question[:-1], **question[-1])
+        return Question(skill, *question)
+
     lessons = tuple(Lesson(title, skill, teaching, tuple(
-        Question(skill, *question) for question in questions
+        load_question(skill, question) for question in questions
     )) for title, skill, teaching, questions in module.LESSONS)
     return World(module.GRADE, module.NAME, module.DESCRIPTION, lessons)
 

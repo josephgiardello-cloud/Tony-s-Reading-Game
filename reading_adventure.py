@@ -52,6 +52,13 @@ def _response_has_phrase(
     return False
 
 
+def _response_sentence_count(response: str) -> int:
+    return sum(
+        bool(_rubric_words(sentence))
+        for sentence in re.split(r"[.!?]+", response)
+    )
+
+
 def _constructed_response_results(
         response: str, rubric: str) -> tuple[tuple[str, ...], tuple[str, ...]]:
     criteria = []
@@ -359,8 +366,18 @@ class Activity:
             correct, feedback = check_rhyme(answer, question.answer)
         elif question.kind == "constructed":
             matched, missing = _constructed_response_results(answer, question.answer)
-            correct = not missing
-            if correct:
+            sentence_count = _response_sentence_count(answer)
+            required_sentences = question.minimum_response_sentences
+            correct = not missing and sentence_count >= required_sentences
+            if sentence_count < required_sentences:
+                sentence_feedback = (
+                    f"Use at least {required_sentences} sentences."
+                )
+                if missing:
+                    feedback = f"{sentence_feedback} Add {', '.join(missing)}."
+                else:
+                    feedback = f"You included the key ideas. {sentence_feedback}"
+            elif correct:
                 feedback = "You included the key ideas from the text."
             elif matched:
                 total = len(matched) + len(missing)
