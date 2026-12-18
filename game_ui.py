@@ -3,7 +3,7 @@ import pygame
 from datetime import datetime, timezone
 
 from curriculum import WORLDS
-from learning import FluencyObservation
+from learning import FluencyObservation, fluency_trend
 from phonics_engine import phonemes
 from curriculum.reading_collection import paired_text_for_passage, text_for_passage
 from placement import PlacementCheck
@@ -73,6 +73,7 @@ class ReadingUI:
         self.fluency_substitutions = ""
         self.fluency_omissions = ""
         self.fluency_insertions = ""
+        self.fluency_reading_number = 1
         self.fluency_reading_time = ""
         self.fluency_substitutions = ""
         self.fluency_omissions = ""
@@ -206,6 +207,11 @@ class ReadingUI:
         self.fluency_self_corrections = ""
         self.fluency_rereading = False
         self.fluency_expression = False
+        self.fluency_reading_number = 1
+        self.fluency_reading_time = ""
+        self.fluency_substitutions = ""
+        self.fluency_omissions = ""
+        self.fluency_insertions = ""
         self.selected = 0
         self.notice = ""
 
@@ -260,6 +266,11 @@ class ReadingUI:
             return
         lesson_title, passage = passages[
             self.fluency_passage_index % len(passages)]
+        self.fluency_reading_number = max(
+            (item.reading_number for item in self.profile.fluency_observations
+             if item.passage == passage),
+            default=0,
+        ) + 1
         observation = FluencyObservation(
             WORLDS[self.fluency_world_index].grade,
             lesson_title,
@@ -274,6 +285,7 @@ class ReadingUI:
             substitutions,
             omissions,
             insertions,
+            self.fluency_reading_number,
         )
         self.profile.record_fluency(observation)
         self.persist()
@@ -652,6 +664,10 @@ class ReadingUI:
                 lesson_title, passage = passages[
                     self.fluency_passage_index % len(passages)]
                 self.text(lesson_title, 270, 165, self.small)
+                existing_reads = sum(
+                    item.passage == passage
+                    for item in self.profile.fluency_observations)
+                self.text(f"Reading {existing_reads + 1}", 550, 165, self.small)
                 y = self.wrap(passage, 60, 220, 980, self.font) + 12
                 self.text("Words read", 60, y)
                 pygame.draw.rect(self.screen, WHITE, (60, y + 35, 300, 55),
@@ -789,6 +805,15 @@ class ReadingUI:
                       f"{latest.correct_words}/{latest.words_read} correct words | "
                       f"{latest.self_corrections} self-corrections | {wpm}",
                       60, 210, self.small)
+            trend = fluency_trend(
+                self.profile.fluency_observations, latest.passage)
+            if trend["reads"] > 1:
+                self.text(
+                    f"Repeated-reading trend: accuracy "
+                    f"{trend['accuracy_change']:+.0%}; "
+                    f"WPM {trend['wpm_change']:+.0f}; "
+                    f"errors {trend['error_change']:+d}",
+                    60, 235, self.small)
         self.text("Weighted mastery / readiness", 725, 245, self.small)
         items = sorted(self.profile.evidence.items())
         if not items:

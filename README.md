@@ -38,6 +38,9 @@ Adults can use **Record oral reading** on the home screen to enter words read,
 correct words, self-corrections, rereading, and expression for a selected
 grade-level connected passage. These observations are separate from automated
 question accuracy and stars and appear in Parent progress.
+Timed readings also record reading time, WPM, substitutions, omissions,
+insertions, and the repeated-reading number for the same passage. Parent
+progress shows accuracy, WPM, error, and repeated-reading trends.
 
 ## Reading text collection
 

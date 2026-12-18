@@ -9,7 +9,7 @@ from pathlib import Path
 
 from curriculum import WORLDS
 from datetime import datetime, timezone
-from learning import (FluencyObservation, LearnerProfile,
+from learning import (FluencyObservation, LearnerProfile, fluency_trend,
                       recommended_skill, remediation_skills,
                       cross_context_mastery, prerequisite_ready)
 from placement import PlacementCheck
@@ -1117,7 +1117,7 @@ class GameTests(unittest.TestCase):
             save_profile(profile, path)
             self.assertEqual(load_profile(path), profile)
             saved = json.loads(path.read_text(encoding="utf-8"))
-            self.assertEqual(saved["version"], 7)
+            self.assertEqual(saved["version"], 8)
             for bad in (["bad-id"], [first, first], [42], first):
                 broken = dict(saved, completed_items={"K:1": bad})
                 path.write_text(json.dumps(broken), encoding="utf-8")
@@ -1176,6 +1176,20 @@ class GameTests(unittest.TestCase):
         self.assertEqual(remediation_skills(skill="RI.3.2"),
                          ("RI.2.2",))
 
+    def test_repeated_fluency_trend_compares_same_passage(self):
+        timestamp = datetime.now(timezone.utc).isoformat()
+        first = FluencyObservation(
+            "3", "Reading", "A short passage.", 20, 18, True, False, 2,
+            timestamp, 60, 1, 1, 0, reading_number=1)
+        second = FluencyObservation(
+            "3", "Reading", "A short passage.", 20, 20, True, True, 0,
+            timestamp, 50, 0, 0, 0, reading_number=2)
+        trend = fluency_trend([first, second], "A short passage.")
+        self.assertEqual(trend["reads"], 2)
+        self.assertAlmostEqual(trend["accuracy_change"], 0.1)
+        self.assertAlmostEqual(trend["wpm_change"], 6.0)
+        self.assertEqual(trend["error_change"], -2)
+
     def test_fluency_observation_is_saved_separately(self):
         observation = FluencyObservation(
             "K", "Read short passages",
@@ -1191,7 +1205,7 @@ class GameTests(unittest.TestCase):
             restored = load_profile(path)
             self.assertEqual(restored.fluency_observations, [observation])
             saved = json.loads(path.read_text(encoding="utf-8"))
-            self.assertEqual(saved["version"], 7)
+            self.assertEqual(saved["version"], 8)
 
     def test_fluency_observation_rejects_invalid_counts(self):
         with tempfile.TemporaryDirectory() as directory:

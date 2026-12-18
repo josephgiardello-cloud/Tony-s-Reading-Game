@@ -22,7 +22,7 @@ def load_profile(path: Path | None = None) -> LearnerProfile:
     try:
         with path.open(encoding="utf-8") as file:
             data = json.load(file)
-        if not isinstance(data, dict) or type(data.get("version")) is not int or data["version"] not in (1, 2, 3, 4, 5, 6, 7):
+        if not isinstance(data, dict) or type(data.get("version")) is not int or data["version"] not in (1, 2, 3, 4, 5, 6, 7, 8):
             raise ValueError("Unsupported save format")
         evidence, stars = data["evidence"], data["stars"]
         if not isinstance(evidence, dict) or not isinstance(stars, dict):
@@ -122,6 +122,11 @@ def load_profile(path: Path | None = None) -> LearnerProfile:
                         observation_fields[field] = 0
                     if type(observation_fields[field]) is not int or observation_fields[field] < 0:
                         raise ValueError(f"Invalid fluency {field}")
+                if "reading_number" not in observation_fields:
+                    observation_fields["reading_number"] = 1
+                if (type(observation_fields["reading_number"]) is not int or
+                        observation_fields["reading_number"] < 1):
+                    raise ValueError("Invalid reading number")
                 fluency_observations.append(FluencyObservation(**observation_fields))
         misconceptions = data.get("misconceptions", {}) if data["version"] >= 6 else {}
         if not isinstance(misconceptions, dict) or any(
@@ -144,7 +149,7 @@ def load_profile(path: Path | None = None) -> LearnerProfile:
 def save_profile(profile: LearnerProfile, path: Path | None = None) -> None:
     path = path or default_path()
     path.parent.mkdir(parents=True, exist_ok=True)
-    data = {"version": 7, "evidence": {k: vars(v) for k, v in profile.evidence.items()},
+    data = {"version": 8, "evidence": {k: vars(v) for k, v in profile.evidence.items()},
             "stars": profile.stars, "name": profile.name, "grade": profile.grade,
             "history": [vars(item) for item in profile.history],
             "placement": profile.placement,

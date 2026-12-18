@@ -47,6 +47,7 @@ class FluencyObservation:
     substitutions: int = 0
     omissions: int = 0
     insertions: int = 0
+    reading_number: int = 1
 
     @property
     def accuracy(self) -> float:
@@ -57,6 +58,26 @@ class FluencyObservation:
         if not self.reading_time_seconds:
             return 0.0
         return self.correct_words * 60 / self.reading_time_seconds
+
+
+def fluency_trend(observations: list["FluencyObservation"],
+                  passage: str) -> dict[str, float | int]:
+    repeated = sorted(
+        (item for item in observations if item.passage == passage),
+        key=lambda item: (item.reading_number, item.timestamp),
+    )
+    if not repeated:
+        return {"reads": 0, "accuracy_change": 0.0,
+                "wpm_change": 0.0, "error_change": 0}
+    first, latest = repeated[0], repeated[-1]
+    first_errors = first.substitutions + first.omissions + first.insertions
+    latest_errors = latest.substitutions + latest.omissions + latest.insertions
+    return {
+        "reads": len(repeated),
+        "accuracy_change": latest.accuracy - first.accuracy,
+        "wpm_change": latest.words_per_minute - first.words_per_minute,
+        "error_change": latest_errors - first_errors,
+    }
 
 
 @dataclass
