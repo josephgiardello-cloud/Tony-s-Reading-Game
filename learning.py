@@ -12,6 +12,23 @@ class Evidence:
     activity: str
 
 
+@dataclass(frozen=True)
+class FluencyObservation:
+    grade: str
+    lesson_title: str
+    passage: str
+    words_read: int
+    correct_words: int
+    rereading: bool
+    expression: bool
+    self_corrections: int
+    timestamp: str
+
+    @property
+    def accuracy(self) -> float:
+        return self.correct_words / self.words_read if self.words_read else 0.0
+
+
 @dataclass
 class SkillEvidence:
     correct: int = 0
@@ -72,6 +89,7 @@ class LearnerProfile:
     completed_items: dict[str, set[str]] = field(default_factory=dict)
     retry_items: dict[str, set[str]] = field(default_factory=dict)
     active_lessons: dict[str, int] = field(default_factory=dict)
+    fluency_observations: list[FluencyObservation] = field(default_factory=list)
 
     def record(self, skill: str, correct: bool, aided: bool, activity: str = "practice") -> None:
         self.evidence.setdefault(skill, SkillEvidence()).record(correct, aided)
@@ -92,3 +110,6 @@ class LearnerProfile:
     def retry_item(self, lesson_id: str, item_id: str) -> None:
         if item_id not in self.completed_items.get(lesson_id, set()):
             self.retry_items.setdefault(lesson_id, set()).add(item_id)
+
+    def record_fluency(self, observation: FluencyObservation) -> None:
+        self.fluency_observations.append(observation)

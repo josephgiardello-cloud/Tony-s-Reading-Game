@@ -479,6 +479,33 @@ class UISmokeTests(unittest.TestCase):
         finally:
             pygame.quit()
 
+    def test_adult_fluency_observation_can_be_saved(self):
+        pygame.init()
+        try:
+            profile = LearnerProfile()
+            ui = ReadingUI(pygame.display.set_mode((WIDTH, HEIGHT)), profile)
+            ui.start_fluency()
+            ui.fluency_words_read = "12"
+            ui.fluency_correct_words = "10"
+            ui.fluency_self_corrections = "2"
+            ui.fluency_rereading = True
+            ui.fluency_expression = True
+            with patch("game_ui.save_profile"):
+                ui.save_fluency()
+            self.assertEqual(len(profile.fluency_observations), 1)
+            observation = profile.fluency_observations[0]
+            self.assertEqual(observation.words_read, 12)
+            self.assertEqual(observation.correct_words, 10)
+            self.assertEqual(observation.accuracy, 10 / 12)
+            ui.back()
+            ui.show_progress()
+            with patch.object(ui, "text", wraps=ui.text) as text:
+                ui.render()
+            lines = [call.args[0] for call in text.call_args_list]
+            self.assertTrue(any("Latest oral reading: 83%" in line for line in lines))
+        finally:
+            pygame.quit()
+
     def test_progress_overview_shows_saved_counts_and_pages(self):
         pygame.init()
         try:

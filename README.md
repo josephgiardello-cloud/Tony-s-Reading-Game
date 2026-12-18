@@ -34,6 +34,10 @@ and skills.
 The K–1 scope now includes a complete uppercase/lowercase letter-name lesson,
 expanded Kindergarten story and informational passages, and Grade 1 story
 detail/retelling and informational main-topic/detail lessons.
+Adults can use **Record oral reading** on the home screen to enter words read,
+correct words, self-corrections, rereading, and expression for a selected
+grade-level connected passage. These observations are separate from automated
+question accuracy and stars and appear in Parent progress.
 Set a local nickname and grade using the reader profile button on the home
 screen. The grade is informational; all worlds remain available.
 

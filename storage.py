@@ -7,7 +7,7 @@ from pathlib import Path
 import tempfile
 
 from curriculum import WORLDS
-from learning import Evidence, LearnerProfile, SkillEvidence
+from learning import Evidence, FluencyObservation, LearnerProfile, SkillEvidence
 
 
 def default_path() -> Path:
@@ -22,7 +22,7 @@ def load_profile(path: Path | None = None) -> LearnerProfile:
     try:
         with path.open(encoding="utf-8") as file:
             data = json.load(file)
-        if not isinstance(data, dict) or type(data.get("version")) is not int or data["version"] not in (1, 2, 3, 4):
+        if not isinstance(data, dict) or type(data.get("version")) is not int or data["version"] not in (1, 2, 3, 4, 5):
             raise ValueError("Unsupported save format")
         evidence, stars = data["evidence"], data["stars"]
         if not isinstance(evidence, dict) or not isinstance(stars, dict):
@@ -91,8 +91,35 @@ def load_profile(path: Path | None = None) -> LearnerProfile:
                 not 0 <= index < len(worlds[grade].lessons)
                 for grade, index in active_lessons.items()):
             raise ValueError("Invalid active lesson")
+        fluency_observations = []
+        if data["version"] >= 5:
+            raw_observations = data.get("fluency_observations", [])
+            if not isinstance(raw_observations, list):
+                raise ValueError("Invalid fluency observations")
+            fields = ("grade", "lesson_title", "passage", "words_read",
+                      "correct_words", "rereading", "expression",
+                      "self_corrections", "timestamp")
+            for item in raw_observations:
+                if not isinstance(item, dict) or set(item) != set(fields):
+                    raise ValueError("Invalid fluency observation")
+                if (item["grade"] not in worlds or
+                        not isinstance(item["lesson_title"], str) or
+                        not isinstance(item["passage"], str) or
+                        type(item["words_read"]) is not int or item["words_read"] < 1 or item["words_read"] > 1000 or
+                        type(item["correct_words"]) is not int or
+                        not 0 <= item["correct_words"] <= item["words_read"] or
+                        type(item["rereading"]) is not bool or
+                        type(item["expression"]) is not bool or
+                        type(item["self_corrections"]) is not int or item["self_corrections"] < 0 or
+                        not isinstance(item["timestamp"], str)):
+                    raise ValueError("Invalid fluency observation fields")
+                timestamp = datetime.fromisoformat(item["timestamp"])
+                if timestamp.utcoffset() is None:
+                    raise ValueError("Fluency timestamp must include a timezone")
+                fluency_observations.append(FluencyObservation(**item))
         return LearnerProfile(parsed, stars, name, grade, history, placement,
-                              completed_items, retry_items, active_lessons)
+                              completed_items, retry_items, active_lessons,
+                              fluency_observations)
     except (OSError, ValueError, KeyError, TypeError) as exc:
         raise ValueError(f"Could not load progress from {path}: {exc}") from exc
 
@@ -100,13 +127,14 @@ def load_profile(path: Path | None = None) -> LearnerProfile:
 def save_profile(profile: LearnerProfile, path: Path | None = None) -> None:
     path = path or default_path()
     path.parent.mkdir(parents=True, exist_ok=True)
-    data = {"version": 4, "evidence": {k: vars(v) for k, v in profile.evidence.items()},
+    data = {"version": 5, "evidence": {k: vars(v) for k, v in profile.evidence.items()},
             "stars": profile.stars, "name": profile.name, "grade": profile.grade,
             "history": [vars(item) for item in profile.history],
             "placement": profile.placement,
             "completed_items": {k: sorted(v) for k, v in profile.completed_items.items() if v},
             "retry_items": {k: sorted(v) for k, v in profile.retry_items.items() if v},
-            "active_lessons": profile.active_lessons}
+            "active_lessons": profile.active_lessons,
+            "fluency_observations": [vars(item) for item in profile.fluency_observations]}
     temp_name = None
     try:
         with tempfile.NamedTemporaryFile("w", encoding="utf-8", dir=path.parent,

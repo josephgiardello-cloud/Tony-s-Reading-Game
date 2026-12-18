@@ -8,7 +8,8 @@ from random import Random
 from pathlib import Path
 
 from curriculum import WORLDS
-from learning import LearnerProfile, recommended_skill
+from datetime import datetime, timezone
+from learning import FluencyObservation, LearnerProfile, recommended_skill
 from placement import PlacementCheck
 from phonics_engine import (SIGHT_WORDS, WORD_BANK, blend, check_rhyme, check_segmentation,
                             check_spelling, generate_word, phonemes,
@@ -1052,7 +1053,7 @@ class GameTests(unittest.TestCase):
             save_profile(profile, path)
             self.assertEqual(load_profile(path), profile)
             saved = json.loads(path.read_text(encoding="utf-8"))
-            self.assertEqual(saved["version"], 4)
+            self.assertEqual(saved["version"], 5)
             for bad in (["bad-id"], [first, first], [42], first):
                 broken = dict(saved, completed_items={"K:1": bad})
                 path.write_text(json.dumps(broken), encoding="utf-8")
@@ -1064,6 +1065,45 @@ class GameTests(unittest.TestCase):
                 load_profile(path)
             broken = dict(saved, active_lessons={"K": 999})
             path.write_text(json.dumps(broken), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                load_profile(path)
+
+    def test_fluency_observation_is_saved_separately(self):
+        observation = FluencyObservation(
+            "K", "Read short passages",
+            "Mia threw a red ball. Her dog ran and brought it back.",
+            12, 10, True, True, 2,
+            datetime.now(timezone.utc).isoformat())
+        profile = LearnerProfile()
+        profile.record_fluency(observation)
+        self.assertEqual(observation.accuracy, 10 / 12)
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "progress.json"
+            save_profile(profile, path)
+            restored = load_profile(path)
+            self.assertEqual(restored.fluency_observations, [observation])
+            saved = json.loads(path.read_text(encoding="utf-8"))
+            self.assertEqual(saved["version"], 5)
+
+    def test_fluency_observation_rejects_invalid_counts(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "progress.json"
+            bad_observations = {
+                "grade": "K",
+                "lesson_title": "Read short passages",
+                "passage": "Sam saw a bug.",
+                "words_read": 4,
+                "correct_words": 5,
+                "rereading": False,
+                "expression": True,
+                "self_corrections": 0,
+                "timestamp": datetime.now(timezone.utc).isoformat(),
+            }
+            profile = LearnerProfile()
+            save_profile(profile, path)
+            saved = json.loads(path.read_text(encoding="utf-8"))
+            saved["fluency_observations"] = [bad_observations]
+            path.write_text(json.dumps(saved), encoding="utf-8")
             with self.assertRaises(ValueError):
                 load_profile(path)
 

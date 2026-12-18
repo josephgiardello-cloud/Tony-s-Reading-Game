@@ -1,7 +1,9 @@
 """Pygame presentation; all game rules live outside the display layer."""
 import pygame
+from datetime import datetime, timezone
 
 from curriculum import WORLDS
+from learning import FluencyObservation
 from phonics_engine import phonemes
 from placement import PlacementCheck
 from reading_adventure import lesson_progress, make_activity, recommended_lesson
@@ -56,6 +58,16 @@ class ReadingUI:
         self.tile_mode = False
         self.profile_name = profile.name
         self.profile_grade = profile.grade
+        self.fluency_world_index = next(
+            (index for index, world in enumerate(WORLDS) if world.grade == profile.grade),
+            0)
+        self.fluency_passage_index = 0
+        self.fluency_field = "words_read"
+        self.fluency_words_read = ""
+        self.fluency_correct_words = ""
+        self.fluency_self_corrections = ""
+        self.fluency_rereading = False
+        self.fluency_expression = False
 
     def persist(self):
         try:
@@ -148,6 +160,80 @@ class ReadingUI:
         self.progress_page = 0
         self.selected = 0
         self.notice = ""
+
+    def start_fluency(self):
+        self.page = "fluency"
+        self.fluency_world_index = next(
+            (index for index, world in enumerate(WORLDS) if world.grade == self.profile.grade),
+            0)
+        self.fluency_passage_index = 0
+        self.fluency_field = "words_read"
+        self.fluency_words_read = ""
+        self.fluency_correct_words = ""
+        self.fluency_self_corrections = ""
+        self.fluency_rereading = False
+        self.fluency_expression = False
+        self.selected = 0
+        self.notice = ""
+
+    def fluency_passages(self):
+        world = WORLDS[self.fluency_world_index]
+        passages = []
+        for lesson in world.lessons:
+            for question in lesson.questions:
+                if question.passage and question.passage not in passages:
+                    passages.append((lesson.title, question.passage))
+        return passages
+
+    def change_fluency_world(self):
+        self.fluency_world_index = (self.fluency_world_index + 1) % len(WORLDS)
+        self.fluency_passage_index = 0
+        self.notice = ""
+
+    def change_fluency_passage(self, delta):
+        passages = self.fluency_passages()
+        if passages:
+            self.fluency_passage_index = (
+                (self.fluency_passage_index + delta) % len(passages))
+        self.notice = ""
+
+    def save_fluency(self):
+        try:
+            words_read = int(self.fluency_words_read)
+            correct_words = int(self.fluency_correct_words)
+            self_corrections = int(self.fluency_self_corrections or "0")
+        except ValueError:
+            self.notice = "Enter whole numbers for words read, correct words, and self-corrections."
+            return
+        if words_read < 1 or words_read > 1000:
+            self.notice = "Words read must be from 1 to 1000."
+            return
+        if correct_words < 0 or correct_words > words_read:
+            self.notice = "Correct words must be between 0 and words read."
+            return
+        if self_corrections < 0:
+            self.notice = "Self-corrections cannot be negative."
+            return
+        passages = self.fluency_passages()
+        if not passages:
+            self.notice = "Choose a world that has connected text."
+            return
+        lesson_title, passage = passages[
+            self.fluency_passage_index % len(passages)]
+        observation = FluencyObservation(
+            WORLDS[self.fluency_world_index].grade,
+            lesson_title,
+            passage,
+            words_read,
+            correct_words,
+            self.fluency_rereading,
+            self.fluency_expression,
+            self_corrections,
+            datetime.now(timezone.utc).isoformat(),
+        )
+        self.profile.record_fluency(observation)
+        self.persist()
+        self.notice = "Oral reading observation saved."
 
     def change_progress_page(self, delta):
         pages = max(1, (len(self.profile.evidence) + SKILLS_PER_PAGE - 1) // SKILLS_PER_PAGE)
@@ -279,6 +365,17 @@ class ReadingUI:
                     ". ".join(lesson.title for lesson in lessons[start:start + LESSONS_PER_PAGE]))
         if self.page == "profile":
             return f"Reader profile. Name {self.profile_name}. Grade {self.profile_grade}."
+        if self.page == "fluency":
+            world = WORLDS[self.fluency_world_index]
+            passages = self.fluency_passages()
+            if passages:
+                lesson_title, passage = passages[
+                    self.fluency_passage_index % len(passages)]
+                return (f"Adult oral reading observation. Grade {world.grade}. "
+                        f"{lesson_title}. Passage: {passage}. Enter words read, "
+                        "correct words, and self-corrections. This is separate from "
+                        "automated comprehension accuracy.")
+            return "Adult oral reading observation. Choose a grade with connected text."
         if self.page == "progress":
             items = sorted(self.profile.evidence.items())
             start = self.progress_page * SKILLS_PER_PAGE
@@ -288,9 +385,15 @@ class ReadingUI:
                        f"{'ready' if e.ready else 'practicing'}."
                        for skill, e in items[start:start + SKILLS_PER_PAGE]]
             completed, total = self.curriculum_progress()
+            fluency = ""
+            if self.profile.fluency_observations:
+                latest = self.profile.fluency_observations[-1]
+                fluency = (f" Latest oral reading accuracy "
+                           f"{int(latest.accuracy * 100)} percent.")
             return (f"Reader progress. {completed} of {total} lessons complete. "
                     f"{sum(self.profile.stars.values())} best story stars. " +
-                    (" ".join(details) if details else "No practice recorded yet."))
+                    (" ".join(details) if details else "No practice recorded yet.") +
+                    fluency)
         if self.page == "placement":
             check = self.placement_check
             if check.complete:
@@ -464,6 +567,8 @@ class ReadingUI:
                       100, 420, 900)
             self.button(f"Reader: {self.profile.name} | Grade {self.profile.grade}",
                         (100, 525, 500, 60), self.edit_profile)
+            self.button("Record oral reading", (625, 465, 350, 50),
+                        self.start_fluency, GREEN)
             self.button("Parent progress", (625, 525, 350, 60), self.show_progress)
             voice_label = "Turn local voice off" if self.voice.enabled else "Enable local voice"
             self.button(voice_label, (100, 600, 300, 50), self.toggle_voice, GREEN)
@@ -479,6 +584,56 @@ class ReadingUI:
             self.button("Cancel", (320, 485, 180, 60), self.back)
             if self.notice:
                 self.text(self.notice, 60, 560, self.small)
+        elif self.page == "fluency":
+            self.text("Adult oral reading observation", 60, 105, self.title_font)
+            world = WORLDS[self.fluency_world_index]
+            self.button(f"Grade {world.grade}", (60, 155, 180, 50),
+                        self.change_fluency_world, GREEN)
+            passages = self.fluency_passages()
+            if passages:
+                lesson_title, passage = passages[
+                    self.fluency_passage_index % len(passages)]
+                self.text(lesson_title, 270, 165, self.small)
+                y = self.wrap(passage, 60, 220, 980, self.font) + 12
+                self.text("Words read", 60, y)
+                pygame.draw.rect(self.screen, WHITE, (60, y + 35, 300, 55),
+                                 border_radius=8)
+                self.button("", (60, y + 35, 300, 55),
+                            lambda: setattr(self, "fluency_field", "words_read"))
+                self.text(self.fluency_words_read or "_", 75, y + 47)
+                self.text("Correct words", 390, y)
+                pygame.draw.rect(self.screen, WHITE, (390, y + 35, 300, 55),
+                                 border_radius=8)
+                self.button("", (390, y + 35, 300, 55),
+                            lambda: setattr(self, "fluency_field", "correct_words"))
+                self.text(self.fluency_correct_words or "_", 405, y + 47)
+                self.text("Self-corrections", 720, y)
+                pygame.draw.rect(self.screen, WHITE, (720, y + 35, 300, 55),
+                                 border_radius=8)
+                self.button("", (720, y + 35, 300, 55),
+                            lambda: setattr(self, "fluency_field", "self_corrections"))
+                self.text(self.fluency_self_corrections or "0", 735, y + 47)
+                toggles_y = y + 105
+                reread_label = "Rereading: Yes" if self.fluency_rereading else "Rereading: No"
+                expression_label = "Expression: Yes" if self.fluency_expression else "Expression: No"
+                self.button(reread_label, (60, toggles_y, 300, 50),
+                            lambda: setattr(self, "fluency_rereading", not self.fluency_rereading),
+                            GREEN)
+                self.button(expression_label, (390, toggles_y, 300, 50),
+                            lambda: setattr(self, "fluency_expression", not self.fluency_expression),
+                            GREEN)
+                self.button("Previous passage", (60, 580, 220, 50),
+                            lambda: self.change_fluency_passage(-1))
+                self.button("Next passage", (300, 580, 220, 50),
+                            lambda: self.change_fluency_passage(1))
+                self.button("Save observation", (540, 580, 250, 50),
+                            self.save_fluency, GREEN)
+                self.button("Back", (810, 580, 160, 50), self.back)
+            else:
+                self.text("No connected text is available for this grade.", 60, 220)
+                self.button("Back", (60, 580, 160, 50), self.back)
+            if self.notice:
+                self.text(self.notice, 60, 630, self.small)
         elif self.page == "progress":
             self.render_progress()
         elif self.page == "worlds":
@@ -551,13 +706,20 @@ class ReadingUI:
         completed, total = self.curriculum_progress()
         self.text(f"Story stars: {sum(self.profile.stars.values())} | "
                   f"Lessons complete: {completed}/{total}", 60, 188, self.small)
-        self.text("Weighted mastery / readiness", 725, 211, self.small)
+        if self.profile.fluency_observations:
+            latest = self.profile.fluency_observations[-1]
+            accuracy = int(latest.accuracy * 100)
+            self.text(f"Latest oral reading: {accuracy}% accuracy | "
+                      f"{latest.correct_words}/{latest.words_read} correct words | "
+                      f"{latest.self_corrections} self-corrections",
+                      60, 210, self.small)
+        self.text("Weighted mastery / readiness", 725, 245, self.small)
         items = sorted(self.profile.evidence.items())
         if not items:
             self.text("No practice recorded yet.", 60, 265)
         start = self.progress_page * SKILLS_PER_PAGE
         for row, (skill, evidence) in enumerate(items[start:start + SKILLS_PER_PAGE]):
-            y = 235 + row * 60
+            y = 265 + row * 60
             pygame.draw.rect(self.screen, WHITE, (55, y, 990, 53), border_radius=8)
             self.text(skill, 70, y + 6, self.small)
             self.text(f"Unaided C/I: {evidence.correct}/{evidence.incorrect}", 230, y + 6, self.small)
@@ -765,6 +927,14 @@ class ReadingUI:
             elif event.key in (pygame.K_RETURN, pygame.K_SPACE) and self.buttons and not (
                     event.key == pygame.K_SPACE and self.page == "profile"):
                 self.buttons[self.selected][1]()
+            elif self.page == "fluency":
+                field_name = self.fluency_field
+                current = getattr(self, f"fluency_{field_name}")
+                if event.key == pygame.K_BACKSPACE:
+                    setattr(self, f"fluency_{field_name}", current[:-1])
+                elif getattr(event, "unicode", "").isdigit():
+                    if len(current) < 4:
+                        setattr(self, f"fluency_{field_name}", current + event.unicode)
             elif self.page == "profile":
                 if event.key == pygame.K_BACKSPACE:
                     self.profile_name = self.profile_name[:-1]

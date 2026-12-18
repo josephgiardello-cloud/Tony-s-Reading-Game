@@ -187,7 +187,7 @@ and accessible; a coverage checkbox must not be presented as student mastery.
 | RF.1.3f Inflectional endings | P | Inflectional endings practices selected -s, -ed, and -ing words. Add reading varied inflected words in and out of context. |
 | RF.1.3g Irregular words | P | Sight words contains selected common words. Add a broader grade-appropriate set and independent reading in connected text. |
 | RF.1.4a Purpose and understanding | P | Read beginning blends supplies two short passages but questions ask about sounds. Add varied grade-level texts with purpose and comprehension checks. |
-| RF.1.4b Oral fluency | P | The teaching card asks for repeated reading with an adult listening. Add adult-observed recording of accuracy, appropriate rate, and expression over repeated readings. |
+| RF.1.4b Oral fluency | P | The app now provides adult-entered recording of accuracy, self-corrections, rereading, and expression for selected passages. Appropriate rate and timed words per minute remain separate from the current observation. |
 | RF.1.4c Confirm and self-correct | M | Add modeled and practiced rereading to confirm or correct word recognition and understanding using context. |
 
 ### Writing (W)
