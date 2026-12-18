@@ -17,6 +17,7 @@ from phonics_engine import (SIGHT_WORDS, WORD_BANK, blend, check_rhyme, check_se
 from reading_adventure import (Activity, lesson_items, lesson_progress, make_activity,
                                question_id, recommended_lesson)
 from storage import load_profile, save_profile
+from curriculum.reading_collection import TEXTS, texts_for_grade
 
 
 class PhonicsTests(unittest.TestCase):
@@ -656,6 +657,48 @@ class GameTests(unittest.TestCase):
             self.assertGreaterEqual(
                 max(passages.count(passage) for passage in set(passages)), 2)
 
+    def test_reading_collection_is_structured_and_varied_by_grade(self):
+        self.assertEqual(len(TEXTS), 14)
+        for grade in ("K", "1", "2", "3"):
+            texts = texts_for_grade(grade)
+            self.assertGreaterEqual(len(texts), 3)
+            self.assertGreaterEqual(len({text.kind for text in texts}), 2)
+            self.assertGreaterEqual(len({text.genre for text in texts}), 2)
+            self.assertGreaterEqual(len({text.subject for text in texts}), 2)
+            self.assertTrue(all(len(text.paragraphs) >= 2 for text in texts))
+            self.assertTrue(all(text.features for text in texts))
+            self.assertTrue(all(len(text.questions) >= 3 for text in texts))
+            for text in texts:
+                ids = {question.answer for question in text.questions}
+                self.assertGreaterEqual(len(ids), 3)
+                for question in text.questions:
+                    self.assertIn(question.answer, question.choices)
+        pairs = [text for text in TEXTS if text.paired_with]
+        self.assertGreaterEqual(len(pairs), 6)
+        ids = {text.id for text in TEXTS}
+        self.assertTrue(all(text.paired_with in ids for text in pairs))
+
+    def test_collection_passages_are_used_in_curriculum_lessons(self):
+        lesson_titles = {
+            "K": "Read short passages",
+            "1": ("Story details and retelling", "Informational details"),
+            "2": "Informational texts",
+            "3": ("Retell a story", "Informational texts"),
+        }
+        for grade, titles in lesson_titles.items():
+            world = next(world for world in WORLDS if world.grade == grade)
+            if isinstance(titles, str):
+                titles = (titles,)
+            used = set()
+            for title in titles:
+                lesson = next(lesson for lesson in world.lessons
+                              if lesson.title == title)
+                used.update(question.passage for question in lesson.questions
+                            if question.passage)
+            collection_used = {text.passage for text in texts_for_grade(grade)
+                               if text.passage in used}
+            self.assertGreaterEqual(len(collection_used), 2)
+
     def test_comprehension_lessons_cover_distinct_passages_and_skills(self):
         lesson_specs = (
             ("2", "Informational texts", "RI.2.2", {
@@ -681,7 +724,7 @@ class GameTests(unittest.TestCase):
                 self.assertGreaterEqual(len(lesson.questions), 8)
                 passages = [question.passage for question in lesson.questions]
                 self.assertTrue(all(passages))
-                self.assertEqual(len(passages), len(set(passages)))
+                self.assertGreaterEqual(len(set(passages)), 3)
                 self.assertTrue(required_prompts <= {
                     question.prompt for question in lesson.questions
                 })

@@ -811,7 +811,7 @@ class ReadingUI:
             self.text(label, 270, 205, self.small)
             y = 240
             if q.passage:
-                y = self.wrap(q.passage, 270, y, 755, self.font) + 8
+                y = self.wrap(q.passage, 270, y, 755, self.small) + 8
             y = self.wrap(q.prompt, 270, y, 755, self.font) + 10
             if self.show_hint:
                 y = self.wrap("Hint: " + q.hint, 270, y, 755, self.small) + 5

@@ -1,3 +1,6 @@
+from .reading_collection import comprehension_question_tuples
+
+
 GRADE = "K"
 NAME = "Letter Land"
 DESCRIPTION = "Help Tony find the sounds hiding in Letter Land!"
@@ -214,6 +217,9 @@ LESSONS = (
         ("What does the passage teach?", ("Burrow is shelter", "Rabbit flies", "Eat rocks"), "Burrow is shelter", "Find the main topic.", (), "A rabbit rests in a burrow. The burrow is shelter from bad weather."),
         ("What does a seed need to grow?", ("water", "a balloon", "snow boots"), "water", "Look for what helps the seed.", (), "A seed needs soil and water. With warmth, the seed begins to grow."),
         ("What happens after the seed grows?", ("It becomes a plant", "It turns into a rock", "It flies away"), "It becomes a plant", "Use the events in order.", (), "A seed rests in soil. It gets water and warmth. It begins to grow into a plant."),
+        *comprehension_question_tuples("K-1-rainy-picnic"),
+        *comprehension_question_tuples("K-1-butterfly"),
+        *comprehension_question_tuples("K-1-seed"),
     )),
     ("Print concepts", "RF.K.1", "Print carries a message. English print goes from left to right and top to bottom. Spaces mark word boundaries; letters make words, and words make sentences.", (
         ("Where do you start reading an English line?", ("left", "right", "bottom"), "left", "Follow the words across the line."),

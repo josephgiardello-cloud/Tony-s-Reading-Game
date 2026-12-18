@@ -1,3 +1,6 @@
+from .reading_collection import comprehension_question_tuples
+
+
 GRADE = "1"
 NAME = "Blend Bay"
 DESCRIPTION = "Sail with Tony and blend sounds into words!"
@@ -55,6 +58,7 @@ LESSONS = (
         ("What happened after Ava finished the book?", ("She returned it", "She bought a kite", "She planted a seed"), "She returned it", "Find the next event.", (), "Ava finished a book about birds. She took it to the desk and left the library."),
         ("Which detail tells where Ava returned the book?", ("The desk", "The bus stop", "The park"), "The desk", "Look for the location.", (), "Ava finished a book about birds. She took it to the desk and left the library."),
         ("What lesson could the story support?", ("Return things", "Never read", "Leave tasks"), "Return things", "Think about Ava's helpful action.", (), "Ava finished a book about birds. She took it to the desk and left the library."),
+        *comprehension_question_tuples("G1-1-lost-mitten"),
     )),
     ("Informational details", "RI.1.2", "Informational passages teach facts. Find the topic and important details that explain it.", (
         ("What is the passage mostly about?", ("Worms help soil", "Birds build nests", "Rainbows form"), "Worms help soil", "Look for the idea repeated by the details.", (), "Earthworms move through soil. Their tunnels let air and water reach plant roots."),
@@ -65,6 +69,8 @@ LESSONS = (
         ("What does sunlight help a plant do?", ("make food", "grow wings", "make soil"), "make food", "Use the nearby fact.", (), "Leaves catch sunlight. Plants use sunlight, water, and air to make food."),
         ("Which detail helps explain the main topic?", ("Leaves catch light", "Birds build bridges", "Fish wear hats"), "Leaves catch light", "Choose a supporting plant fact.", (), "Leaves catch sunlight. Plants use sunlight, water, and air to make food."),
         ("What unfamiliar word means travel by seasons?", ("migrate", "gather", "rest"), "migrate", "Use the nearby sentence for a clue.", (), "Some birds migrate in changing seasons. They move to places with warmer weather and more food."),
+        *comprehension_question_tuples("G1-1-moon-owls"),
+        *comprehension_question_tuples("G1-1-squirrel"),
     )),
     ("Digraph sounds", "RF.1.3a", "A consonant digraph has two letters spelling one sound: sh, ch, or th.", (
         ("Which word begins with /ch/?", ("chip", "ship", "thin"), "chip", "Say each word. Compare the first sound with the prompt."),

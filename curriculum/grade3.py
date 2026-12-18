@@ -1,3 +1,6 @@
+from .reading_collection import comprehension_question_tuples
+
+
 GRADE = "3"
 NAME = "Chapter Peaks"
 DESCRIPTION = "Climb the peaks by reading and thinking about stories."
@@ -11,6 +14,7 @@ LESSONS = (
         ("Why did Omar use a flashlight?", ("The room was dark", "It was sunny", "He was outdoors"), "The room was dark", "Look at the room.", (), "The lights went out. Omar used a flashlight to find the door."),
         ("What did the class collect?", ("Fallen leaves", "Sea shells", "Smooth stones"), "Fallen leaves", "Find what they gathered.", (), "The class gathered fallen leaves. They sorted them by shape."),
         ("What did the class do with the leaves?", ("Sorted by shape", "Threw them away", "Put them in soup"), "Sorted by shape", "Read the second sentence.", (), "The class gathered fallen leaves. They sorted them by shape."),
+        *comprehension_question_tuples("G3-river-poem"),
     )),
     ("Syllables and sight words", "RF.3.3", "Longer words have syllable beats. Common words can have surprising spellings.", (
         ("How many syllables are in sunset?", ("1", "2", "3"), "2", "Say the word aloud and count a clap for each beat."),
@@ -167,6 +171,7 @@ LESSONS = (
         ("What happened after the wheel came off?", ("Dad helped fix it", "The bike was sold", "Sam went swimming"), "Dad helped fix it", "Look for what happened next.", (), "A wheel came off Sam's toy. Dad helped Sam fix it, and they played again."),
         ("Which event happened last?", ("Seeds sprouted", "Nia filled a pot", "Nia watered seeds"), "Seeds sprouted", "Read the events in order.", (), "Nia filled a pot with soil. She planted and watered seeds. A week later, sprouts appeared."),
         ("What lesson fits the story?", ("Keep trying", "Never ask for help", "Always hurry"), "Keep trying", "Notice what Lin did after her first try.", (), "Lin's paper bridge fell. She tried a new fold, and the bridge held a small toy."),
+        *comprehension_question_tuples("G3-bridge"),
     )),
     ("Informational texts", "RI.3.2", "Informational texts explain a topic. Find the main idea and notice which details support it.", (
         ("What is the passage mostly about?", ("Tree rings give clues", "Leaves change color", "Forests need rain"), "Tree rings give clues", "Look for what the rings can tell us.", (), "A tree forms a ring each year. Wide rings often mean it had enough water and sunlight."),
@@ -177,5 +182,7 @@ LESSONS = (
         ("What change does this passage explain?", ("Evaporation", "How rocks grow", "How birds sleep"), "Evaporation", "Look for what happens to liquid water.", (), "Heat can turn liquid water into water vapor. This change is called evaporation."),
         ("Which detail explains how a seed travels?", ("Wind carries it", "Roots hold soil", "Leaves catch light"), "Wind carries it", "Look for what moves the seed.", (), "Some seeds have light, feathery parts. Wind carries them away from the parent plant."),
         ("What does nocturnal mean here?", ("Active at night", "Asleep all year", "Able to swim"), "Active at night", "Use the clue about when the owl hunts.", (), "An owl hunts at night and rests during the day. An animal active at night is nocturnal."),
+        *comprehension_question_tuples("G3-beavers"),
+        *comprehension_question_tuples("G3-river-restoration"),
     )),
 )

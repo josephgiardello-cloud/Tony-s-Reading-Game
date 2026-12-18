@@ -39,6 +39,15 @@ correct words, self-corrections, rereading, and expression for a selected
 grade-level connected passage. These observations are separate from automated
 question accuracy and stars and appear in Parent progress.
 
+## Reading text collection
+
+The structured starter collection is in
+`curriculum/reading_collection.json`, loaded by
+`curriculum/reading_collection.py`. It includes original stories, folktales,
+informational texts, and paired texts for Grades K–3, with headings, sequences,
+captions, multi-paragraph passages, and questions about details, sequence,
+inference, main ideas, vocabulary, and text evidence.
+
 ## Standards map
 
 The machine-readable K–3 CCSS ELA gap matrix is

@@ -588,7 +588,7 @@ class UISmokeTests(unittest.TestCase):
                         with self.subTest(grade=world.grade, lesson=lesson.title, question=question.prompt):
                             y = 240
                             if question.passage:
-                                y = ui.wrap(question.passage, 270, y, 755, ui.font) + 8
+                                y = ui.wrap(question.passage, 270, y, 755, ui.small) + 8
                             y = ui.wrap(question.prompt, 270, y, 755, ui.font) + 10
                             if question.tiles:
                                 y += 53

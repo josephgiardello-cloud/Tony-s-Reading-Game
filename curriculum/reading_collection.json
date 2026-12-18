@@ -1,0 +1,286 @@
+{
+  "schema_version": "1.0",
+  "texts": [
+    {
+      "id": "K-1-rainy-picnic",
+      "grade": "K",
+      "title": "The Rainy Picnic",
+      "kind": "literary",
+      "genre": "story",
+      "subject": "everyday life",
+      "paragraphs": [
+        "Mia packed a red ball and a picnic blanket.",
+        "Rain fell, so she and Ben ate apples under the porch."
+      ],
+      "features": ["title", "sequence"],
+      "paired_with": "",
+      "questions": [
+        {"prompt": "What did Mia pack?", "choices": ["a red ball", "a kite", "a boat"], "answer": "a red ball", "hint": "Look at the first sentence.", "skill": "RL.K.1"},
+        {"prompt": "Where did they eat?", "choices": ["under the porch", "at the pond", "in a tree"], "answer": "under the porch", "hint": "Look for the rainy-day place.", "skill": "RL.K.1"},
+        {"prompt": "What happened first?", "choices": ["Mia packed", "Rain stopped", "Apples grew"], "answer": "Mia packed", "hint": "Retell the beginning.", "skill": "RL.K.2"},
+        {"prompt": "What happened after it rained?", "choices": ["Under the porch", "They sailed", "They slept outside"], "answer": "Under the porch", "hint": "Look at the next event.", "skill": "RL.K.3"}
+      ]
+    },
+    {
+      "id": "K-1-butterfly",
+      "grade": "K",
+      "title": "A Butterfly Grows",
+      "kind": "informational",
+      "genre": "informational",
+      "subject": "science",
+      "paragraphs": [
+        "A caterpillar hatches from a tiny egg.",
+        "It forms a chrysalis. Later, a butterfly comes out."
+      ],
+      "features": ["heading", "sequence"],
+      "paired_with": "K-1-seed",
+      "questions": [
+        {"prompt": "What is the passage mostly about?", "choices": ["Butterfly growth", "Fish swimming", "Cloud formation"], "answer": "Butterfly growth", "hint": "Find the topic shared by both sentences.", "skill": "RI.K.2"},
+        {"prompt": "What comes after the caterpillar?", "choices": ["a chrysalis", "a tadpole", "a seed"], "answer": "a chrysalis", "hint": "Look at the second sentence.", "skill": "RI.K.3"},
+        {"prompt": "What comes out of the chrysalis?", "choices": ["a butterfly", "a frog", "a bird"], "answer": "a butterfly", "hint": "Look for the final event.", "skill": "RI.K.1"},
+        {"prompt": "Where does the caterpillar begin?", "choices": ["in an egg", "in a nest", "in soil"], "answer": "in an egg", "hint": "Look at the first sentence.", "skill": "RI.K.1"}
+      ]
+    },
+    {
+      "id": "K-1-seed",
+      "grade": "K",
+      "title": "A Seed and a Sprout",
+      "kind": "informational",
+      "genre": "informational",
+      "subject": "science",
+      "paragraphs": [
+        "A seed is planted in soil and receives water.",
+        "Warmth helps a root grow down and a sprout grow up."
+      ],
+      "features": ["heading", "sequence"],
+      "paired_with": "K-1-butterfly",
+      "questions": [
+        {"prompt": "What does the seed receive?", "choices": ["water", "sandwiches", "shoes"], "answer": "water", "hint": "Look in the first sentence.", "skill": "RI.K.1"},
+        {"prompt": "Where does the root grow?", "choices": ["down", "up", "sideways"], "answer": "down", "hint": "Look at the second sentence.", "skill": "RI.K.3"},
+        {"prompt": "What grows up?", "choices": ["a sprout", "a cloud", "a root"], "answer": "a sprout", "hint": "Find what warmth helps.", "skill": "RI.K.2"},
+        {"prompt": "How are seeds and caterpillars alike?", "choices": ["They grow", "They both fly", "They are rocks"], "answer": "They grow", "hint": "Compare both paired texts.", "skill": "RI.K.9"}
+      ]
+    },
+    {
+      "id": "G1-1-moon-owls",
+      "grade": "1",
+      "title": "Owls at Night",
+      "kind": "informational",
+      "genre": "informational",
+      "subject": "science",
+      "paragraphs": [
+        "An owl has large eyes that help it see in dim light.",
+        "At night, the owl hunts for mice and insects. Soft feathers help it fly quietly."
+      ],
+      "features": ["heading", "body text"],
+      "paired_with": "G1-1-squirrel",
+      "questions": [
+        {"prompt": "What is the main topic?", "choices": ["Owls at night", "Owls in cars", "Mice swimming"], "answer": "Owls at night", "hint": "Use details about eyes, hunting, and feathers.", "skill": "RI.1.2"},
+        {"prompt": "Why can an owl hunt in dim light?", "choices": ["large eyes", "soft shoes", "a bright nest"], "answer": "large eyes", "hint": "Look at the first detail.", "skill": "RI.1.3"},
+        {"prompt": "What do soft feathers help an owl do?", "choices": ["fly quietly", "change color", "grow taller"], "answer": "fly quietly", "hint": "Look after the owl hunts.", "skill": "RI.1.1"},
+        {"prompt": "Which detail tells what an owl eats?", "choices": ["mice and insects", "ice and stones", "flowers and sand"], "answer": "mice and insects", "hint": "Find the hunted animals.", "skill": "RI.1.1"}
+      ]
+    },
+    {
+      "id": "G1-1-squirrel",
+      "grade": "1",
+      "title": "Squirrels in the Day",
+      "kind": "informational",
+      "genre": "informational",
+      "subject": "science",
+      "paragraphs": [
+        "Squirrels are active in daylight. Sharp claws help them climb trees.",
+        "They search for nuts and seeds. A squirrel may bury a nut and find it later."
+      ],
+      "features": ["heading", "body text"],
+      "paired_with": "G1-1-moon-owls",
+      "questions": [
+        {"prompt": "What helps a squirrel climb?", "choices": ["sharp claws", "large wings", "soft sand"], "answer": "sharp claws", "hint": "Look in the first paragraph.", "skill": "RI.1.3"},
+        {"prompt": "What might a squirrel bury?", "choices": ["a nut", "a rock", "a coat"], "answer": "a nut", "hint": "Look at the last sentence.", "skill": "RI.1.1"},
+        {"prompt": "How are owls and squirrels different?", "choices": ["Owls hunt at night", "Owls bury nuts", "Squirrels fly silently"], "answer": "Owls hunt at night", "hint": "Compare when each animal is active.", "skill": "RI.1.9"},
+        {"prompt": "What is the main topic?", "choices": ["squirrel habits", "moon phases", "ocean currents"], "answer": "squirrel habits", "hint": "Use the repeated details about the squirrel.", "skill": "RI.1.2"}
+      ]
+    },
+    {
+      "id": "G1-1-lost-mitten",
+      "grade": "1",
+      "title": "The Lost Mitten",
+      "kind": "literary",
+      "genre": "folktale",
+      "subject": "everyday life",
+      "paragraphs": [
+        "Snow covered the path as Jo walked home.",
+        "One mitten slipped from her sleeve. She turned back, found it by the gate, and put it in her pocket."
+      ],
+      "features": ["title", "sequence"],
+      "paired_with": "",
+      "questions": [
+        {"prompt": "What happened at the beginning?", "choices": ["Walked in snow", "Sailed to an island", "Ate a pear"], "answer": "Walked in snow", "hint": "Retell the first event.", "skill": "RL.1.2"},
+        {"prompt": "What did Jo lose?", "choices": ["a mitten", "a map", "a lunch"], "answer": "a mitten", "hint": "Look at the second paragraph.", "skill": "RL.1.1"},
+        {"prompt": "Where did she find it?", "choices": ["by the gate", "at the lake", "in a nest"], "answer": "by the gate", "hint": "Find the location in the last sentence.", "skill": "RL.1.3"},
+        {"prompt": "Which retelling is correct?", "choices": ["Walked, lost, found", "Swam, found, slept", "Cooked, ate, flew"], "answer": "Walked, lost, found", "hint": "Put the events in order.", "skill": "RL.1.2"}
+      ]
+    },
+    {
+      "id": "G2-kite",
+      "grade": "2",
+      "title": "A Brave Little Kite",
+      "kind": "literary",
+      "genre": "story",
+      "subject": "friendship",
+      "paragraphs": [
+        "Lena's kite caught on a branch as the wind began to fade.",
+        "She asked Leo to hold the string and carefully lowered the branch. The kite came loose."
+      ],
+      "features": ["title", "multi-paragraph", "character action"],
+      "paired_with": "",
+      "questions": [
+        {"prompt": "What was Lena's problem?", "choices": ["Kite stuck", "Lost at sea", "Kite too high"], "answer": "Kite stuck", "hint": "Look at the first paragraph.", "skill": "RL.2.3"},
+        {"prompt": "How did Lena solve it?", "choices": ["Asked for help", "Left the kite", "Cut the string"], "answer": "Asked for help", "hint": "Use the middle actions.", "skill": "RL.2.3"},
+        {"prompt": "What lesson does the ending support?", "choices": ["Teamwork helps", "Never ask", "Ignore branches"], "answer": "Teamwork helps", "hint": "Think about Lena and Leo's actions.", "skill": "RL.2.2"},
+        {"prompt": "Why did Lena avoid pulling?", "choices": ["It might break", "It was wet", "Leo was away"], "answer": "It might break", "hint": "Look for the reason in paragraph two.", "skill": "RL.2.1"}
+      ]
+    },
+    {
+      "id": "G2-water",
+      "grade": "2",
+      "title": "Water on the Move",
+      "kind": "informational",
+      "genre": "informational",
+      "subject": "science",
+      "paragraphs": [
+        "Water on Earth moves between clouds, land, and oceans.",
+        "The sun warms liquid water. Some water rises as vapor, cools into clouds, and falls as rain or snow.",
+        "The cycle begins again when rain or melting snow reaches rivers and oceans."
+      ],
+      "features": ["heading", "sequence", "multi-paragraph"],
+      "paired_with": "G2-desert",
+      "questions": [
+        {"prompt": "What is the main topic?", "choices": ["Water movement", "Ship building", "Cloud sounds"], "answer": "Water movement", "hint": "Look for the repeated idea.", "skill": "RI.2.2"},
+        {"prompt": "What happens when water vapor cools?", "choices": ["It forms clouds", "It becomes soil", "It freezes into a kite"], "answer": "It forms clouds", "hint": "Follow the middle sequence.", "skill": "RI.2.3"},
+        {"prompt": "What does the sun warm?", "choices": ["liquid water", "cloud colors", "river maps"], "answer": "liquid water", "hint": "Find the sun's action.", "skill": "RI.2.1"},
+        {"prompt": "What does \"cycle\" mean in this passage?", "choices": ["a repeating process", "a bicycle race", "a broken path"], "answer": "a repeating process", "hint": "Look at what happens again.", "skill": "RI.2.4"}
+      ]
+    },
+    {
+      "id": "G2-desert",
+      "grade": "2",
+      "title": "Plants in a Dry Place",
+      "kind": "informational",
+      "genre": "informational",
+      "subject": "science",
+      "paragraphs": [
+        "Deserts receive very little rain, so plants have ways to save water.",
+        "A cactus stores water in thick stems. Wide roots take in rain quickly, and sharp spines reduce water loss.",
+        "These features help a cactus survive in a dry habitat."
+      ],
+      "features": ["heading", "caption", "multi-paragraph"],
+      "paired_with": "G2-water",
+      "questions": [
+        {"prompt": "How does a cactus save water?", "choices": ["Stems and roots", "Open flowers", "Blue roots"], "answer": "Stems and roots", "hint": "Combine the details.", "skill": "RI.2.2"},
+        {"prompt": "Why does the cactus have wide roots?", "choices": ["Take in rain", "Hold clouds", "Float"], "answer": "Take in rain", "hint": "Look at the second paragraph.", "skill": "RI.2.3"},
+        {"prompt": "How are water cycle and cactus texts related?", "choices": ["Both discuss water", "Both discuss engines", "Both are recipes"], "answer": "Both discuss water", "hint": "Compare rain, storage, and survival.", "skill": "RI.2.9"},
+        {"prompt": "What does \"habitat\" mean?", "choices": ["Place to live", "Kind of cloud", "Cactus flower"], "answer": "Place to live", "hint": "Use the sentence about survival.", "skill": "RI.2.4"}
+      ]
+    },
+    {
+      "id": "G3-beavers",
+      "grade": "3",
+      "title": "Beavers Change a Wetland",
+      "kind": "informational",
+      "genre": "informational",
+      "subject": "science",
+      "paragraphs": [
+        "Beavers gather branches to build dams across streams.",
+        "Dams slow water and create ponds. Fish, frogs, and insects use the ponds for food or shelter."
+      ],
+      "features": ["heading", "caption", "body text", "multi-paragraph"],
+      "paired_with": "G3-river-restoration",
+      "questions": [
+        {"prompt": "What is the central idea?", "choices": ["Beavers change land", "Beavers build", "Streams stay"], "answer": "Beavers change land", "hint": "Combine the dam and pond details.", "skill": "RI.3.2"},
+        {"prompt": "How does a dam create a pond?", "choices": ["Slows the water", "Removes all water", "Melts the stream"], "answer": "Slows the water", "hint": "Look at the first sentence of paragraph two.", "skill": "RI.3.3"},
+        {"prompt": "Which detail supports the central idea?", "choices": ["Ponds give shelter", "Beavers dislike birds", "Dams use electricity"], "answer": "Ponds give shelter", "hint": "Choose a detail that explains habitat change.", "skill": "RI.3.8"},
+        {"prompt": "What does \"attract\" mean here?", "choices": ["draw or bring toward", "push away", "hide under"], "answer": "draw or bring toward", "hint": "Use the new wetland clue.", "skill": "RI.3.4"}
+      ]
+    },
+    {
+      "id": "G3-river-restoration",
+      "grade": "3",
+      "title": "Restoring a River",
+      "kind": "informational",
+      "genre": "informational",
+      "subject": "environment",
+      "paragraphs": [
+        "When a stream was cleared of fallen logs, moving water carried soil away.",
+        "Engineers and students restored bends and added stones. The new shapes slowed erosion and formed fish pools."
+      ],
+      "features": ["heading", "map", "caption", "multi-paragraph"],
+      "paired_with": "G3-beavers",
+      "questions": [
+        {"prompt": "What problem began the project?", "choices": ["Soil washed away", "Fish built dams", "Map disappeared"], "answer": "Soil washed away", "hint": "Look at the first paragraph.", "skill": "RI.3.1"},
+        {"prompt": "What change reduced erosion?", "choices": ["Bends and stones", "Removed all pools", "Removed all trees"], "answer": "Bends and stones", "hint": "Use the second paragraph.", "skill": "RI.3.3"},
+        {"prompt": "How is this like the beaver text?", "choices": ["Both change flow", "Shopping", "Remove animals"], "answer": "Both change flow", "hint": "Compare dams and restored river shapes.", "skill": "RI.3.9"},
+        {"prompt": "What evidence shows the project worked?", "choices": ["Less erosion, pools", "All water stopped", "Every log removed"], "answer": "Less erosion, pools", "hint": "Look for results in the last paragraph.", "skill": "RI.3.8"}
+      ]
+    },
+    {
+      "id": "G2-rain-poem",
+      "grade": "2",
+      "title": "Rain, Rain",
+      "kind": "literary",
+      "genre": "poetry",
+      "subject": "weather",
+      "paragraphs": [
+        "Tap, tap, little rain on the sill.",
+        "Dancing in puddles, then quiet and still."
+      ],
+      "features": ["title", "rhyme", "line breaks"],
+      "paired_with": "",
+      "questions": [
+        {"prompt": "What makes a tapping sound?", "choices": ["Rain", "A dog", "A bell"], "answer": "Rain", "hint": "Find the sound in the poem.", "skill": "RL.2.4"},
+        {"prompt": "Where do children dance?", "choices": ["In puddles", "In clouds", "In a nest"], "answer": "In puddles", "hint": "Look at the second line.", "skill": "RL.2.1"},
+        {"prompt": "Which two words show that the rain becomes calm?", "choices": ["Quiet and still", "Tap and dance", "Little and sill"], "answer": "Quiet and still", "hint": "Look for the ending feeling.", "skill": "RL.2.4"}
+      ]
+    },
+    {
+      "id": "G3-river-poem",
+      "grade": "3",
+      "title": "The Restless River",
+      "kind": "literary",
+      "genre": "poetry",
+      "subject": "nature",
+      "paragraphs": [
+        "Silver river, winding wide, carries clouds along the ride.",
+        "Over stones and under sky, homeward maps pass softly by."
+      ],
+      "features": ["title", "rhyme", "figurative language"],
+      "paired_with": "",
+      "questions": [
+        {"prompt": "What does \"winding\" help the reader picture?", "choices": ["A curving river", "A straight road", "A sleeping cloud"], "answer": "A curving river", "hint": "Use the river's movement.", "skill": "RL.3.4"},
+        {"prompt": "What do the rhyming end words share?", "choices": ["The sound -ide", "The sound -oon", "The sound -ate"], "answer": "The sound -ide", "hint": "Compare wide and ride.", "skill": "RL.3.5"},
+        {"prompt": "What feeling do the river lines create?", "choices": ["A peaceful journey", "A sudden storm", "A crowded room"], "answer": "A peaceful journey", "hint": "Notice stones, sky, and soft words.", "skill": "RL.3.4"}
+      ]
+    },
+    {
+      "id": "G3-bridge",
+      "grade": "3",
+      "title": "Lin's Paper Bridge",
+      "kind": "literary",
+      "genre": "folktale",
+      "subject": "problem solving",
+      "paragraphs": [
+        "Lin folded a paper bridge. The middle sagged under a toy.",
+        "She remembered that bridges use triangles and added them beneath her bridge.",
+        "The bridge held the toy. Lin explained that practice and revision had helped."
+      ],
+      "features": ["title", "sequence", "multi-paragraph"],
+      "paired_with": "",
+      "questions": [
+        {"prompt": "What problem does Lin face?", "choices": ["Bridge sags", "Bridge has no name", "Workshop is cold"], "answer": "Bridge sags", "hint": "Look at paragraph one.", "skill": "RL.3.3"},
+        {"prompt": "What change helps the bridge hold weight?", "choices": ["Folded triangles", "Painted stars", "A wider table"], "answer": "Folded triangles", "hint": "Look at paragraph two.", "skill": "RL.3.1"},
+        {"prompt": "What theme is supported by the ending?", "choices": ["Test and revise", "No effort needed", "Hide mistakes"], "answer": "Test and revise", "hint": "Use Lin's actions and explanation.", "skill": "RL.3.2"},
+        {"prompt": "Why did Lin explain her design?", "choices": ["Practice worked", "Win a race", "Remove the toy"], "answer": "Practice worked", "hint": "Look at the final sentence.", "skill": "RL.3.6"}
+      ]
+    }
+  ]
+}

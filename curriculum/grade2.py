@@ -1,3 +1,6 @@
+from .reading_collection import comprehension_question_tuples
+
+
 GRADE = "2"
 NAME = "Digraph Dunes"
 DESCRIPTION = "Discover sound pairs and follow a desert story."
@@ -71,6 +74,8 @@ LESSONS = (
         ("What did Jo make for the birds?", ("a feeder", "a nest", "a pond"), "a feeder", "Look at the first sentence.", (), "Jo made a bird feeder. She filled it with seeds. Birds came to eat."),
         ("What did Jo put in the feeder?", ("seeds", "sand", "shells"), "seeds", "Look at the second sentence.", (), "Jo made a bird feeder. She filled it with seeds. Birds came to eat."),
         ("What happened after Jo filled the feeder?", ("Birds came", "Rain fell", "Seeds grew"), "Birds came", "Read the last sentence.", (), "Jo made a bird feeder. She filled it with seeds. Birds came to eat."),
+        *comprehension_question_tuples("G2-kite"),
+        *comprehension_question_tuples("G2-rain-poem"),
     )),
     ("Type vowel teams", "RF.2.3b", "Type the word from the sounds and spelling clue. Ask a grown-up to read the prompt.", (
         ("Type /r/ long-a /n/. Spell long a with ai.", (), "rain", "The vowel team has two letters.", (), "", "spelling"),
@@ -154,5 +159,7 @@ LESSONS = (
         ("What do roots take in from soil?", ("Water", "Sunlight", "Airplanes"), "Water", "Find what travels from roots to leaves.", (), "Plant roots take in water from soil. The water travels up the stem to the leaves."),
         ("What is the main idea about shadows?", ("How shadows form", "How birds fly", "How rain falls"), "How shadows form", "Look for what blocks the light.", (), "A shadow forms when an object blocks light. Its shape changes as the light or object moves."),
         ("What does shelter mean here?", ("A safe place", "A kind of food", "A loud sound"), "A safe place", "The burrow protects the rabbit.", (), "A rabbit rests in a burrow. The burrow gives it shelter from bad weather."),
+        *comprehension_question_tuples("G2-water"),
+        *comprehension_question_tuples("G2-desert"),
     )),
 )
