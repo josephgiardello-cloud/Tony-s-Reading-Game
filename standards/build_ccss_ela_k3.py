@@ -385,49 +385,77 @@ manual_partial = {
 }
 
 # Explicit allowlist for evidence. A lesson ID alone is not sufficient.
-# Entries require direct lesson evidence and distinguish the kind of evidence
-# that is actually available.
+# Each entry names only the dimensions directly supported by its description.
+# Candidate evidence remains unclaimed until an educator approves it.
 EXPLICIT_LESSON_EVIDENCE = {
     "RF.K.1d": ("Kindergarten", "Letter names",
-                "direct instruction and choice-based independent letter-name assessment"),
+                "direct instruction and choice-based independent letter-name assessment",
+                ("direct_instruction", "independent_demonstration", "assessment_evidence")),
     "RL.K.1": ("Kindergarten", "Read short passages",
-                "guided and independent key-detail questions"),
+                "guided and independent key-detail questions",
+                ("guided_practice", "independent_demonstration", "assessment_evidence")),
     "RL.K.2": ("Kindergarten", "Read short passages",
-                "guided sequencing and retelling prompts"),
+                "guided sequencing and retelling prompts",
+                ("guided_practice",)),
     "RL.K.3": ("Kindergarten", "Read short passages",
-                "character, setting, and event questions"),
+                "character, setting, and event questions",
+                ("assessment_evidence",)),
     "RI.K.1": ("Kindergarten", "Read short passages",
-                "guided and independent informational detail questions"),
+                "guided and independent informational detail questions",
+                ("guided_practice", "independent_demonstration", "assessment_evidence")),
     "RI.K.2": ("Kindergarten", "Read short passages",
-                "main-topic and supporting-detail questions"),
+                "main-topic and supporting-detail questions",
+                ("assessment_evidence",)),
     "RL.1.1": ("1", "Story details and retelling",
-                "guided and independent story-detail questions"),
+                "guided and independent story-detail questions",
+                ("guided_practice", "independent_demonstration", "assessment_evidence")),
     "RL.1.2": ("1", "Story details and retelling",
-                "direct retelling instruction and independent sequence questions"),
+                "direct retelling instruction and independent sequence questions",
+                ("direct_instruction", "independent_demonstration", "assessment_evidence")),
     "RI.1.1": ("1", "Informational details",
-                "guided and independent informational detail questions"),
+                "guided and independent informational detail questions",
+                ("guided_practice", "independent_demonstration", "assessment_evidence")),
     "RI.1.2": ("1", "Informational details",
-                "main-topic and supporting-detail questions"),
+                "main-topic and supporting-detail questions",
+                ("assessment_evidence",)),
     "RL.2.1": ("2", "Read for meaning",
-                "guided and independent passage-detail questions"),
+                "guided and independent passage-detail questions",
+                ("guided_practice", "independent_demonstration", "assessment_evidence")),
     "RL.2.2": ("2", "Informational texts",
-                "main-topic and detail questions"),
+                "main-topic and detail questions",
+                ("assessment_evidence",)),
     "RI.2.2": ("2", "Informational texts",
-                "main-topic, detail, and vocabulary-in-context questions"),
+                "main-topic, detail, and vocabulary-in-context questions",
+                ("assessment_evidence",)),
     "RL.3.2": ("3", "Retell a story",
-                "direct retelling instruction and independent sequence questions"),
+                "direct retelling instruction and independent sequence questions",
+                ("direct_instruction", "independent_demonstration", "assessment_evidence")),
     "RL.3.3": ("3", "Story clues",
-                "character and inference questions"),
+                "character and inference questions",
+                ("assessment_evidence",)),
     "RI.3.2": ("3", "Informational texts",
-                "main-idea, detail, and vocabulary-in-context questions"),
+                "main-idea, detail, and vocabulary-in-context questions",
+                ("assessment_evidence",)),
 }
+
+# Change a standard's value only after an educator reviews its listed evidence.
+EDUCATOR_REVIEW_STATUS = {
+    standard_id: "pending" for standard_id in EXPLICIT_LESSON_EVIDENCE
+}
+
+DIMENSIONS = (
+    "direct_instruction",
+    "guided_practice",
+    "independent_demonstration",
+    "assessment_evidence",
+)
 
 standards = []
 for row in rows:
     explicit = EXPLICIT_LESSON_EVIDENCE.get(row["id"])
     evidence = []
     if explicit:
-        _, lesson_title, evidence_description = explicit
+        _, lesson_title, evidence_description, evidence_dimensions = explicit
         grade_filename = {
             "K": "kindergarten",
             "1": "grade1",
@@ -438,27 +466,35 @@ for row in rows:
             "source": f"curriculum/{grade_filename}.py:{lesson_title}",
             "evidence_type": "lesson",
             "description": evidence_description,
-            "educator_review": "pending",
+            "evidence_dimensions": list(evidence_dimensions),
+            "educator_review": EDUCATOR_REVIEW_STATUS[row["id"]],
         })
-    status = "partial" if evidence else "missing"
-    direct = bool(evidence)
-    guided = bool(evidence)
-    independent = bool(evidence)
-    assessment = bool(evidence)
-    gap = ""
-    if status == "missing":
-        gap = "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+    approved_dimensions = {
+        dimension
+        for item in evidence
+        if item["educator_review"] == "approved"
+        for dimension in item["evidence_dimensions"]
+    }
+    coverage_flags = {
+        dimension: dimension in approved_dimensions
+        for dimension in DIMENSIONS
+    }
+    if approved_dimensions:
+        status = "complete" if all(coverage_flags.values()) else "partial"
+        gap = ("Some directly relevant evidence has educator approval, but "
+               "grade-level breadth and/or remaining evidence dimensions are incomplete.")
+    elif evidence:
+        status = "unreviewed"
+        gap = ("Candidate evidence is listed, but educator review is pending; "
+               "no coverage dimensions are yet claimed.")
     else:
-        gap = ("Some directly relevant practice exists, but grade-level breadth, "
-               "independent production, and/or valid assessment evidence remain incomplete.")
+        status = "missing"
+        gap = "No directly targeted lesson or assessment evidence was found in the starter curriculum."
     standards.append({
         **row,
         "coverage": {
             "status": status,
-            "direct_instruction": direct,
-            "guided_practice": guided,
-            "independent_demonstration": independent,
-            "assessment_evidence": assessment,
+            **coverage_flags,
             "evidence": evidence,
             "gap": gap,
         },

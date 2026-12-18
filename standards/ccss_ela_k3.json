@@ -11,20 +11,25 @@
       "strand": "Reading Literature",
       "description": "With prompting and support, ask and answer questions about key details in a text.",
       "coverage": {
-        "status": "partial",
-        "direct_instruction": true,
-        "guided_practice": true,
-        "independent_demonstration": true,
-        "assessment_evidence": true,
+        "status": "unreviewed",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
         "evidence": [
           {
             "source": "curriculum/kindergarten.py:Read short passages",
             "evidence_type": "lesson",
             "description": "guided and independent key-detail questions",
+            "evidence_dimensions": [
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
             "educator_review": "pending"
           }
         ],
-        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -33,20 +38,23 @@
       "strand": "Reading Literature",
       "description": "With prompting and support, retell familiar stories, including key details.",
       "coverage": {
-        "status": "partial",
-        "direct_instruction": true,
-        "guided_practice": true,
-        "independent_demonstration": true,
-        "assessment_evidence": true,
+        "status": "unreviewed",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
         "evidence": [
           {
             "source": "curriculum/kindergarten.py:Read short passages",
             "evidence_type": "lesson",
             "description": "guided sequencing and retelling prompts",
+            "evidence_dimensions": [
+              "guided_practice"
+            ],
             "educator_review": "pending"
           }
         ],
-        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -55,20 +63,23 @@
       "strand": "Reading Literature",
       "description": "With prompting and support, identify characters, settings, and major events in a story.",
       "coverage": {
-        "status": "partial",
-        "direct_instruction": true,
-        "guided_practice": true,
-        "independent_demonstration": true,
-        "assessment_evidence": true,
+        "status": "unreviewed",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
         "evidence": [
           {
             "source": "curriculum/kindergarten.py:Read short passages",
             "evidence_type": "lesson",
             "description": "character, setting, and event questions",
+            "evidence_dimensions": [
+              "assessment_evidence"
+            ],
             "educator_review": "pending"
           }
         ],
-        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -167,20 +178,25 @@
       "strand": "Reading Informational Text",
       "description": "With prompting and support, ask and answer questions about key details in a text.",
       "coverage": {
-        "status": "partial",
-        "direct_instruction": true,
-        "guided_practice": true,
-        "independent_demonstration": true,
-        "assessment_evidence": true,
+        "status": "unreviewed",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
         "evidence": [
           {
             "source": "curriculum/kindergarten.py:Read short passages",
             "evidence_type": "lesson",
             "description": "guided and independent informational detail questions",
+            "evidence_dimensions": [
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
             "educator_review": "pending"
           }
         ],
-        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -189,20 +205,23 @@
       "strand": "Reading Informational Text",
       "description": "With prompting and support, identify the main topic and retell key details.",
       "coverage": {
-        "status": "partial",
-        "direct_instruction": true,
-        "guided_practice": true,
-        "independent_demonstration": true,
-        "assessment_evidence": true,
+        "status": "unreviewed",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
         "evidence": [
           {
             "source": "curriculum/kindergarten.py:Read short passages",
             "evidence_type": "lesson",
             "description": "main-topic and supporting-detail questions",
+            "evidence_dimensions": [
+              "assessment_evidence"
+            ],
             "educator_review": "pending"
           }
         ],
-        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -376,20 +395,25 @@
       "strand": "Reading Foundational Skills",
       "description": "Recognize and name all upper- and lowercase letters of the alphabet.",
       "coverage": {
-        "status": "partial",
-        "direct_instruction": true,
-        "guided_practice": true,
-        "independent_demonstration": true,
-        "assessment_evidence": true,
+        "status": "unreviewed",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
         "evidence": [
           {
             "source": "curriculum/kindergarten.py:Letter names",
             "evidence_type": "lesson",
             "description": "direct instruction and choice-based independent letter-name assessment",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
             "educator_review": "pending"
           }
         ],
-        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -1013,20 +1037,25 @@
       "strand": "Reading Literature",
       "description": "Ask and answer questions about key details in a text.",
       "coverage": {
-        "status": "partial",
-        "direct_instruction": true,
-        "guided_practice": true,
-        "independent_demonstration": true,
-        "assessment_evidence": true,
+        "status": "unreviewed",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
         "evidence": [
           {
             "source": "curriculum/grade1.py:Story details and retelling",
             "evidence_type": "lesson",
             "description": "guided and independent story-detail questions",
+            "evidence_dimensions": [
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
             "educator_review": "pending"
           }
         ],
-        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -1035,20 +1064,25 @@
       "strand": "Reading Literature",
       "description": "Retell stories, including key details, and demonstrate understanding of the central message or lesson.",
       "coverage": {
-        "status": "partial",
-        "direct_instruction": true,
-        "guided_practice": true,
-        "independent_demonstration": true,
-        "assessment_evidence": true,
+        "status": "unreviewed",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
         "evidence": [
           {
             "source": "curriculum/grade1.py:Story details and retelling",
             "evidence_type": "lesson",
             "description": "direct retelling instruction and independent sequence questions",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
             "educator_review": "pending"
           }
         ],
-        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -1162,20 +1196,25 @@
       "strand": "Reading Informational Text",
       "description": "Ask and answer questions about key details in informational text.",
       "coverage": {
-        "status": "partial",
-        "direct_instruction": true,
-        "guided_practice": true,
-        "independent_demonstration": true,
-        "assessment_evidence": true,
+        "status": "unreviewed",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
         "evidence": [
           {
             "source": "curriculum/grade1.py:Informational details",
             "evidence_type": "lesson",
             "description": "guided and independent informational detail questions",
+            "evidence_dimensions": [
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
             "educator_review": "pending"
           }
         ],
-        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -1184,20 +1223,23 @@
       "strand": "Reading Informational Text",
       "description": "Identify the main topic and retell key details.",
       "coverage": {
-        "status": "partial",
-        "direct_instruction": true,
-        "guided_practice": true,
-        "independent_demonstration": true,
-        "assessment_evidence": true,
+        "status": "unreviewed",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
         "evidence": [
           {
             "source": "curriculum/grade1.py:Informational details",
             "evidence_type": "lesson",
             "description": "main-topic and supporting-detail questions",
+            "evidence_dimensions": [
+              "assessment_evidence"
+            ],
             "educator_review": "pending"
           }
         ],
-        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -2121,20 +2163,25 @@
       "strand": "Reading Literature",
       "description": "Ask and answer who, what, where, when, why, and how questions.",
       "coverage": {
-        "status": "partial",
-        "direct_instruction": true,
-        "guided_practice": true,
-        "independent_demonstration": true,
-        "assessment_evidence": true,
+        "status": "unreviewed",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
         "evidence": [
           {
             "source": "curriculum/grade2.py:Read for meaning",
             "evidence_type": "lesson",
             "description": "guided and independent passage-detail questions",
+            "evidence_dimensions": [
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
             "educator_review": "pending"
           }
         ],
-        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -2143,20 +2190,23 @@
       "strand": "Reading Literature",
       "description": "Recount stories and determine their central message, lesson, or moral.",
       "coverage": {
-        "status": "partial",
-        "direct_instruction": true,
-        "guided_practice": true,
-        "independent_demonstration": true,
-        "assessment_evidence": true,
+        "status": "unreviewed",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
         "evidence": [
           {
             "source": "curriculum/grade2.py:Informational texts",
             "evidence_type": "lesson",
             "description": "main-topic and detail questions",
+            "evidence_dimensions": [
+              "assessment_evidence"
+            ],
             "educator_review": "pending"
           }
         ],
-        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -2285,20 +2335,23 @@
       "strand": "Reading Informational Text",
       "description": "Identify the main topic of a multiparagraph text and retell key details.",
       "coverage": {
-        "status": "partial",
-        "direct_instruction": true,
-        "guided_practice": true,
-        "independent_demonstration": true,
-        "assessment_evidence": true,
+        "status": "unreviewed",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
         "evidence": [
           {
             "source": "curriculum/grade2.py:Informational texts",
             "evidence_type": "lesson",
             "description": "main-topic, detail, and vocabulary-in-context questions",
+            "evidence_dimensions": [
+              "assessment_evidence"
+            ],
             "educator_review": "pending"
           }
         ],
-        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -3102,20 +3155,25 @@
       "strand": "Reading Literature",
       "description": "Recount stories and determine central message, lesson, or moral.",
       "coverage": {
-        "status": "partial",
-        "direct_instruction": true,
-        "guided_practice": true,
-        "independent_demonstration": true,
-        "assessment_evidence": true,
+        "status": "unreviewed",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
         "evidence": [
           {
             "source": "curriculum/grade3.py:Retell a story",
             "evidence_type": "lesson",
             "description": "direct retelling instruction and independent sequence questions",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
             "educator_review": "pending"
           }
         ],
-        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -3124,20 +3182,23 @@
       "strand": "Reading Literature",
       "description": "Describe characters and explain how their actions contribute to events.",
       "coverage": {
-        "status": "partial",
-        "direct_instruction": true,
-        "guided_practice": true,
-        "independent_demonstration": true,
-        "assessment_evidence": true,
+        "status": "unreviewed",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
         "evidence": [
           {
             "source": "curriculum/grade3.py:Story clues",
             "evidence_type": "lesson",
             "description": "character and inference questions",
+            "evidence_dimensions": [
+              "assessment_evidence"
+            ],
             "educator_review": "pending"
           }
         ],
-        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -3251,20 +3312,23 @@
       "strand": "Reading Informational Text",
       "description": "Determine main idea and recount key details.",
       "coverage": {
-        "status": "partial",
-        "direct_instruction": true,
-        "guided_practice": true,
-        "independent_demonstration": true,
-        "assessment_evidence": true,
+        "status": "unreviewed",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
         "evidence": [
           {
             "source": "curriculum/grade3.py:Informational texts",
             "evidence_type": "lesson",
             "description": "main-idea, detail, and vocabulary-in-context questions",
+            "evidence_dimensions": [
+              "assessment_evidence"
+            ],
             "educator_review": "pending"
           }
         ],
-        "gap": "Some directly relevant practice exists, but grade-level breadth, independent production, and/or valid assessment evidence remain incomplete."
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {

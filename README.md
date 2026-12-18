@@ -58,8 +58,13 @@ The machine-readable K–3 CCSS ELA gap matrix is
 `py standards/build_ccss_ela_k3.py` and validate it with
 `py standards/validate_ccss_ela_k3.py`. The validator is also covered by
 `tests/test_standards.py`; it checks standard IDs, grade counts, strand fields,
-coverage booleans, explicit evidence entries, educator-review status, and real
-lesson evidence references. Lesson IDs alone do not grant coverage.
+explicit evidence dimensions, educator-review status, and real lesson
+references. Evidence marked pending is listed for educator review but grants
+no coverage; coverage flags become true only for dimensions with approved
+evidence. To record a review, change that standard's value in
+`EDUCATOR_REVIEW_STATUS` in the builder, then rebuild and validate the artifact.
+Lesson IDs alone do not grant coverage. Passing software validation does not
+establish educational effectiveness or replace educator review and piloting.
 
 ## Diagnostic adaptation
 

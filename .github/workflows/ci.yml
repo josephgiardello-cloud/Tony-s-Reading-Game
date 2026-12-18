@@ -18,15 +18,15 @@ jobs:
           cache: pip
       - name: Install dependencies
         run: |
-          py -m pip install --upgrade pip
-          py -m pip install -r requirements.txt
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
       - name: Verify Pygame import
-        run: py -c "import pygame; print(pygame.version.ver)"
+        run: python -c "import pygame; print(pygame.version.ver)"
       - name: Rebuild standards artifact
-        run: py standards/build_ccss_ela_k3.py
+        run: python standards/build_ccss_ela_k3.py
       - name: Verify standards artifact is reproducible
         run: git diff --exit-code -- standards/ccss_ela_k3.json
       - name: Validate standards artifact
-        run: py standards/validate_ccss_ela_k3.py
+        run: python standards/validate_ccss_ela_k3.py
       - name: Run tests
-        run: py -m unittest discover -s tests -p "test_*.py"
+        run: python -m unittest discover -s tests -p "test_*.py"

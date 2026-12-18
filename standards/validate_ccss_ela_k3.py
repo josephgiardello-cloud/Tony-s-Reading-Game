@@ -20,11 +20,18 @@ ALLOWED_STRANDS = {
     "Speaking and Listening",
     "Language",
 }
-ALLOWED_STATUSES = {"missing", "partial", "complete"}
+ALLOWED_STATUSES = {"missing", "unreviewed", "partial", "complete"}
+DIMENSIONS = (
+    "direct_instruction",
+    "guided_practice",
+    "independent_demonstration",
+    "assessment_evidence",
+)
 
 
-def validate():
-    data = json.loads(ARTIFACT.read_text(encoding="utf-8"))
+def validate(data=None):
+    if data is None:
+        data = json.loads(ARTIFACT.read_text(encoding="utf-8"))
     if not isinstance(data, dict):
         raise ValueError("Artifact must be a JSON object")
     if data.get("schema_version") != "1.0":
@@ -83,34 +90,59 @@ def validate():
             raise ValueError(f"Invalid evidence list: {standard_id}")
         for evidence in coverage["evidence"]:
             if not isinstance(evidence, dict) or set(evidence) != {
-                    "source", "evidence_type", "description", "educator_review"}:
+                    "source", "evidence_type", "description",
+                    "evidence_dimensions", "educator_review"}:
                 raise ValueError(f"Invalid evidence entry: {standard_id}")
             if evidence["evidence_type"] not in ("lesson", "observation", "assessment"):
                 raise ValueError(f"Invalid evidence type: {standard_id}")
             if evidence["educator_review"] not in ("pending", "approved", "rejected"):
                 raise ValueError(f"Invalid educator review: {standard_id}")
+            dimensions = evidence["evidence_dimensions"]
+            if (not isinstance(dimensions, list) or not dimensions
+                    or any(not isinstance(dimension, str) for dimension in dimensions)
+                    or len(dimensions) != len(set(dimensions))
+                    or any(dimension not in DIMENSIONS for dimension in dimensions)):
+                raise ValueError(f"Invalid evidence dimensions: {standard_id}")
         if not isinstance(coverage["gap"], str) or not coverage["gap"].strip():
             raise ValueError(f"Missing gap for {standard_id}")
 
-        if coverage["evidence"]:
-            if coverage["status"] == "missing":
-                raise ValueError(f"Missing status cannot have evidence: {standard_id}")
-            if not coverage["direct_instruction"]:
-                raise ValueError(f"Evidence requires direct instruction: {standard_id}")
-            if not coverage["guided_practice"]:
-                raise ValueError(f"Evidence requires guided practice: {standard_id}")
-            if not coverage["independent_demonstration"]:
-                raise ValueError(f"Evidence requires independent demonstration: {standard_id}")
-            if not coverage["assessment_evidence"]:
-                raise ValueError(f"Evidence requires assessment evidence: {standard_id}")
-            for evidence in coverage["evidence"]:
-                reference = evidence["source"]
-                match = re.fullmatch(r"curriculum/(kindergarten|grade1|grade2|grade3)\.py:(.+)", reference)
-                if not match:
-                    raise ValueError(f"Invalid evidence reference: {reference}")
-                lesson_title = match.group(2)
-                if lesson_title not in lessons_by_grade[grade]:
-                    raise ValueError(f"Unknown lesson evidence: {reference}")
+        approved_dimensions = {
+            dimension
+            for evidence in coverage["evidence"]
+            if evidence["educator_review"] == "approved"
+            for dimension in evidence["evidence_dimensions"]
+        }
+        expected_flags = {
+            dimension: dimension in approved_dimensions
+            for dimension in DIMENSIONS
+        }
+        for dimension, expected in expected_flags.items():
+            if coverage[dimension] != expected:
+                raise ValueError(f"Coverage must match approved evidence: {standard_id} ({dimension})")
+
+        pending_review = any(
+            evidence["educator_review"] == "pending"
+            for evidence in coverage["evidence"]
+        )
+        if approved_dimensions:
+            expected_status = (
+                "complete" if all(expected_flags.values()) else "partial"
+            )
+        elif pending_review:
+            expected_status = "unreviewed"
+        else:
+            expected_status = "missing"
+        if coverage["status"] != expected_status:
+            raise ValueError(f"Inconsistent coverage status: {standard_id}")
+
+        for evidence in coverage["evidence"]:
+            reference = evidence["source"]
+            match = re.fullmatch(r"curriculum/(kindergarten|grade1|grade2|grade3)\.py:(.+)", reference)
+            if not match:
+                raise ValueError(f"Invalid evidence reference: {reference}")
+            lesson_title = match.group(2)
+            if lesson_title not in lessons_by_grade[grade]:
+                raise ValueError(f"Unknown lesson evidence: {reference}")
 
         grade_counts[grade] += 1
 

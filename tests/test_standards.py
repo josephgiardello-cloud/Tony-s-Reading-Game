@@ -1,3 +1,4 @@
+import copy
 import json
 import subprocess
 import sys
@@ -6,6 +7,7 @@ import unittest
 from pathlib import Path
 
 from curriculum import WORLDS
+from standards.validate_ccss_ela_k3 import validate
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -73,16 +75,43 @@ class StandardsArtifactTests(unittest.TestCase):
                 self.assertIsNotNone(lesson)
                 self.assertIn(evidence["evidence_type"], ("lesson", "observation", "assessment"))
                 self.assertIn(evidence["educator_review"], ("pending", "approved", "rejected"))
+                self.assertTrue(evidence["evidence_dimensions"])
 
-    def test_no_partial_or_complete_row_has_inconsistent_evidence_flags(self):
+    def test_pending_evidence_does_not_claim_coverage(self):
+        dimensions = (
+            "direct_instruction",
+            "guided_practice",
+            "independent_demonstration",
+            "assessment_evidence",
+        )
         for item in self.data["standards"]:
             coverage = item["coverage"]
-            if coverage["evidence"]:
-                self.assertEqual(coverage["status"], "partial")
-                self.assertTrue(coverage["direct_instruction"])
-                self.assertTrue(coverage["guided_practice"])
-                self.assertTrue(coverage["independent_demonstration"])
-                self.assertTrue(coverage["assessment_evidence"])
+            if any(evidence["educator_review"] == "pending"
+                   for evidence in coverage["evidence"]):
+                self.assertEqual(coverage["status"], "unreviewed")
+                self.assertTrue(all(not coverage[dimension] for dimension in dimensions))
+
+    def test_validator_rejects_unreviewed_coverage_claim(self):
+        data = copy.deepcopy(self.data)
+        row = next(item for item in data["standards"] if item["coverage"]["evidence"])
+        row["coverage"]["direct_instruction"] = True
+        with self.assertRaisesRegex(ValueError, "approved evidence"):
+            validate(data)
+
+    def test_educator_approval_only_confirms_listed_dimensions(self):
+        data = copy.deepcopy(self.data)
+        row = next(item for item in data["standards"] if item["coverage"]["evidence"])
+        evidence = row["coverage"]["evidence"][0]
+        evidence["educator_review"] = "approved"
+        dimensions = set(evidence["evidence_dimensions"])
+        for dimension in (
+                "direct_instruction", "guided_practice",
+                "independent_demonstration", "assessment_evidence"):
+            row["coverage"][dimension] = dimension in dimensions
+        row["coverage"]["status"] = (
+            "complete" if len(dimensions) == 4 else "partial"
+        )
+        validate(data)
 
 
 if __name__ == "__main__":
