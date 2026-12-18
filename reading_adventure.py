@@ -14,45 +14,55 @@ from phonics_engine import (WORD_BANK, check_rhyme, check_segmentation,
 QUESTIONS_PER_ACTIVITY = 5
 
 
-def _constructed_response_matches(response: str, rubric: str) -> bool:
-    required_groups = [
-        [phrase.strip().casefold() for phrase in group.split("|")]
-        for group in rubric.split(";")
-    ]
-    if not required_groups or any(
-            not group or any(not phrase for phrase in group)
-            for group in required_groups):
+def _accepted_rubric_words(word: str) -> set[str]:
+    accepted = {word}
+    if word.endswith("ies"):
+        accepted.add(word[:-3] + "y")
+    elif word.endswith("s") and not word.endswith(("ss", "us", "is")):
+        accepted.add(word[:-1])
+    elif not word.endswith("s"):
+        accepted.add(word + "s")
+    return accepted
+
+
+def _response_has_phrase(response_terms: list[str], phrase: str) -> bool:
+    phrase_terms = re.findall(r"[^\W_]+", phrase.casefold())
+    if not phrase_terms or len(phrase_terms) > len(response_terms):
         return False
+    for start in range(len(response_terms) - len(phrase_terms) + 1):
+        window = response_terms[start:start + len(phrase_terms)]
+        if all(actual in _accepted_rubric_words(expected)
+               for actual, expected in zip(window, phrase_terms)):
+            return True
+    return False
+
+
+def _constructed_response_results(
+        response: str, rubric: str) -> tuple[tuple[str, ...], tuple[str, ...]]:
+    criteria = []
+    labels = set()
+    for group in rubric.split(";"):
+        label, separator, options = group.partition("=")
+        label = label.strip()
+        phrases = tuple(option.strip().casefold() for option in options.split("|"))
+        if (not separator or not label or label in labels or
+                any(not phrase for phrase in phrases)):
+            raise ValueError("Invalid constructed-response rubric criteria.")
+        labels.add(label)
+        criteria.append((label, phrases))
+
     response_terms = re.findall(r"[^\W_]+", response.casefold())
-    for group in required_groups:
-        matched_group = False
-        for phrase in group:
-            phrase_terms = re.findall(r"[^\W_]+", phrase)
-            if not phrase_terms or len(phrase_terms) > len(response_terms):
-                continue
-            for start in range(len(response_terms) - len(phrase_terms) + 1):
-                matched = True
-                for actual, expected in zip(
-                        response_terms[start:], phrase_terms):
-                    accepted = {expected}
-                    if expected.endswith("ies"):
-                        accepted.add(expected[:-3] + "y")
-                    elif expected.endswith("s") and not expected.endswith(
-                            ("ss", "us", "is")):
-                        accepted.add(expected[:-1])
-                    elif not expected.endswith("s"):
-                        accepted.add(expected + "s")
-                    if actual not in accepted:
-                        matched = False
-                        break
-                if matched:
-                    matched_group = True
-                    break
-            if matched_group:
-                break
-        if not matched_group:
-            return False
-    return True
+    matched = tuple(
+        label for label, phrases in criteria
+        if any(_response_has_phrase(response_terms, phrase) for phrase in phrases)
+    )
+    missing = tuple(label for label, _ in criteria if label not in matched)
+    return matched, missing
+
+
+def _constructed_response_matches(response: str, rubric: str) -> bool:
+    _, missing = _constructed_response_results(response, rubric)
+    return not missing
 
 
 def question_id(question: Question, target: str = "") -> str:
@@ -318,9 +328,18 @@ class Activity:
         elif question.kind == "rhyme":
             correct, feedback = check_rhyme(answer, question.answer)
         elif question.kind == "constructed":
-            correct = _constructed_response_matches(answer, question.answer)
-            feedback = ("Not quite. Include the key evidence or idea."
-                        if not correct else "You used key evidence from the text.")
+            matched, missing = _constructed_response_results(answer, question.answer)
+            correct = not missing
+            if correct:
+                feedback = "You included the key ideas from the text."
+            elif matched:
+                total = len(matched) + len(missing)
+                feedback = (
+                    f"Good start: you included {len(matched)} of {total} ideas. "
+                    f"Add {', '.join(missing)}."
+                )
+            else:
+                feedback = f"Try again and include {', '.join(missing)}."
         else:
             raise ValueError(f"Unknown question kind: {question.kind}")
         # Repeated attempts are supported, but not independent evidence.

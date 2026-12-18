@@ -136,8 +136,9 @@ groups. Hints give a strategy rather than displaying answer tiles.
 Some passage questions reuse the same short text; reread it aloud
 with a grown-up when available. Progress records answer accuracy, not spoken
 reading miscues or words per minute, and the game does not record speech.
-Grade 3 constructed-response feedback checks for required idea-phrase groups,
-with simple singular/plural variants. It does not establish whether claims are
+Grade 3 constructed-response feedback checks labeled idea-phrase groups,
+with simple singular/plural variants. When an answer is incomplete, feedback
+names the missing rubric criteria. It does not establish whether claims are
 factually correct or logically connected, so it is not a valid measure of
 comprehension.
 

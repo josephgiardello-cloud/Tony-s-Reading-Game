@@ -17,8 +17,9 @@ from phonics_engine import (SIGHT_WORDS, WORD_BANK, blend, check_rhyme, check_se
                             check_spelling, generate_word, phonemes,
                             possible_phonemes, rhyming_words, segment_graphemes)
 from reading_adventure import (Activity, _constructed_response_matches,
-                               lesson_items, lesson_progress, make_activity,
-                               question_id, recommended_lesson)
+                               _constructed_response_results, lesson_items,
+                               lesson_progress, make_activity, question_id,
+                               recommended_lesson)
 from storage import load_profile, save_profile
 from curriculum.reading_collection import (
     TEXTS, paired_text_for_passage, text_for_passage, texts_for_grade,
@@ -29,21 +30,30 @@ class PhonicsTests(unittest.TestCase):
     def test_constructed_response_matches_required_phrases_and_plural_forms(self):
         self.assertTrue(_constructed_response_matches(
             "Dams slow water. A pond gives animals shelter!",
-            "dams slow water|dam slows water;ponds give animals shelter"))
+            "cause=dams slow water|dam slows water;effect=ponds give animals shelter"))
         self.assertTrue(_constructed_response_matches(
             "LIN's bridge sagged; she added TRIANGLES.",
-            "middle sagged|bridge sagged;she added triangles|added triangles"))
+            "problem=middle sagged|bridge sagged;change=she added triangles|added triangles"))
 
     def test_constructed_response_requires_each_phrase_group(self):
         self.assertFalse(_constructed_response_matches(
             "The online bridge used triangles.",
-            "middle sagged|bridge sagged;she added triangles|added triangles"))
+            "problem=middle sagged|bridge sagged;change=she added triangles|added triangles"))
         self.assertFalse(_constructed_response_matches(
             "The bridge did not sag, triangles did not help, and the toy fell.",
-            "middle sagged|bridge sagged;she added triangles|added triangles;bridge held the toy|held the toy"))
+            "problem=middle sagged|bridge sagged;change=she added triangles|added triangles;result=bridge held the toy|held the toy"))
         self.assertFalse(_constructed_response_matches(
-            "Dams slow water.", "dams slow water;ponds give animals shelter"))
-        self.assertFalse(_constructed_response_matches("Any response", "dam||pond"))
+            "Dams slow water.", "cause=dams slow water;effect=ponds give animals shelter"))
+        with self.assertRaisesRegex(ValueError, "rubric criteria"):
+            _constructed_response_matches("Any response", "key phrase|")
+
+    def test_partial_constructed_response_identifies_missing_criteria(self):
+        matched, missing = _constructed_response_results(
+            "The middle sagged.",
+            "the problem=middle sagged|bridge sagged;"
+            "the change=added triangles;the result=bridge held the toy")
+        self.assertEqual(matched, ("the problem",))
+        self.assertEqual(missing, ("the change", "the result"))
 
     def test_constructed_rubrics_match_their_source_passages(self):
         lesson = next(
@@ -61,6 +71,25 @@ class PhonicsTests(unittest.TestCase):
                 with self.subTest(prompt=question.prompt):
                     self.assertTrue(_constructed_response_matches(
                         question.passage, question.answer))
+
+    def test_constructed_feedback_identifies_missing_idea_groups(self):
+        world_index = next(index for index, world in enumerate(WORLDS)
+                               if world.grade == "3")
+        world = WORLDS[world_index]
+        lesson_index = next(index for index, lesson in enumerate(world.lessons)
+                                if lesson.title == "Constructed reading responses")
+        question = next(
+            question for question in world.lessons[lesson_index].questions
+            if question.prompt == "Summarize Lin's problem and solution."
+        )
+        activity = make_activity(
+            LearnerProfile(), world_index, lesson_index, "story", rng=Random(4))
+        activity.questions = (question,)
+        activity.index = 0
+        self.assertFalse(activity.answer("The middle sagged."))
+        self.assertIn("1 of 3 ideas", activity.feedback)
+        self.assertIn("the change", activity.feedback)
+        self.assertIn("the result", activity.feedback)
 
     def test_segmentation_and_reviewed_sounds(self):
         self.assertEqual(segment_graphemes("ship"), ["sh", "i", "p"])
