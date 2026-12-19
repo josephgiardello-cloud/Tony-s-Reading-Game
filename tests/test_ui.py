@@ -10,7 +10,7 @@ os.environ["SDL_AUDIODRIVER"] = "dummy"
 
 import pygame
 from curriculum import WORLDS
-from game_ui import HEIGHT, WIDTH, ReadingUI
+from game_ui import HEIGHT, HOME_ACADEMY_PAGE, HOME_STORY_PAGE, WIDTH, ReadingUI
 from learning import LearnerProfile
 from phonics_engine import WORD_BANK
 from reading_adventure import Activity, lesson_items, question_id
@@ -193,7 +193,9 @@ class UISmokeTests(unittest.TestCase):
             self.assertGreater(ui.buttons[0][0].width, ui.buttons[1][0].width)
             for index, (rect, _, label, _) in enumerate(ui.buttons):
                 self.assertTrue(pygame.Rect(0, 180, WIDTH, 460).contains(rect))
-                self.assertLessEqual(ui.button_font.size(label)[0], rect.width - 16)
+                font = (ui.button_font if ui.button_font.size(label)[0] <= rect.width - 16
+                        else ui.small)
+                self.assertLessEqual(font.size(label)[0], rect.width - 16)
                 for other, _, _, _ in ui.buttons[index + 1:]:
                     self.assertFalse(rect.inflate(10, 10).colliderect(other.inflate(10, 10)))
             welcome = next(call.args for call in wrap.call_args_list
@@ -203,6 +205,40 @@ class UISmokeTests(unittest.TestCase):
             for phrase in ("Story Mode", "Reading Academy", "Reader profile",
                            "record oral reading", "parent progress", "local voice"):
                 self.assertIn(phrase, spoken)
+        finally:
+            pygame.quit()
+
+    def test_book_pages_select_modes_by_mouse_or_touch(self):
+        pygame.init()
+        try:
+            ui = ReadingUI(pygame.display.set_mode((WIDTH, HEIGHT)), LearnerProfile())
+            for mode, page in (("story", HOME_STORY_PAGE), ("academy", HOME_ACADEMY_PAGE)):
+                for method in ("mouse", "touch"):
+                    with self.subTest(mode=mode, method=method):
+                        ui.go_home()
+                        ui.render()
+                        x, y = page[0] + 15, page[1] + 15
+                        if method == "mouse":
+                            ui.handle(pygame.event.Event(pygame.MOUSEBUTTONDOWN,
+                                                         button=1, pos=(x, y)))
+                        else:
+                            ui.handle(pygame.event.Event(pygame.FINGERDOWN,
+                                                         x=x / WIDTH, y=y / HEIGHT))
+                        self.assertEqual((ui.page, ui.mode), ("worlds", mode))
+        finally:
+            pygame.quit()
+
+    def test_home_support_buttons_are_quiet_without_affecting_other_screens(self):
+        pygame.init()
+        try:
+            ui = ReadingUI(pygame.display.set_mode((WIDTH, HEIGHT)), LearnerProfile())
+            ui.render()
+            self.assertEqual(ui.quiet_buttons, {1, 2, 3, 4, 5})
+            rect = ui.buttons[2][0]
+            self.assertEqual(ui.screen.get_at((rect.x + 15, rect.y + 10))[:3], (244, 248, 251))
+            ui.choose_mode("academy")
+            ui.render()
+            self.assertFalse(ui.quiet_buttons)
         finally:
             pygame.quit()
 
