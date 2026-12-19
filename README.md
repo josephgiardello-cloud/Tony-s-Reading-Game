@@ -21,10 +21,9 @@ require an internet connection.
 
 ## How to play
 
-On the home-screen book, select the Story page for the featured adventure or
-the Reading Academy page for a learning option. You can click or tap a page,
-or use its button. Then select a grade world and lesson. Read the prompt and
-choose an answer. In Story, finish up to five questions per practice session;
+On the notebook home screen, choose the featured Story adventure or Reading
+Academy, then select a grade world and lesson. Read the prompt and choose an
+answer. In Story, finish up to five questions per practice session;
 earn one star for each correct first answer without a hint. An extra practice
 question may also be offered. Your best score for each lesson is saved. In
 Academy, read the teaching card, answer up to two guided
@@ -36,7 +35,11 @@ and skills.
 The K–1 scope now includes a complete uppercase/lowercase letter-name lesson,
 expanded Kindergarten story and informational passages, and Grade 1 story
 detail/retelling and informational main-topic/detail lessons.
-Adults can use **Record oral reading** on the home screen to enter words read,
+To open grown-up tools, hold **Adults: hold 2 sec** for two seconds and release.
+With a keyboard, select it using Tab or the arrow keys, then hold Enter or
+Space for two seconds and release. This is a deterrent, not a security lock.
+The menu includes the reader profile, progress, and local voice settings.
+Adults can use **Record oral reading** there to enter words read,
 correct words, self-corrections, rereading, and expression for a selected
 grade-level connected passage. These observations are separate from automated
 question accuracy and stars and appear in Parent progress.

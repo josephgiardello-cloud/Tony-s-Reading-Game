@@ -24,8 +24,8 @@ PALE = (236, 247, 252)
 YELLOW = (255, 219, 112)
 LESSONS_PER_PAGE = 4
 SKILLS_PER_PAGE = 5
-HOME_STORY_PAGE = (50, 185, 490, 285)
-HOME_ACADEMY_PAGE = (550, 185, 500, 285)
+ADULT_BUTTON = (835, 17, 230, 44)
+ADULT_HOLD_MS = 2000
 
 
 def _choice_only_production_skill(skill):
@@ -68,6 +68,8 @@ class ReadingUI:
         self.buttons = []
         self.button_art = {}
         self.quiet_buttons = set()
+        self.adult_hold_source = None
+        self.adult_hold_started = None
         self.selected = 0
         self.notice = ""
         self.status = ""
@@ -188,11 +190,13 @@ class ReadingUI:
 
     def go_home(self):
         self.voice.stop()
+        self.cancel_adult_hold()
         self.page = "home"
         self.selected = 0
         self.notice = ""
 
     def choose_mode(self, mode):
+        self.cancel_adult_hold()
         self.mode = mode
         self.page = "worlds"
         self.selected = 0
@@ -392,6 +396,7 @@ class ReadingUI:
 
     def back(self):
         self.voice.stop()
+        self.cancel_adult_hold()
         self.selected = 0
         self.notice = ""
         if self.page in ("activity", "placement"):
@@ -424,6 +429,28 @@ class ReadingUI:
             return
         self.status = "Local voice enabled for this session. Press F2 to read the screen."
 
+    def cancel_adult_hold(self):
+        self.adult_hold_source = None
+        self.adult_hold_started = None
+
+    def start_adult_hold(self, source):
+        if self.adult_hold_source != source:
+            self.adult_hold_source = source
+            self.adult_hold_started = pygame.time.get_ticks()
+
+    def finish_adult_hold(self, source, inside=True):
+        if self.adult_hold_source != source:
+            return
+        elapsed = pygame.time.get_ticks() - self.adult_hold_started
+        self.cancel_adult_hold()
+        if self.page == "home" and inside and elapsed >= ADULT_HOLD_MS:
+            self.open_adult_menu()
+
+    def open_adult_menu(self):
+        self.page = "adult_menu"
+        self.selected = 0
+        self.notice = ""
+
     def speak_text(self, text):
         try:
             self.voice.speak(text)
@@ -441,11 +468,13 @@ class ReadingUI:
             completed, total = self.curriculum_progress()
             status = " All curriculum lessons are complete; choose any lesson to review." if completed == total else ""
             return (f"Tony's Reading Adventure. Reader {self.profile.name}, grade {self.profile.grade}. "
-                    "Choose a book page or use its button. Start Story Mode to explore worlds "
-                    "and earn stars. Reading Academy is an "
-                    "optional learning mode with teaching and guided practice. "
-                    "Reader profile, record oral reading, parent progress, and local voice are also available."
+                    "Choose Start Story to explore worlds and earn stars, or Reading Academy "
+                    "for teaching and guided practice. For grown-up tools, hold the Adults "
+                    "button or hold Enter for two seconds, then release."
                     + status)
+        if self.page == "adult_menu":
+            return ("Grown-up tools: reader profile, record oral reading, parent progress, "
+                    "and local voice. Back returns to the reading choices.")
         if self.page == "worlds":
             return "Choose a world. " + ". ".join(f"Grade {w.grade}, {w.name}" for w in WORLDS)
         if self.page == "lessons":
@@ -672,41 +701,50 @@ class ReadingUI:
             if self.page != "home":
                 self.text("Local adventure", 835, 26, self.small)
         if self.page == "home":
-            self.text("Where will reading take you?", 44, 92, self.title_font)
-            self.text("Click or tap a page to choose", 755, 116, self.small, BLUE)
+            pygame.draw.rect(self.screen, (115, 145, 159), (67, 87, 966, 557), border_radius=10)
+            pygame.draw.rect(self.screen, (255, 253, 245), (75, 95, 950, 540), border_radius=6)
+            for y in range(195, 632, 72):
+                pygame.draw.line(self.screen, (172, 210, 230), (154, y), (1012, y), 2)
+                if y + 36 < 630:
+                    for x in range(154, 1012, 18):
+                        pygame.draw.line(self.screen, (225, 190, 195),
+                                         (x, y + 36), (min(x + 9, 1012), y + 36), 1)
+            pygame.draw.line(self.screen, (223, 157, 162), (150, 100), (150, 630), 2)
+            for y in (190, 365, 540):
+                pygame.draw.circle(self.screen, (195, 211, 217), (110, y), 12)
+                pygame.draw.circle(self.screen, (237, 245, 249), (110, y), 8)
+            self.text("Choose your adventure", 180, 110, self.title_font)
             completed, total = self.curriculum_progress()
             message = ("All lessons complete! Choose any lesson to review." if completed == total
                        else f"Welcome, {self.profile.name}! Grade {self.profile.grade}")
-            self.wrap(message, 45, 142, 1000, self.small)
-
-            pygame.draw.rect(self.screen, (152, 108, 75), (40, 175, 1020, 305), border_radius=18)
-            pygame.draw.rect(self.screen, (255, 252, 241), HOME_STORY_PAGE, border_radius=8)
-            pygame.draw.rect(self.screen, (255, 252, 241), HOME_ACADEMY_PAGE, border_radius=8)
-            pygame.draw.line(self.screen, (211, 199, 175), (545, 188), (545, 467), 2)
-            pygame.draw.line(self.screen, (211, 199, 175), (553, 188), (553, 467), 2)
-            self.text("YOUR ADVENTURE", 72, 205, self.small, BLUE)
-            self.text("Story Mode", 72, 245, self.title_font)
-            self.wrap("Explore worlds and earn stars.", 72, 305, 290, self.font)
+            self.wrap(message, 180, 158, 800, self.small)
+            self.text("Story Mode", 180, 208, self.title_font)
+            self.text("Explore worlds and earn stars.", 180, 257, self.font)
             if self.story_character is not None:
                 self.screen.blit(self.story_character,
-                                 self.story_character.get_rect(midbottom=(452, 460)))
-            self.button("Start Story", (72, 405, 300, 55),
+                                 self.story_character.get_rect(midbottom=(845, 405)))
+            self.button("Start Story", (180, 305, 350, 60),
                         lambda: self.choose_mode("story"))
-
-            self.text("LEARN & PRACTICE", 580, 205, self.small, GREEN)
-            self.text("Reading Academy", 580, 245, self.title_font)
-            self.wrap("Learn and practice at your own pace.", 580, 305, 400, self.font)
-            self.button("Open Academy", (580, 405, 270, 55),
+            self.text("Reading Academy", 180, 400, self.title_font)
+            self.text("Learn and practice at your own pace.", 180, 449, self.font)
+            self.button("Open Academy", (180, 498, 300, 60),
                         lambda: self.choose_mode("academy"), quiet=True)
-
-            pygame.draw.rect(self.screen, WHITE, (40, 495, 1020, 145), border_radius=18)
-            self.text("READER & GROWN-UP TOOLS", 60, 506, self.small, BLUE)
-            self.button("Reader profile", (60, 540, 225, 48), self.edit_profile, quiet=True)
-            self.button("Record oral reading", (300, 540, 225, 48), self.start_fluency, quiet=True)
-            self.button("Parent progress", (540, 540, 230, 48), self.show_progress, quiet=True)
+            adult_label = "Adults: hold 2 sec"
+            if (self.adult_hold_started is not None and
+                    pygame.time.get_ticks() - self.adult_hold_started >= ADULT_HOLD_MS):
+                adult_label = "Release to open"
+            self.button(adult_label, ADULT_BUTTON, self.open_adult_menu, quiet=True)
+        elif self.page == "adult_menu":
+            self.text("Grown-up tools", 60, 115, self.title_font)
+            self.wrap("Manage the reader profile, observations, progress, and optional local voice.",
+                      60, 175, 950, self.font)
+            self.button("Reader profile", (60, 270, 440, 60), self.edit_profile)
+            self.button("Record oral reading", (550, 270, 440, 60), self.start_fluency, GREEN)
+            self.button("Parent progress", (60, 370, 440, 60), self.show_progress)
             voice_label = "Turn local voice off" if self.voice.enabled else "Enable local voice"
-            self.button(voice_label, (785, 540, 235, 48), self.toggle_voice, quiet=True)
-            self.text("Optional local voice; no internet.", 60, 604, self.small)
+            self.button(voice_label, (550, 370, 440, 60), self.toggle_voice, GREEN)
+            self.text("Optional local voice; no internet.", 550, 445, self.small)
+            self.button("Back", (60, 560, 180, 55), self.back)
         elif self.page == "profile":
             self.text("Your reader profile", 60, 120, self.title_font)
             self.text("Type a name or nickname (24 characters):", 60, 205)
@@ -839,6 +877,10 @@ class ReadingUI:
         else:
             self.render_activity()
         self.draw_buttons()
+        if self.page == "home" and self.adult_hold_started is not None:
+            progress = min(1, (pygame.time.get_ticks() - self.adult_hold_started) / ADULT_HOLD_MS)
+            pygame.draw.rect(self.screen, BLUE, (ADULT_BUTTON[0] + 8, ADULT_BUTTON[1] + 38,
+                                                int((ADULT_BUTTON[2] - 16) * progress), 3))
         pygame.draw.rect(self.screen, WHITE, (15, 670, 1070, 42), border_radius=16)
         self.text("Tab / arrows: choose   Enter: select   F2: read screen   Esc: back",
                   32, 679, self.small)
@@ -1078,21 +1120,45 @@ class ReadingUI:
             if rect.collidepoint(position):
                 action()
                 return
-        if self.page == "home":
-            if pygame.Rect(HOME_STORY_PAGE).collidepoint(position):
-                self.choose_mode("story")
-            elif pygame.Rect(HOME_ACADEMY_PAGE).collidepoint(position):
-                self.choose_mode("academy")
 
     def handle(self, event):
         if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
             if not getattr(event, "touch", False):
-                self._activate_button_at(event.pos)
+                if self.page == "home" and pygame.Rect(ADULT_BUTTON).collidepoint(event.pos):
+                    self.start_adult_hold(("mouse", 1))
+                else:
+                    self.cancel_adult_hold()
+                    self._activate_button_at(event.pos)
+        elif event.type == pygame.MOUSEBUTTONUP and event.button == 1:
+            if not getattr(event, "touch", False):
+                self.finish_adult_hold(("mouse", 1), pygame.Rect(ADULT_BUTTON).collidepoint(event.pos))
+        elif event.type == pygame.MOUSEMOTION:
+            if self.adult_hold_source == ("mouse", 1) and not pygame.Rect(ADULT_BUTTON).collidepoint(event.pos):
+                self.cancel_adult_hold()
         elif event.type == pygame.FINGERDOWN:
             position = (int(event.x * self.screen.get_width()),
                         int(event.y * self.screen.get_height()))
-            self._activate_button_at(position)
+            if self.page == "home" and pygame.Rect(ADULT_BUTTON).collidepoint(position):
+                self.start_adult_hold(("finger", event.touch_id, event.finger_id))
+            else:
+                self.cancel_adult_hold()
+                self._activate_button_at(position)
+        elif event.type in (pygame.FINGERUP, pygame.FINGERMOTION):
+            position = (int(event.x * self.screen.get_width()),
+                        int(event.y * self.screen.get_height()))
+            source = ("finger", event.touch_id, event.finger_id)
+            inside = pygame.Rect(ADULT_BUTTON).collidepoint(position)
+            if event.type == pygame.FINGERUP:
+                self.finish_adult_hold(source, inside)
+            elif self.adult_hold_source == source and not inside:
+                self.cancel_adult_hold()
+        elif event.type == pygame.WINDOWFOCUSLOST:
+            self.cancel_adult_hold()
+        elif event.type == pygame.KEYUP:
+            self.finish_adult_hold(("key", event.key))
         elif event.type == pygame.KEYDOWN:
+            if self.adult_hold_source != ("key", event.key):
+                self.cancel_adult_hold()
             if event.key == pygame.K_F2:
                 self.speaker()
             elif event.key == pygame.K_ESCAPE:
@@ -1108,7 +1174,11 @@ class ReadingUI:
                     self.speak_text(self.buttons[self.selected][2])
             elif event.key in (pygame.K_RETURN, pygame.K_SPACE) and self.buttons and not (
                     event.key == pygame.K_SPACE and self.page == "profile"):
-                self.buttons[self.selected][1]()
+                action = self.buttons[self.selected][1]
+                if self.page == "home" and action == self.open_adult_menu:
+                    self.start_adult_hold(("key", event.key))
+                else:
+                    action()
             elif self.page == "fluency":
                 field_name = self.fluency_field
                 current = getattr(self, f"fluency_{field_name}")

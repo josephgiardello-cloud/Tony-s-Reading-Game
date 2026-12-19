@@ -10,7 +10,7 @@ os.environ["SDL_AUDIODRIVER"] = "dummy"
 
 import pygame
 from curriculum import WORLDS
-from game_ui import HEIGHT, HOME_ACADEMY_PAGE, HOME_STORY_PAGE, WIDTH, ReadingUI
+from game_ui import ADULT_BUTTON, ADULT_HOLD_MS, HEIGHT, WIDTH, ReadingUI
 from learning import LearnerProfile
 from phonics_engine import WORD_BANK
 from reading_adventure import Activity, lesson_items, question_id
@@ -188,11 +188,10 @@ class UISmokeTests(unittest.TestCase):
             with patch.object(ui, "wrap", wraps=ui.wrap) as wrap:
                 ui.render()
             labels = [label for _, _, label, _ in ui.buttons]
-            self.assertEqual(labels, ["Start Story", "Open Academy", "Reader profile",
-                                      "Record oral reading", "Parent progress", "Enable local voice"])
+            self.assertEqual(labels, ["Start Story", "Open Academy", "Adults: hold 2 sec"])
             self.assertGreater(ui.buttons[0][0].width, ui.buttons[1][0].width)
             for index, (rect, _, label, _) in enumerate(ui.buttons):
-                self.assertTrue(pygame.Rect(0, 180, WIDTH, 460).contains(rect))
+                self.assertTrue(pygame.Rect(0, 0, WIDTH, 640).contains(rect))
                 font = (ui.button_font if ui.button_font.size(label)[0] <= rect.width - 16
                         else ui.small)
                 self.assertLessEqual(font.size(label)[0], rect.width - 16)
@@ -202,43 +201,80 @@ class UISmokeTests(unittest.TestCase):
                            if call.args[0].startswith("Welcome, "))
             self.assertLessEqual(ui.small.size(welcome[0])[0], welcome[3])
             spoken = ui.screen_text()
-            for phrase in ("Story Mode", "Reading Academy", "Reader profile",
-                           "record oral reading", "parent progress", "local voice"):
+            for phrase in ("Story", "Reading Academy", "hold", "two seconds"):
                 self.assertIn(phrase, spoken)
         finally:
             pygame.quit()
 
-    def test_book_pages_select_modes_by_mouse_or_touch(self):
+    def test_adult_menu_requires_hold_and_release_for_mouse_touch_and_keyboard(self):
         pygame.init()
         try:
             ui = ReadingUI(pygame.display.set_mode((WIDTH, HEIGHT)), LearnerProfile())
-            for mode, page in (("story", HOME_STORY_PAGE), ("academy", HOME_ACADEMY_PAGE)):
-                for method in ("mouse", "touch"):
-                    with self.subTest(mode=mode, method=method):
-                        ui.go_home()
+            center = pygame.Rect(ADULT_BUTTON).center
+            for method in ("mouse", "touch", "keyboard"):
+                with self.subTest(method=method):
+                    ui.go_home()
+                    ui.render()
+                    if method == "mouse":
+                        down = pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1, pos=center)
+                        up = pygame.event.Event(pygame.MOUSEBUTTONUP, button=1, pos=center)
+                    elif method == "touch":
+                        args = {"touch_id": 1, "finger_id": 2,
+                                "x": center[0] / WIDTH, "y": center[1] / HEIGHT}
+                        down = pygame.event.Event(pygame.FINGERDOWN, **args)
+                        up = pygame.event.Event(pygame.FINGERUP, **args)
+                    else:
+                        ui.handle(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_TAB))
+                        ui.handle(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_TAB))
+                        down = pygame.event.Event(pygame.KEYDOWN, key=pygame.K_RETURN)
+                        up = pygame.event.Event(pygame.KEYUP, key=pygame.K_RETURN)
+                    with patch("game_ui.pygame.time.get_ticks", return_value=1000) as ticks:
+                        ui.handle(down)
+                        ticks.return_value = 1000 + ADULT_HOLD_MS - 1
+                        ui.handle(up)
+                        self.assertEqual(ui.page, "home")
+                        ticks.return_value = 5000
+                        ui.handle(down)
+                        ticks.return_value = 5000 + ADULT_HOLD_MS
+                        if method == "keyboard":
+                            ui.handle(down)
                         ui.render()
-                        x, y = page[0] + 15, page[1] + 15
-                        if method == "mouse":
-                            ui.handle(pygame.event.Event(pygame.MOUSEBUTTONDOWN,
-                                                         button=1, pos=(x, y)))
-                        else:
-                            ui.handle(pygame.event.Event(pygame.FINGERDOWN,
-                                                         x=x / WIDTH, y=y / HEIGHT))
-                        self.assertEqual((ui.page, ui.mode), ("worlds", mode))
+                        self.assertEqual(ui.page, "home")
+                        self.assertEqual(ui.buttons[2][2], "Release to open")
+                        ui.handle(up)
+                        self.assertEqual(ui.page, "adult_menu")
         finally:
             pygame.quit()
 
-    def test_home_support_buttons_are_quiet_without_affecting_other_screens(self):
+    def test_adult_hold_is_cancelled_when_pointer_moves_away_or_focus_is_lost(self):
         pygame.init()
         try:
             ui = ReadingUI(pygame.display.set_mode((WIDTH, HEIGHT)), LearnerProfile())
             ui.render()
-            self.assertEqual(ui.quiet_buttons, {1, 2, 3, 4, 5})
-            rect = ui.buttons[2][0]
-            self.assertEqual(ui.screen.get_at((rect.x + 15, rect.y + 10))[:3], (244, 248, 251))
-            ui.choose_mode("academy")
-            ui.render()
-            self.assertFalse(ui.quiet_buttons)
+            center = pygame.Rect(ADULT_BUTTON).center
+            with patch("game_ui.pygame.time.get_ticks", return_value=1000) as ticks:
+                for cancel in (pygame.event.Event(pygame.MOUSEMOTION, pos=(20, 100)),
+                               pygame.event.Event(pygame.WINDOWFOCUSLOST)):
+                    ui.handle(pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1, pos=center))
+                    ui.handle(cancel)
+                    ticks.return_value += ADULT_HOLD_MS
+                    ui.handle(pygame.event.Event(pygame.MOUSEBUTTONUP, button=1, pos=center))
+                    self.assertEqual(ui.page, "home")
+                ui.handle(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_TAB))
+                ui.handle(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_TAB))
+                ui.handle(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_SPACE))
+                ui.handle(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_TAB))
+                ticks.return_value += ADULT_HOLD_MS
+                ui.handle(pygame.event.Event(pygame.KEYUP, key=pygame.K_SPACE))
+                self.assertEqual(ui.page, "home")
+                args = {"touch_id": 1, "finger_id": 2,
+                        "x": center[0] / WIDTH, "y": center[1] / HEIGHT}
+                ui.handle(pygame.event.Event(pygame.FINGERDOWN, **args))
+                moved = dict(args, x=0.1, y=0.2)
+                ui.handle(pygame.event.Event(pygame.FINGERMOTION, **moved))
+                ticks.return_value += ADULT_HOLD_MS
+                ui.handle(pygame.event.Event(pygame.FINGERUP, **args))
+                self.assertEqual(ui.page, "home")
         finally:
             pygame.quit()
 
@@ -252,7 +288,7 @@ class UISmokeTests(unittest.TestCase):
         finally:
             pygame.quit()
 
-    def test_home_support_controls_still_open_their_destinations(self):
+    def test_adult_menu_support_controls_still_open_their_destinations(self):
         pygame.init()
         try:
             ui = ReadingUI(pygame.display.set_mode((WIDTH, HEIGHT)), LearnerProfile())
@@ -260,13 +296,15 @@ class UISmokeTests(unittest.TestCase):
                                 ("Record oral reading", "fluency"),
                                 ("Parent progress", "progress")):
                 with self.subTest(label=label):
-                    ui.go_home()
+                    ui.open_adult_menu()
                     ui.render()
                     rect = next(rect for rect, _, text, _ in ui.buttons if text == label)
                     ui.handle(pygame.event.Event(pygame.MOUSEBUTTONDOWN,
                                                  button=1, pos=rect.center))
                     self.assertEqual(ui.page, page)
-            ui.go_home()
+            ui.open_adult_menu()
+            self.assertIn("reader profile", ui.screen_text())
+            self.assertIn("oral reading", ui.screen_text())
             with patch.object(ui.voice, "enable") as enable:
                 ui.render()
                 rect = next(rect for rect, _, text, _ in ui.buttons
@@ -274,6 +312,8 @@ class UISmokeTests(unittest.TestCase):
                 ui.handle(pygame.event.Event(pygame.MOUSEBUTTONDOWN,
                                              button=1, pos=rect.center))
                 enable.assert_called_once_with()
+            ui.back()
+            self.assertEqual(ui.page, "home")
         finally:
             pygame.quit()
 
