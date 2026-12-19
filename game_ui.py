@@ -42,6 +42,14 @@ class ReadingUI:
         self.backgrounds = [background(i, (WIDTH, HEIGHT)) for i in range(4)]
         self.characters = [character(i, (225, 325)) for i in range(4)]
         self.world_cards = [world_card(image, (470, 95)) for image in self.backgrounds]
+        self.story_card = world_card(self.backgrounds[0], (640, 300))
+        story_character = self.characters[0]
+        self.story_character = None
+        if story_character is not None:
+            scale = min(170 / story_character.get_width(), 230 / story_character.get_height())
+            self.story_character = pygame.transform.smoothscale(
+                story_character, (round(story_character.get_width() * scale),
+                                  round(story_character.get_height() * scale)))
         self.wash = pygame.Surface((WIDTH, HEIGHT - 80), pygame.SRCALPHA)
         self.wash.fill((250, 253, 255, 200))
         self.title_font = font(38)
@@ -422,8 +430,11 @@ class ReadingUI:
         if self.page == "home":
             completed, total = self.curriculum_progress()
             status = " All curriculum lessons are complete; choose any lesson to review." if completed == total else ""
-            return ("Tony's Reading Adventure. Choose Story Mode, Reading Academy, reader profile, "
-                    "or parent progress." + status)
+            return (f"Tony's Reading Adventure. Reader {self.profile.name}, grade {self.profile.grade}. "
+                    "Start Story Mode to explore worlds and earn stars. Reading Academy is an "
+                    "optional learning mode with teaching and guided practice. "
+                    "Reader profile, record oral reading, parent progress, and local voice are also available."
+                    + status)
         if self.page == "worlds":
             return "Choose a world. " + ". ".join(f"Grade {w.grade}, {w.name}" for w in WORLDS)
         if self.page == "lessons":
@@ -645,28 +656,43 @@ class ReadingUI:
         else:
             self.text("Local adventure", 835, 26, self.small)
         if self.page == "home":
-            pygame.draw.rect(self.screen, (197, 216, 222), (44, 111, 1000, 130), border_radius=22)
-            pygame.draw.rect(self.screen, WHITE, (40, 105, 1000, 130), border_radius=22)
-            pygame.draw.rect(self.screen, (197, 216, 222), (84, 411, 940, 90), border_radius=20)
-            pygame.draw.rect(self.screen, WHITE, (80, 405, 940, 90), border_radius=20)
-            pygame.draw.rect(self.screen, WHITE, (410, 602, 400, 45), border_radius=14)
-            self.text("Choose your reading adventure!", 60, 120, self.title_font)
+            self.text("Where will reading take you?", 44, 92, self.title_font)
             completed, total = self.curriculum_progress()
             message = ("All lessons complete! Choose any lesson to review." if completed == total
-                       else f"Tony says: {self.profile.name}, every try helps your brain grow!")
-            self.wrap(message, 60, 185, 900)
-            self.button("Story Mode", (100, 280, 400, 90), lambda: self.choose_mode("story"))
-            self.button("Reading Academy", (600, 280, 400, 90), lambda: self.choose_mode("academy"), GREEN)
-            self.wrap("Story: explore worlds and earn stars. Academy: learn, practice together, then try on your own.",
-                      100, 420, 900)
-            self.button(f"Reader: {self.profile.name} | Grade {self.profile.grade}",
-                        (100, 525, 500, 60), self.edit_profile)
-            self.button("Record oral reading", (625, 465, 350, 50),
-                        self.start_fluency, GREEN)
-            self.button("Parent progress", (625, 525, 350, 60), self.show_progress)
+                       else f"Welcome, {self.profile.name}! Grade {self.profile.grade} - every try helps you grow.")
+            self.wrap(message, 45, 142, 1000, self.small)
+
+            pygame.draw.rect(self.screen, (155, 181, 190), (44, 186, 640, 300), border_radius=18)
+            self.screen.blit(self.story_card, (40, 180))
+            pygame.draw.rect(self.screen, (47, 105, 157), (64, 197, 255, 29), border_radius=14)
+            self.text("FEATURED ADVENTURE", 76, 200, self.small, WHITE)
+            self.text("Story Mode", 64, 238, self.title_font, WHITE)
+            self.wrap("Explore worlds, read with Tony, and earn stars along the way.",
+                      64, 294, 360, self.font, WHITE)
+            if self.story_character is not None:
+                self.screen.blit(self.story_character,
+                                 self.story_character.get_rect(midbottom=(580, 473)))
+            self.button("Start Story", (64, 410, 330, 55),
+                        lambda: self.choose_mode("story"))
+
+            pygame.draw.rect(self.screen, (197, 216, 222), (709, 186, 355, 300), border_radius=18)
+            pygame.draw.rect(self.screen, WHITE, (705, 180, 355, 300), border_radius=18)
+            pygame.draw.rect(self.screen, (225, 242, 229), (730, 197, 210, 29), border_radius=14)
+            self.text("LEARN & PRACTICE", 742, 200, self.small, GREEN)
+            self.text("Reading Academy", 730, 238, self.title_font)
+            self.wrap("Learn a skill, practice together, then try it on your own.",
+                      730, 294, 300, self.font)
+            self.button("Open Academy", (730, 410, 300, 55),
+                        lambda: self.choose_mode("academy"), GREEN)
+
+            pygame.draw.rect(self.screen, (197, 216, 222), (44, 501, 1020, 145), border_radius=18)
+            pygame.draw.rect(self.screen, WHITE, (40, 495, 1020, 145), border_radius=18)
+            self.button("Reader profile", (60, 512, 300, 48), self.edit_profile)
+            self.button("Record oral reading", (380, 512, 310, 48), self.start_fluency, GREEN)
+            self.button("Parent progress", (710, 512, 310, 48), self.show_progress)
             voice_label = "Turn local voice off" if self.voice.enabled else "Enable local voice"
-            self.button(voice_label, (100, 600, 300, 50), self.toggle_voice, GREEN)
-            self.text("Optional local voice; no internet.", 425, 612, self.small)
+            self.button(voice_label, (60, 576, 300, 48), self.toggle_voice, GREEN)
+            self.text("Optional local voice; no internet.", 380, 589, self.small)
         elif self.page == "profile":
             self.text("Your reader profile", 60, 120, self.title_font)
             self.text("Type a name or nickname (24 characters):", 60, 205)

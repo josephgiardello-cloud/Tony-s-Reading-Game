@@ -150,6 +150,97 @@ class UISmokeTests(unittest.TestCase):
         finally:
             pygame.quit()
 
+    def test_home_mode_selection_supports_keyboard_mouse_and_touch(self):
+        pygame.init()
+        try:
+            ui = ReadingUI(pygame.display.set_mode((WIDTH, HEIGHT)), LearnerProfile())
+            for mode, label, stage in (("story", "Start Story", "question"),
+                                       ("academy", "Open Academy", "teaching")):
+                for method in ("keyboard", "mouse", "touch"):
+                    with self.subTest(mode=mode, method=method):
+                        ui.go_home()
+                        ui.render()
+                        self.assertEqual(ui.buttons[ui.selected][2], "Start Story")
+                        rect = next(rect for rect, _, text, _ in ui.buttons if text == label)
+                        if method == "keyboard":
+                            if mode == "academy":
+                                ui.handle(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_TAB))
+                            ui.handle(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_RETURN))
+                        elif method == "mouse":
+                            ui.handle(pygame.event.Event(pygame.MOUSEBUTTONDOWN,
+                                                         button=1, pos=rect.center))
+                        else:
+                            ui.handle(pygame.event.Event(pygame.FINGERDOWN,
+                                                         x=rect.centerx / WIDTH,
+                                                         y=rect.centery / HEIGHT))
+                        self.assertEqual((ui.page, ui.mode), ("worlds", mode))
+                        ui.choose_world(0)
+                        ui.start_lesson(0)
+                        self.assertEqual(ui.activity.stage, stage)
+        finally:
+            pygame.quit()
+
+    def test_home_controls_fit_and_narration_describes_both_modes(self):
+        pygame.init()
+        try:
+            profile = LearnerProfile(name="W" * 24)
+            ui = ReadingUI(pygame.display.set_mode((WIDTH, HEIGHT)), profile)
+            with patch.object(ui, "wrap", wraps=ui.wrap) as wrap:
+                ui.render()
+            labels = [label for _, _, label, _ in ui.buttons]
+            self.assertEqual(labels, ["Start Story", "Open Academy", "Reader profile",
+                                      "Record oral reading", "Parent progress", "Enable local voice"])
+            self.assertGreater(ui.buttons[0][0].width, ui.buttons[1][0].width)
+            for index, (rect, _, label, _) in enumerate(ui.buttons):
+                self.assertTrue(pygame.Rect(0, 180, WIDTH, 460).contains(rect))
+                self.assertLessEqual(ui.button_font.size(label)[0], rect.width - 16)
+                for other, _, _, _ in ui.buttons[index + 1:]:
+                    self.assertFalse(rect.inflate(10, 10).colliderect(other.inflate(10, 10)))
+            welcome = next(call.args for call in wrap.call_args_list
+                           if call.args[0].startswith("Welcome, "))
+            self.assertLessEqual(ui.small.size(welcome[0])[0], welcome[3])
+            spoken = ui.screen_text()
+            for phrase in ("Story Mode", "Reading Academy", "Reader profile",
+                           "record oral reading", "parent progress", "local voice"):
+                self.assertIn(phrase, spoken)
+        finally:
+            pygame.quit()
+
+    def test_home_renders_without_character_art(self):
+        pygame.init()
+        try:
+            with patch("game_ui.character", return_value=None):
+                ui = ReadingUI(pygame.display.set_mode((WIDTH, HEIGHT)), LearnerProfile())
+                ui.render()
+            self.assertEqual(ui.buttons[0][2], "Start Story")
+        finally:
+            pygame.quit()
+
+    def test_home_support_controls_still_open_their_destinations(self):
+        pygame.init()
+        try:
+            ui = ReadingUI(pygame.display.set_mode((WIDTH, HEIGHT)), LearnerProfile())
+            for label, page in (("Reader profile", "profile"),
+                                ("Record oral reading", "fluency"),
+                                ("Parent progress", "progress")):
+                with self.subTest(label=label):
+                    ui.go_home()
+                    ui.render()
+                    rect = next(rect for rect, _, text, _ in ui.buttons if text == label)
+                    ui.handle(pygame.event.Event(pygame.MOUSEBUTTONDOWN,
+                                                 button=1, pos=rect.center))
+                    self.assertEqual(ui.page, page)
+            ui.go_home()
+            with patch.object(ui.voice, "enable") as enable:
+                ui.render()
+                rect = next(rect for rect, _, text, _ in ui.buttons
+                            if text == "Enable local voice")
+                ui.handle(pygame.event.Event(pygame.MOUSEBUTTONDOWN,
+                                             button=1, pos=rect.center))
+                enable.assert_called_once_with()
+        finally:
+            pygame.quit()
+
     def test_skip_persists_retry_for_the_student(self):
         pygame.init()
         try:

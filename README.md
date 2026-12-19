@@ -21,8 +21,9 @@ require an internet connection.
 
 ## How to play
 
-Choose Story or Academy, a grade world, then a lesson. Read the prompt and
-choose an answer. In Story, finish up to five questions per practice session;
+Start the featured Story adventure, or choose Reading Academy for a learning
+option, then select a grade world and lesson. Read the prompt and choose an
+answer. In Story, finish up to five questions per practice session;
 earn one star for each correct first answer without a hint. An extra practice
 question may also be offered. Your best score for each lesson is saved. In
 Academy, read the teaching card, answer up to two guided
