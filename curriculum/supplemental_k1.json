@@ -1,0 +1,142 @@
+{
+  "lessons": [
+    {
+      "grade": "K",
+      "title": "First Sounds and Letters",
+      "skill": "RF.K.3a",
+      "teaching": "Model how m matches the first sound in moon. Find another first letter together, then let the child try the questions with help as needed.",
+      "adult_observation": "Listen as the child says a word and its first sound, then names the matching letter. Offer a model or repeat the word when needed.",
+      "questions": [
+        {"prompt": "Which letter stands for the first sound in sun?", "choices": ["s", "m", "t"], "answer": "s", "hint": "Say sun slowly and listen to the first sound."},
+        {"prompt": "Which letter stands for the first sound in map?", "choices": ["p", "m", "s"], "answer": "m", "hint": "The word starts like moon."},
+        {"prompt": "Which letter stands for the first sound in top?", "choices": ["t", "b", "n"], "answer": "t", "hint": "Listen to the sound before op."},
+        {"prompt": "Which letter stands for the first sound in bed?", "choices": ["d", "f", "b"], "answer": "b", "hint": "Say bed and notice how it begins."},
+        {"prompt": "Which letter stands for the first sound in fish?", "choices": ["s", "f", "r"], "answer": "f", "hint": "Stretch the first sound in fish."},
+        {"prompt": "Which letter stands for the first sound in nose?", "choices": ["n", "l", "p"], "answer": "n", "hint": "Listen to the sound before ose."},
+        {"prompt": "Which letter stands for the first sound in log?", "choices": ["g", "l", "t"], "answer": "l", "hint": "Say log slowly from the beginning."},
+        {"prompt": "Which letter stands for the first sound in red?", "choices": ["d", "b", "r"], "answer": "r", "hint": "Listen to the sound before ed."},
+        {"word": "map", "hint": "Start with the letter that spells /m/."}
+      ]
+    },
+    {
+      "grade": "K",
+      "title": "Find a Text Detail",
+      "skill": "RI.K.1",
+      "teaching": "Read a text aloud. Model finding an answer in its words; find another together. Then let the child try the questions, reading aloud and helping as needed.",
+      "adult_observation": "Notice whether the child can point to or tell a detail from the text. Ask a follow-up and prompt as needed.",
+      "questions": [
+        {"prompt": "A chick hatches from an egg. What hatches?", "choices": ["a chick", "a frog", "a fish"], "answer": "a chick", "hint": "Look at the first sentence."},
+        {"prompt": "A hat can keep the sun off your head. Where does a hat go?", "choices": ["on your foot", "on your head", "on your hand"], "answer": "on your head", "hint": "Find the body part named in the sentence."},
+        {"prompt": "A frog can swim in a pond. Where can a frog swim?", "choices": ["in a box", "in a tree", "in a pond"], "answer": "in a pond", "hint": "Find the place named in the sentence."},
+        {"prompt": "A shell can wash up on a beach. What can wash up on a beach?", "choices": ["a shell", "a shoe store", "a house"], "answer": "a shell", "hint": "Look at the start of the sentence."},
+        {"prompt": "A bell can make a ringing sound. What can make a ringing sound?", "choices": ["a pillow", "a bell", "a rug"], "answer": "a bell", "hint": "Find what makes a sound."},
+        {"prompt": "A bean plant needs water to grow. What does the plant need?", "choices": ["a toy", "a shoe", "water"], "answer": "water", "hint": "Look for what the plant needs."},
+        {"prompt": "A puppy is a young dog. What is a puppy?", "choices": ["a young dog", "a young cat", "a young bird"], "answer": "a young dog", "hint": "Look after the word is."},
+        {"prompt": "Boots can help keep feet dry in puddles. What can boots help keep dry?", "choices": ["hands", "feet", "ears"], "answer": "feet", "hint": "Find the body part named in the sentence."}
+      ]
+    },
+    {
+      "grade": "K",
+      "title": "Tell About a Topic",
+      "skill": "W.K.2",
+      "teaching": "Model a topic and fact on paper. Plan together, then have the child draw and write or dictate a fact on paper with an adult. Choices support, not replace, the work.",
+      "adult_observation": "An adult looks at the child's paper with them, notices the topic and fact, helps record words, and invites another detail.",
+      "questions": [
+        {"prompt": "You want to tell about your cat. Which topic should your paper name?", "choices": ["my cat", "a bus ride", "the moon"], "answer": "my cat", "hint": "Choose the thing you want to tell about."},
+        {"prompt": "Your topic is your red ball. Which detail tells about the ball?", "choices": ["It is lunchtime.", "It is red.", "I saw a cloud."], "answer": "It is red.", "hint": "Find a detail about the ball."},
+        {"prompt": "You drew a tree. You want to label it. Which word names it?", "choices": ["fish", "shoe", "tree"], "answer": "tree", "hint": "Pick the name of the thing you drew."},
+        {"prompt": "Your topic is your dog. The dog has soft fur. Which detail can you add?", "choices": ["My dog has soft fur.", "The car is blue.", "Rain falls outside."], "answer": "My dog has soft fur.", "hint": "Choose the detail about the dog."},
+        {"prompt": "You know your toy boat floats. What can you tell about your boat?", "choices": ["It barks.", "It floats.", "It grows leaves."], "answer": "It floats.", "hint": "Use what you know about this boat."},
+        {"prompt": "You want to tell about a flower you saw. What could you do first?", "choices": ["Forget the flower.", "Write about a train.", "Think of a detail."], "answer": "Think of a detail.", "hint": "Start with the thing you want to describe."},
+        {"prompt": "Your drawing shows your striped sock. What label names it?", "choices": ["sock", "cup", "kite"], "answer": "sock", "hint": "Name the object in the drawing."},
+        {"prompt": "You are telling about your small cup. Which sentence adds a detail about it?", "choices": ["The bird can fly.", "My cup is small.", "I like to hop."], "answer": "My cup is small.", "hint": "Find the sentence about the cup."}
+      ]
+    },
+    {
+      "grade": "K",
+      "title": "Keep a Conversation Going",
+      "skill": "SL.K.1b",
+      "teaching": "Model a reply, then take turns together. Have the child continue a real talk with an adult or peer for several turns. Choices support, not replace, conversation.",
+      "adult_observation": "An adult listens to the child's real talk with an adult or peer across turns, noticing replies and modeling a follow-up as needed.",
+      "questions": [
+        {"prompt": "A friend says, 'I made a sand castle.' What could you say to keep talking about it?", "choices": ["Does it have a moat?", "My socks are blue.", "I will stop talking."], "answer": "Does it have a moat?", "hint": "Ask about the castle."},
+        {"prompt": "An adult says, 'I saw a bird.' You ask, 'What color?' The adult says, 'Red.' What could you say next?", "choices": ["I have a spoon.", "Where was the bird?", "Goodbye, chair."], "answer": "Where was the bird?", "hint": "Keep talking about the bird."},
+        {"prompt": "A friend says, 'I like to swing.' What reply stays on the same topic?", "choices": ["The soup is hot.", "My hat fell off.", "Do you swing high?"], "answer": "Do you swing high?", "hint": "Ask about swinging."},
+        {"prompt": "An adult says, 'We planted seeds.' What can you ask next?", "choices": ["What did you plant?", "Where is my shoe?", "Is that a drum?"], "answer": "What did you plant?", "hint": "Ask about the seeds."},
+        {"prompt": "A friend says, 'My puppy can sit.' You ask, 'What is its name?' Your friend says, 'Dot.' What could you say next?", "choices": ["I see a cloud.", "Does Dot like toys?", "My pencil is short."], "answer": "Does Dot like toys?", "hint": "Ask another question about the puppy."},
+        {"prompt": "An adult says, 'I made soup.' Which reply could keep the conversation going?", "choices": ["I am a tall tree.", "The clock is round.", "What is in the soup?"], "answer": "What is in the soup?", "hint": "Ask about the soup."},
+        {"prompt": "A friend says, 'I drew a fish.' What could you say next?", "choices": ["What color is it?", "My shoe has a lace.", "I see the door."], "answer": "What color is it?", "hint": "Ask for a detail about the drawing."},
+        {"prompt": "An adult says, 'I walked in the park.' You ask, 'Was it sunny?' The adult says, 'Yes.' What could you say next?", "choices": ["I have a cup.", "What did you see?", "The box is square."], "answer": "What did you see?", "hint": "Keep asking about the walk."}
+      ]
+    },
+    {
+      "grade": "1",
+      "title": "Two Letters, One Starting Sound",
+      "skill": "RF.1.3a",
+      "teaching": "Model how sh makes one sound in ship. Read words with sh, ch, and th together, then let the child try the questions independently, helping as needed.",
+      "adult_observation": "Listen as the child reads words with the letter pairs and identifies their sounds. Note which pairs need another model or more practice.",
+      "questions": [
+        {"prompt": "Which letters make the first sound in ship?", "choices": ["sh", "ch", "th"], "answer": "sh", "hint": "Look at the first two letters and say their sound together."},
+        {"prompt": "Which letters make the first sound in chin?", "choices": ["th", "ch", "sh"], "answer": "ch", "hint": "The first two letters make one sound."},
+        {"prompt": "Which letters make the first sound in thin?", "choices": ["ch", "sh", "th"], "answer": "th", "hint": "Look at the pair before in."},
+        {"prompt": "Which word begins with the same sound as shop?", "choices": ["shell", "chop", "top"], "answer": "shell", "hint": "Look for sh at the beginning."},
+        {"prompt": "Which word begins with the same sound as chair?", "choices": ["share", "chest", "there"], "answer": "chest", "hint": "Look for ch at the beginning."},
+        {"prompt": "Which word begins with the same sound as thumb?", "choices": ["tub", "shut", "thick"], "answer": "thick", "hint": "Look for th at the beginning."},
+        {"prompt": "Which letters complete the word for a boat: __ip?", "choices": ["sh", "ch", "th"], "answer": "sh", "hint": "Say ship and listen to the first sound."},
+        {"prompt": "Which letters complete the word for the body part below your mouth: __in?", "choices": ["sh", "ch", "th"], "answer": "ch", "hint": "Say chin and listen to the first sound."},
+        {"word": "ship", "hint": "Use sh for the first sound."}
+      ]
+    },
+    {
+      "grade": "1",
+      "title": "Ask About Text Details",
+      "skill": "RI.1.1",
+      "teaching": "Model finding words that answer a question about a text. Answer one together, then have the child try the others independently, helping as needed.",
+      "adult_observation": "Ask the child to point out or explain words that support an answer and ask a question of their own about a text.",
+      "questions": [
+        {"prompt": "Wind can move clouds across the sky. What can move clouds?", "choices": ["wind", "snow", "trees"], "answer": "wind", "hint": "Look at the first word."},
+        {"prompt": "Birds use feathers to help them fly. Some birds also use feathers to keep warm. What helps birds fly?", "choices": ["scales", "feathers", "shells"], "answer": "feathers", "hint": "Look at the first sentence."},
+        {"prompt": "A stream is a small body of flowing water. Streams can flow into rivers. What can a stream flow into?", "choices": ["a cloud", "a shoe", "a river"], "answer": "a river", "hint": "Look at the second sentence."},
+        {"prompt": "A stool is a seat without a back. A person can sit on a stool. What does a stool lack?", "choices": ["a back", "a seat", "a name"], "answer": "a back", "hint": "Look for the word without."},
+        {"prompt": "Some mice eat seeds. Mice can carry food to a sheltered place. What do some mice eat?", "choices": ["stones", "seeds", "sand"], "answer": "seeds", "hint": "Look at the first sentence."},
+        {"prompt": "Mittens cover hands. Unlike gloves, most mittens keep four fingers together. What do mittens cover?", "choices": ["feet", "ears", "hands"], "answer": "hands", "hint": "Look at the first sentence."},
+        {"prompt": "A duckling is a young duck. Ducklings can swim soon after they hatch. What is a duckling?", "choices": ["a young duck", "a young frog", "a young fish"], "answer": "a young duck", "hint": "Look after the word is."},
+        {"prompt": "A towel can soak up water. People may use one to dry off after swimming. When might someone use a towel?", "choices": ["during a meal", "after swimming", "while reading"], "answer": "after swimming", "hint": "Look for the word after."}
+      ]
+    },
+    {
+      "grade": "1",
+      "title": "Plan and Write Events in Order",
+      "skill": "W.1.3",
+      "teaching": "Model two events on paper. Plan together, then have the child write two ordered events with a detail and ending on paper with an adult. Choices support, not replace, writing.",
+      "adult_observation": "An adult reads the child's paper with them, noting event order, a detail, a time word, and an ending; offer support and invite revision.",
+      "questions": [
+        {"prompt": "You want to tell how you planted a seed. You put it in soil, then watered it. What happened first?", "choices": ["You put it in soil.", "You watered it.", "You ate a sandwich."], "answer": "You put it in soil.", "hint": "Look for the event before then."},
+        {"prompt": "Your story says, 'First I put on my boots. Then I stepped in a puddle.' Which event happened second?", "choices": ["I put on my boots.", "I stepped in water.", "I took a nap."], "answer": "I stepped in water.", "hint": "Look after the word then."},
+        {"prompt": "You are writing about baking bread. You mixed dough, then baked it. Which word can show the second event?", "choices": ["Blue", "Under", "Next"], "answer": "Next", "hint": "Choose a word that signals an event comes later."},
+        {"prompt": "Your story says, 'I flew my kite. It dipped and rose in the wind.' Which detail tells what the kite did?", "choices": ["It dipped and rose.", "It was a story.", "It was yesterday."], "answer": "It dipped and rose.", "hint": "Look for the kite's movement."},
+        {"prompt": "You wrote, 'First we picked apples. Then we filled a basket.' Which sentence could end the story?", "choices": ["We found a tree.", "We went home.", "Apples can be red."], "answer": "We went home.", "hint": "Choose an ending that can follow filling the basket."},
+        {"prompt": "You want to write about making a card. You folded paper and then drew a heart. Which plan keeps the events in order?", "choices": ["Draw, then fold.", "Eat, then walk.", "Fold, then draw."], "answer": "Fold, then draw.", "hint": "Start with the event that came before drawing."},
+        {"prompt": "You wrote, 'I found a shell on the beach.' Which detail could tell more about that shell?", "choices": ["It had pink stripes.", "The bus was late.", "I have a green cup."], "answer": "It had pink stripes.", "hint": "Choose a detail about the shell."},
+        {"prompt": "Your story says, 'I built a tower. Then it fell down.' Which sentence could tell what happened next?", "choices": ["A tower is tall.", "I built it again.", "First I got blocks."], "answer": "I built it again.", "hint": "Choose an event that can follow the fall."}
+      ]
+    },
+    {
+      "grade": "1",
+      "title": "Listen and Build on an Idea",
+      "skill": "SL.1.1b",
+      "teaching": "Model a connected reply, then practice together. Have the child add ideas in a real conversation with an adult or peer. Choices support, not replace, conversation.",
+      "adult_observation": "An adult listens to the child's real talk with an adult or peer, noticing responses across turns and modeling a connected reply as needed.",
+      "questions": [
+        {"prompt": "A partner says, 'The garden needs water.' Which response builds on that idea?", "choices": ["Let's water it.", "My shoes are away.", "I saw a bus."], "answer": "Let's water it.", "hint": "Choose an idea about watering the garden."},
+        {"prompt": "A partner says, 'I think the bridge should be wider.' Which reply responds to that suggestion?", "choices": ["I like green.", "Then both cars fit.", "I had toast."], "answer": "Then both cars fit.", "hint": "Think about what a wider bridge might do."},
+        {"prompt": "A partner says, 'The puppy looks tired after running.' Which response connects to the comment?", "choices": ["The moon is bright.", "I can count to ten.", "It may need a rest."], "answer": "It may need a rest.", "hint": "What might a tired puppy need?"},
+        {"prompt": "A partner says, 'I liked the story because the friends helped each other.' Which response builds on that idea?", "choices": ["Yes, they shared!", "I lost my pencil.", "The wall is white."], "answer": "Yes, they shared!", "hint": "Find the reply about the friends helping."},
+        {"prompt": "A partner says, 'Let's use leaves to make a pattern.' Which reply adds a related idea?", "choices": ["I hear a train.", "Big, small, repeat.", "My cup is empty."], "answer": "Big, small, repeat.", "hint": "Choose a way to make the leaf pattern."},
+        {"prompt": "A partner says, 'The blocks keep falling.' Which question responds to the problem?", "choices": ["Do you like soup?", "Where is the door?", "Try a wider base?"], "answer": "Try a wider base?", "hint": "Ask about making the block tower steadier."},
+        {"prompt": "A partner says, 'We saw a nest in the tree.' Which response invites more about the nest?", "choices": ["Were birds near it?", "My bike is red.", "I am wearing socks."], "answer": "Were birds near it?", "hint": "Ask a question connected to the nest."},
+        {"prompt": "A partner says, 'I want to draw a rainy day.' Which reply adds a related idea?", "choices": ["I like apples.", "Add some puddles.", "My book is away."], "answer": "Add some puddles.", "hint": "Choose a detail that fits a rainy day."}
+      ]
+    }
+  ]
+}

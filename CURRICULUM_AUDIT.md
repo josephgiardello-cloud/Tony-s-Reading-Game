@@ -2,8 +2,15 @@
 
 Audit date: 2026-12-16
 
+This is a historical snapshot, not an up-to-date inventory. The game now
+includes structured supplemental K–3 lessons with optional adult activities;
+see the README for the current lesson counts. Timed fluency observations can
+also be entered by an adult. Neither addition is an educator review or a
+validated assessment. The standards artifact records candidate evidence
+separately from educator-approved coverage.
+
 The standards gap matrix has since been extended to a machine-readable K–3
-inventory in `standards/ccss_ela_k3.json`. Its 268 entries are rebuilt and
+inventory in `standards/ccss_ela_k3.json`. Its entries are rebuilt and
 validated by the standards generator, validator, tests, and CI workflow.
 Evidence awaiting educator review is labeled `unreviewed` and contributes no
 coverage flags. Passing these software checks is not educator review, a

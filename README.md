@@ -27,8 +27,8 @@ earn one star for each correct first answer without a hint. An extra practice
 question may also be offered. Your best score for each lesson is saved. In
 Academy, read the teaching card, answer up to two guided
 questions, then try independent questions when available. Lessons can be chosen
-in any order. Kindergarten has sixteen lessons, Grade 1 has sixteen, Grade 2 has
-fifteen, and Grade 3 has seventeen, including informational comprehension and
+in any order. Kindergarten has twenty lessons, Grade 1 has twenty, Grade 2 has
+nineteen, and Grade 3 has twenty-one, including informational comprehension and
 story-retelling lessons in Grades 2–3. Use Next and Previous to browse lessons
 and skills.
 The K–1 scope now includes a complete uppercase/lowercase letter-name lesson,
@@ -51,6 +51,33 @@ informational texts, and paired texts for Grades K–3, with headings, sequences
 captions, multi-paragraph passages, and questions about details, sequence,
 inference, main ideas, vocabulary, and text evidence.
 
+## Structured lessons
+
+The supplemental lesson files in `curriculum/` use the existing Academy
+sequence: a teaching card, up to two guided questions, and independent
+questions. Their optional adult activities appear on the teaching and
+completion cards; observations and paper writing or conversations are not
+recorded or scored.
+The accompanying choice questions do not assess those activities.
+For writing and discussion skills supported only by choice questions, Parent
+progress shows choice-practice accuracy instead of a readiness label.
+
+Each structured lesson supplies `grade`, `title`, `skill`, `teaching`, and at
+least five `questions`; `adult_observation` is optional. Choice questions use
+`prompt`, three distinct `choices`, `answer`, and `hint`, and may reference an
+existing same-grade reading-collection `text_id`. A spelling question instead
+supplies a reviewed `word` and `hint`; its sound prompt is generated from the
+reviewed pronunciation bank, not guessed. To reuse an entire collection
+question, supply `text_id` and its exact `question_prompt`; the reference
+must resolve uniquely. The loader rejects invalid fields, answers, text
+references, and unreviewed words. Standards validation checks
+the skill references. Existing lessons remain in their original order so saved
+lesson IDs continue to refer to the same lessons. Append new lessons instead of
+reordering existing entries, because saved lesson IDs include their position.
+
+These are starter activities, not a complete K–3 curriculum. New content and
+standards evidence remain pending educator review.
+
 ## Standards map
 
 The machine-readable K–3 CCSS ELA gap matrix is
@@ -61,10 +88,14 @@ The machine-readable K–3 CCSS ELA gap matrix is
 explicit evidence dimensions, educator-review status, and real lesson
 references. Evidence marked pending is listed for educator review but grants
 no coverage; coverage flags become true only for dimensions with approved
-evidence. To record a review, change that standard's value in
-`EDUCATOR_REVIEW_STATUS` in the builder, then rebuild and validate the artifact.
+evidence. A `missing` status means no candidate evidence is mapped, not proof
+that the game has no related activity. After an educator reviews all evidence
+listed for a standard, change its value in `EDUCATOR_REVIEW_STATUS` in the
+builder, then rebuild and validate the artifact.
 Lesson IDs alone do not grant coverage. Passing software validation does not
-establish educational effectiveness or replace educator review and piloting.
+establish that the inventory is exhaustive or faithful to every published
+standard, establish educational effectiveness, or replace educator review and
+piloting.
 
 ## Diagnostic adaptation
 
@@ -134,8 +165,9 @@ reviewed words typed by the learner; a grown-up can help enter an orally
 produced rhyme. Vowel-team items also ask learners to sort words into spelling
 groups. Hints give a strategy rather than displaying answer tiles.
 Some passage questions reuse the same short text; reread it aloud
-with a grown-up when available. Progress records answer accuracy, not spoken
-reading miscues or words per minute, and the game does not record speech.
+with a grown-up when available. The game does not record speech or
+automatically measure oral-reading accuracy; an adult can enter timed reading
+and miscue observations separately from question accuracy.
 Grade 3 constructed-response feedback checks labeled idea-phrase groups,
 with curated paraphrases, article-insensitive matching, and common regular
 singular/plural variants, including consonant-y plurals. Phrase matches must
@@ -258,7 +290,8 @@ correct reviewed spelling, the game shows spelling parts, not a guarantee of
 one box per sound. Four lessons use six reviewed word-bank templates to vary
 practice targets; two generate typed spelling prompts for Grades 2–3.
 Generated distractors are also selected from reviewed words.
-Fluency activities are short reading passages, not timed fluency assessments.
+Fluency activities use short reading passages and adult-entered observations,
+not automated fluency assessments.
 The app is a first version, not a substitute for reading instruction.
 
 Run tests with `py -m unittest discover -s tests` (or `python3 -m unittest

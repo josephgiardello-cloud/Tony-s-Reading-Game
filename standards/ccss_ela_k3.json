@@ -20,7 +20,7 @@
           {
             "source": "curriculum/kindergarten.py:Read short passages",
             "evidence_type": "lesson",
-            "description": "guided and independent key-detail questions",
+            "description": "Choice questions ask who is in Mia's story, what the cat did, and what the dog did.",
             "evidence_dimensions": [
               "guided_practice",
               "independent_demonstration",
@@ -47,9 +47,12 @@
           {
             "source": "curriculum/kindergarten.py:Read short passages",
             "evidence_type": "lesson",
-            "description": "guided sequencing and retelling prompts",
+            "description": "Questions ask what happened first and next in Mia's ball story and what happened after rain in The Rainy Picnic.",
             "evidence_dimensions": [
-              "guided_practice"
+              "direct_instruction",
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
             ],
             "educator_review": "pending"
           }
@@ -72,8 +75,10 @@
           {
             "source": "curriculum/kindergarten.py:Read short passages",
             "evidence_type": "lesson",
-            "description": "character, setting, and event questions",
+            "description": "Questions ask who is in Mia's story, where it happens, and what happens first.",
             "evidence_dimensions": [
+              "guided_practice",
+              "independent_demonstration",
               "assessment_evidence"
             ],
             "educator_review": "pending"
@@ -94,7 +99,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -109,7 +114,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -124,7 +129,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -139,7 +144,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -154,7 +159,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -169,7 +174,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -187,11 +192,39 @@
           {
             "source": "curriculum/kindergarten.py:Read short passages",
             "evidence_type": "lesson",
-            "description": "guided and independent informational detail questions",
+            "description": "Informational-passage questions ask what a seed needs, what a rabbit's shelter is, and where a root grows.",
             "evidence_dimensions": [
               "guided_practice",
               "independent_demonstration",
               "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          },
+          {
+            "source": "curriculum/supplemental_k1.json:Find a Text Detail",
+            "evidence_type": "lesson",
+            "description": "Instruction: models locating an answer in a read-aloud text, then practices another answer together.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice"
+            ],
+            "educator_review": "pending"
+          },
+          {
+            "source": "curriculum/supplemental_k1.json:Find a Text Detail",
+            "evidence_type": "assessment",
+            "description": "Scored app items: eight scored choices ask about details in short printed statements, including what hatches, where a frog swims, and what a plant needs.",
+            "evidence_dimensions": [
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          },
+          {
+            "source": "curriculum/supplemental_k1.json:Find a Text Detail",
+            "evidence_type": "observation",
+            "description": "Adult observation cue: notice whether the child points to or tells a text detail and answers a follow-up. This is an unrecorded adult-practice opportunity; the app stores no observation result.",
+            "evidence_dimensions": [
+              "guided_practice"
             ],
             "educator_review": "pending"
           }
@@ -214,8 +247,10 @@
           {
             "source": "curriculum/kindergarten.py:Read short passages",
             "evidence_type": "lesson",
-            "description": "main-topic and supporting-detail questions",
+            "description": "Questions ask what the butterfly-growth passage is mostly about and what a seed needs to grow.",
             "evidence_dimensions": [
+              "guided_practice",
+              "independent_demonstration",
               "assessment_evidence"
             ],
             "educator_review": "pending"
@@ -230,13 +265,25 @@
       "strand": "Reading Informational Text",
       "description": "With prompting and support, describe connections between two individuals, events, ideas, or pieces of information.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/kindergarten.py:Read short passages",
+            "evidence_type": "lesson",
+            "description": "Informational questions ask what comes after a caterpillar and what grows from a seed, making sequence relationships observable.",
+            "evidence_dimensions": [
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -251,7 +298,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -266,7 +313,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -281,7 +328,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -296,7 +343,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -311,7 +358,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -326,7 +373,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -341,7 +388,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -350,13 +397,26 @@
       "strand": "Reading Foundational Skills",
       "description": "Follow words from left to right, top to bottom, and page by page.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/kindergarten.py:Print concepts",
+            "evidence_type": "lesson",
+            "description": "Questions ask where to start an English line and where to look after reaching its end.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -371,7 +431,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -380,13 +440,26 @@
       "strand": "Reading Foundational Skills",
       "description": "Understand that words are separated by spaces in print.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/kindergarten.py:Print concepts",
+            "evidence_type": "lesson",
+            "description": "The teaching text says spaces mark word boundaries; questions ask learners to count words in printed sentences.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -404,9 +477,10 @@
           {
             "source": "curriculum/kindergarten.py:Letter names",
             "evidence_type": "lesson",
-            "description": "direct instruction and choice-based independent letter-name assessment",
+            "description": "Choice questions name uppercase letters and ask for their lowercase matches, including A/a through Z/z.",
             "evidence_dimensions": [
               "direct_instruction",
+              "guided_practice",
               "independent_demonstration",
               "assessment_evidence"
             ],
@@ -422,13 +496,26 @@
       "strand": "Reading Foundational Skills",
       "description": "Recognize and produce rhyming words.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/kindergarten.py:Rhyming pairs",
+            "evidence_type": "lesson",
+            "description": "Choice and say-or-type prompts ask learners to identify or produce rhymes for pig, top, hen, map, and other words.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -437,13 +524,26 @@
       "strand": "Reading Foundational Skills",
       "description": "Count, pronounce, blend, and segment syllables in spoken words.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/kindergarten.py:Clap word beats",
+            "evidence_type": "lesson",
+            "description": "Questions ask learners to count syllable beats in words including banana, picnic, and butterfly.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -452,13 +552,26 @@
       "strand": "Reading Foundational Skills",
       "description": "Blend and segment onsets and rimes of single-syllable spoken words.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/kindergarten.py:Start and ending",
+            "evidence_type": "lesson",
+            "description": "Questions ask learners to blend and split onsets and rimes, such as /m/ + /ap/ and map into m + ap.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -467,13 +580,50 @@
       "strand": "Reading Foundational Skills",
       "description": "Isolate and pronounce beginning, medial vowel, and final phonemes in CVC words.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/kindergarten.py:First and last sounds",
+            "evidence_type": "lesson",
+            "description": "Questions ask learners to identify initial and final phonemes in CVC words such as sun, map, and pet.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          },
+          {
+            "source": "curriculum/kindergarten.py:Hear the middle vowel",
+            "evidence_type": "lesson",
+            "description": "Questions ask learners to identify and compare the medial short vowel in CVC words.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          },
+          {
+            "source": "curriculum/kindergarten.py:Sound boxes",
+            "evidence_type": "lesson",
+            "description": "Interactive sound-box items require a phoneme-by-phoneme sequence for CVC words such as cat, pet, and rug.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -482,13 +632,24 @@
       "strand": "Reading Foundational Skills",
       "description": "Add or substitute individual sounds to make new spoken words.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/kindergarten.py:Change the sounds",
+            "evidence_type": "lesson",
+            "description": "Teaching text describes sound changes; printed-choice questions ask learners to select outcomes such as map to tap and pet to pen, but do not capture oral production.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -497,13 +658,54 @@
       "strand": "Reading Foundational Skills",
       "description": "Demonstrate basic knowledge of letter-sound correspondences.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/kindergarten.py:Letter sounds",
+            "evidence_type": "lesson",
+            "description": "Questions ask learners to match initial and final sounds in printed words such as map, sun, and top to letters; an adult can model the sounds.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          },
+          {
+            "source": "curriculum/supplemental_k1.json:First Sounds and Letters",
+            "evidence_type": "lesson",
+            "description": "Instruction: models m with the first sound in moon, then practices matching first sounds to letters.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice"
+            ],
+            "educator_review": "pending"
+          },
+          {
+            "source": "curriculum/supplemental_k1.json:First Sounds and Letters",
+            "evidence_type": "assessment",
+            "description": "Scored app items: eight scored letter-choice questions cover first sounds in sun, map, top, bed, fish, nose, log, and red; a ninth typed item asks for map.",
+            "evidence_dimensions": [
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          },
+          {
+            "source": "curriculum/supplemental_k1.json:First Sounds and Letters",
+            "evidence_type": "observation",
+            "description": "Adult observation cue: listen as the child says a word and its first sound, then names the matching letter. This is an unrecorded adult-practice opportunity; the app stores no observation result.",
+            "evidence_dimensions": [
+              "guided_practice"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -512,13 +714,26 @@
       "strand": "Reading Foundational Skills",
       "description": "Associate long and short vowel sounds with common spellings.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/kindergarten.py:Hear the middle vowel",
+            "evidence_type": "lesson",
+            "description": "Questions identify words with short a, e, i, o, and u and compare medial vowel sounds.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -527,13 +742,26 @@
       "strand": "Reading Foundational Skills",
       "description": "Read common high-frequency words by sight.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/kindergarten.py:Kindergarten high-frequency words",
+            "evidence_type": "lesson",
+            "description": "Choice questions ask learners to recognize specific high-frequency words in isolation and in short sentences.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -548,7 +776,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -557,13 +785,25 @@
       "strand": "Reading Foundational Skills",
       "description": "Read emergent-reader text with purpose and understanding.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/kindergarten.py:Read short passages",
+            "evidence_type": "lesson",
+            "description": "Learners are asked to read short connected passages and answer who, what, where, and sequence questions; the lesson explicitly says it does not check spoken-word accuracy.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -578,7 +818,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -587,13 +827,42 @@
       "strand": "Writing",
       "description": "Use drawing, dictating, and writing to compose informative/explanatory texts.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/supplemental_k1.json:Tell About a Topic",
+            "evidence_type": "lesson",
+            "description": "Instruction: models naming a topic and fact and plans drawing, writing, or dictating a fact on paper with an adult.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice"
+            ],
+            "educator_review": "pending"
+          },
+          {
+            "source": "curriculum/supplemental_k1.json:Tell About a Topic",
+            "evidence_type": "assessment",
+            "description": "Scored app items: eight scored choices identify a topic, label, or relevant detail; they support planning but do not assess the child's actual drawing, dictation, or writing.",
+            "evidence_dimensions": [
+              "guided_practice"
+            ],
+            "educator_review": "pending"
+          },
+          {
+            "source": "curriculum/supplemental_k1.json:Tell About a Topic",
+            "evidence_type": "observation",
+            "description": "Adult observation cue: look at the child's paper for a topic and fact and invite another detail. This is an unrecorded adult-practice opportunity; the app stores no observation result.",
+            "evidence_dimensions": [
+              "guided_practice"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -608,7 +877,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -623,7 +892,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -638,7 +907,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -653,7 +922,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -668,7 +937,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -683,7 +952,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -692,13 +961,42 @@
       "strand": "Speaking and Listening",
       "description": "Continue a conversation through multiple exchanges.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/supplemental_k1.json:Keep a Conversation Going",
+            "evidence_type": "lesson",
+            "description": "Instruction: models a reply and plans several real conversational turns with an adult or peer.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice"
+            ],
+            "educator_review": "pending"
+          },
+          {
+            "source": "curriculum/supplemental_k1.json:Keep a Conversation Going",
+            "evidence_type": "assessment",
+            "description": "Scored app items: eight scored choices select a possible on-topic reply or follow-up question; they do not capture spoken conversation or multiple real exchanges.",
+            "evidence_dimensions": [
+              "guided_practice"
+            ],
+            "educator_review": "pending"
+          },
+          {
+            "source": "curriculum/supplemental_k1.json:Keep a Conversation Going",
+            "evidence_type": "observation",
+            "description": "Adult observation cue: listen to real talk across turns and notice replies to a partner's ideas. This is an unrecorded adult-practice opportunity; the app stores no observation result.",
+            "evidence_dimensions": [
+              "guided_practice"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -713,7 +1011,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -728,7 +1026,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -743,7 +1041,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -758,7 +1056,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -773,7 +1071,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -788,7 +1086,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -803,7 +1101,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -818,7 +1116,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -833,7 +1131,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -848,7 +1146,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -863,7 +1161,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -878,7 +1176,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -887,13 +1185,25 @@
       "strand": "Language",
       "description": "Recognize and name end punctuation.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/kindergarten.py:Print concepts",
+            "evidence_type": "lesson",
+            "description": "A question asks which end mark closes a question, with ? as the answer.",
+            "evidence_dimensions": [
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -902,13 +1212,26 @@
       "strand": "Language",
       "description": "Write a letter or letters for most consonant and short-vowel sounds.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/kindergarten.py:Type short words",
+            "evidence_type": "lesson",
+            "description": "Typed prompts give CVC phonemes and ask learners to enter a letter for each sound, as in /m/ /a/ /p/.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -917,13 +1240,26 @@
       "strand": "Language",
       "description": "Spell simple words phonetically based on phoneme awareness.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/kindergarten.py:Type short words",
+            "evidence_type": "lesson",
+            "description": "Typed spelling prompts require encoding simple CVC words from their phoneme sequences.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -938,7 +1274,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -953,7 +1289,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -968,14 +1304,14 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
       "id": "L.K.5b",
       "grade": "K",
       "strand": "Language",
-      "description": "Define common words by category and one or more key attributes.",
+      "description": "Relate frequently occurring verbs and adjectives to their opposites.",
       "coverage": {
         "status": "missing",
         "direct_instruction": false,
@@ -983,7 +1319,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -998,7 +1334,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -1013,7 +1349,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -1028,7 +1364,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -1046,7 +1382,7 @@
           {
             "source": "curriculum/grade1.py:Story details and retelling",
             "evidence_type": "lesson",
-            "description": "guided and independent story-detail questions",
+            "description": "Questions ask what Jo found, who she showed it to, and where she found the mitten.",
             "evidence_dimensions": [
               "guided_practice",
               "independent_demonstration",
@@ -1073,9 +1409,10 @@
           {
             "source": "curriculum/grade1.py:Story details and retelling",
             "evidence_type": "lesson",
-            "description": "direct retelling instruction and independent sequence questions",
+            "description": "Questions ask what happened first, which choice retells the story, and what lesson Ava's story supports.",
             "evidence_dimensions": [
               "direct_instruction",
+              "guided_practice",
               "independent_demonstration",
               "assessment_evidence"
             ],
@@ -1091,13 +1428,25 @@
       "strand": "Reading Literature",
       "description": "Describe characters, settings, and major events using key details.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/grade1.py:Story details and retelling",
+            "evidence_type": "lesson",
+            "description": "Questions identify Jo and her brother, the snow-covered path and gate, and events involving the lost mitten.",
+            "evidence_dimensions": [
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -1112,7 +1461,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -1127,7 +1476,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -1142,7 +1491,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -1157,7 +1506,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -1172,7 +1521,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -1187,7 +1536,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -1205,11 +1554,40 @@
           {
             "source": "curriculum/grade1.py:Informational details",
             "evidence_type": "lesson",
-            "description": "guided and independent informational detail questions",
+            "description": "Questions ask for explicit passage details, including what earthworm tunnels bring to roots and what an owl eats.",
             "evidence_dimensions": [
               "guided_practice",
               "independent_demonstration",
               "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          },
+          {
+            "source": "curriculum/supplemental_k1.json:Ask About Text Details",
+            "evidence_type": "lesson",
+            "description": "Instruction: models finding words that answer questions about text and answers one question together.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice"
+            ],
+            "educator_review": "pending"
+          },
+          {
+            "source": "curriculum/supplemental_k1.json:Ask About Text Details",
+            "evidence_type": "assessment",
+            "description": "Scored app items: eight scored choices ask for explicit details in short text passages, such as what moves clouds, what a stool lacks, and what mittens cover.",
+            "evidence_dimensions": [
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          },
+          {
+            "source": "curriculum/supplemental_k1.json:Ask About Text Details",
+            "evidence_type": "observation",
+            "description": "Adult observation cue: ask the child to point out or explain supporting words and ask a question of their own. This is an unrecorded adult-practice opportunity; the app stores no observation result.",
+            "evidence_dimensions": [
+              "guided_practice"
             ],
             "educator_review": "pending"
           }
@@ -1232,8 +1610,11 @@
           {
             "source": "curriculum/grade1.py:Informational details",
             "evidence_type": "lesson",
-            "description": "main-topic and supporting-detail questions",
+            "description": "Questions ask what passages about earthworms, owls, and squirrels are mostly about.",
             "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice",
+              "independent_demonstration",
               "assessment_evidence"
             ],
             "educator_review": "pending"
@@ -1248,13 +1629,25 @@
       "strand": "Reading Informational Text",
       "description": "Describe connections between two individuals, events, ideas, or pieces of information.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/grade1.py:Informational details",
+            "evidence_type": "lesson",
+            "description": "Questions connect details and events, such as how owl eyes help it hunt and what happens to a seed's root.",
+            "evidence_dimensions": [
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -1263,13 +1656,25 @@
       "strand": "Reading Informational Text",
       "description": "Ask and answer questions to determine or clarify unknown words and phrases.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/grade1.py:Informational details",
+            "evidence_type": "lesson",
+            "description": "A question asks what the unfamiliar word migrate means in a passage about birds moving with the seasons.",
+            "evidence_dimensions": [
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -1284,7 +1689,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -1299,7 +1704,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -1314,7 +1719,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -1329,7 +1734,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -1338,13 +1743,25 @@
       "strand": "Reading Informational Text",
       "description": "Identify basic similarities and differences between two texts on the same topic.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/grade1.py:Informational details",
+            "evidence_type": "lesson",
+            "description": "A paired-text question asks how owls and squirrels differ, using the Owls at Night and Squirrels in the Day passages.",
+            "evidence_dimensions": [
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -1359,7 +1776,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -1368,13 +1785,26 @@
       "strand": "Reading Foundational Skills",
       "description": "Recognize the distinguishing features of a sentence.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/grade1.py:Print concepts and sentences",
+            "evidence_type": "lesson",
+            "description": "The lesson teaches sentence features and asks learners to identify a capitalized sentence and its end punctuation.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -1389,7 +1819,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -1398,13 +1828,24 @@
       "strand": "Reading Foundational Skills",
       "description": "Orally produce one-syllable words by blending sounds.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/grade1.py:Consonant blends",
+            "evidence_type": "lesson",
+            "description": "Teaching text illustrates blending /s/ /t/ /o/ /p/; written choices and typed spelling items do not capture oral production of one-syllable words.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -1419,7 +1860,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -1428,13 +1869,26 @@
       "strand": "Reading Foundational Skills",
       "description": "Segment spoken one-syllable words into complete phoneme sequences.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/grade1.py:Segment spoken sounds",
+            "evidence_type": "lesson",
+            "description": "Interactive sound-box questions require segmenting one-syllable words such as cat, fish, stop, and plant into phonemes.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -1443,13 +1897,55 @@
       "strand": "Reading Foundational Skills",
       "description": "Know spelling-sound correspondences for common consonant digraphs.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/grade1.py:Read digraph words",
+            "evidence_type": "lesson",
+            "description": "Questions identify ch and sh at word beginnings and endings; spelling items require ch or sh for one sound.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          },
+          {
+            "source": "curriculum/supplemental_k1.json:Two Letters, One Starting Sound",
+            "evidence_type": "lesson",
+            "description": "Instruction: models sh in ship and reads words with sh, ch, and th.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice"
+            ],
+            "educator_review": "pending"
+          },
+          {
+            "source": "curriculum/supplemental_k1.json:Two Letters, One Starting Sound",
+            "evidence_type": "assessment",
+            "description": "Scored app items: eight scored choices identify or complete sh, ch, and th words, and a ninth typed item spells ship.",
+            "evidence_dimensions": [
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          },
+          {
+            "source": "curriculum/supplemental_k1.json:Two Letters, One Starting Sound",
+            "evidence_type": "observation",
+            "description": "Adult observation cue: listen as the child reads words with the letter pairs and identifies their sounds. This is an unrecorded adult-practice opportunity; the app stores no observation result.",
+            "evidence_dimensions": [
+              "guided_practice"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -1458,13 +1954,37 @@
       "strand": "Reading Foundational Skills",
       "description": "Decode regularly spelled one-syllable words.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/grade1.py:Type short vowels",
+            "evidence_type": "lesson",
+            "description": "Typed prompts give short-vowel phonemes and require spelling and reading back one-syllable CVC words such as pin, hot, and cup.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          },
+          {
+            "source": "curriculum/grade1.py:Read beginning blends",
+            "evidence_type": "lesson",
+            "description": "Passage questions identify one-syllable words beginning with blends such as fr, gr, fl, and cr.",
+            "evidence_dimensions": [
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -1473,13 +1993,38 @@
       "strand": "Reading Foundational Skills",
       "description": "Know final-e and common vowel-team conventions.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/grade1.py:Silent e",
+            "evidence_type": "lesson",
+            "description": "Questions identify and spell one-syllable final-e words such as cake, pine, hope, and game.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          },
+          {
+            "source": "curriculum/grade1.py:Common vowel teams",
+            "evidence_type": "lesson",
+            "description": "Questions sort or spell words with ai, ay, ee, ea, and oa vowel teams.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -1494,7 +2039,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -1503,13 +2048,26 @@
       "strand": "Reading Foundational Skills",
       "description": "Decode two-syllable words following basic patterns.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/grade1.py:Two-syllable words",
+            "evidence_type": "lesson",
+            "description": "Questions ask learners to identify two-syllable words and select printed splits of sunset and other longer words.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -1518,13 +2076,26 @@
       "strand": "Reading Foundational Skills",
       "description": "Read inflectional endings.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/grade1.py:Inflectional endings",
+            "evidence_type": "lesson",
+            "description": "Questions distinguish -s, -ed, and -ing forms by number or action time and ask learners to spell -ed and -ing forms.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -1533,13 +2104,26 @@
       "strand": "Reading Foundational Skills",
       "description": "Recognize and read grade-appropriate irregularly spelled words.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/grade1.py:Sight words",
+            "evidence_type": "lesson",
+            "description": "The lesson distinguishes common from automatically irregular words, names said and was as surprising spellings, and asks learners to recognize them.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -1548,13 +2132,26 @@
       "strand": "Reading Foundational Skills",
       "description": "Read with purpose and understanding.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/grade1.py:Story details and retelling",
+            "evidence_type": "lesson",
+            "description": "The lesson asks learners to read short stories for key events, retell them in order, and answer text questions.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -1569,7 +2166,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -1584,7 +2181,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -1599,7 +2196,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -1614,7 +2211,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -1623,13 +2220,42 @@
       "strand": "Writing",
       "description": "Write narratives with two or more ordered events and details.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/supplemental_k1.json:Plan and Write Events in Order",
+            "evidence_type": "lesson",
+            "description": "Instruction: models planning two events on paper and asks the child to write an ordered sequence with a detail and ending.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice"
+            ],
+            "educator_review": "pending"
+          },
+          {
+            "source": "curriculum/supplemental_k1.json:Plan and Write Events in Order",
+            "evidence_type": "assessment",
+            "description": "Scored app items: eight scored choices identify event order, time words, details, and possible endings; they support planning but do not score the child's paper narrative.",
+            "evidence_dimensions": [
+              "guided_practice"
+            ],
+            "educator_review": "pending"
+          },
+          {
+            "source": "curriculum/supplemental_k1.json:Plan and Write Events in Order",
+            "evidence_type": "observation",
+            "description": "Adult observation cue: read the child's paper for event order, a detail, a time word, and an ending. This is an unrecorded adult-practice opportunity; the app stores no observation result.",
+            "evidence_dimensions": [
+              "guided_practice"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -1644,7 +2270,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -1659,7 +2285,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -1674,7 +2300,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -1689,7 +2315,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -1704,7 +2330,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -1713,13 +2339,42 @@
       "strand": "Speaking and Listening",
       "description": "Build on others' talk and respond to comments.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/supplemental_k1.json:Listen and Build on an Idea",
+            "evidence_type": "lesson",
+            "description": "Instruction: models a connected reply and plans real conversation with an adult or peer.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice"
+            ],
+            "educator_review": "pending"
+          },
+          {
+            "source": "curriculum/supplemental_k1.json:Listen and Build on an Idea",
+            "evidence_type": "assessment",
+            "description": "Scored app items: eight scored choices select replies or questions that connect to a partner's idea; they do not record spoken responses or actual turn-taking.",
+            "evidence_dimensions": [
+              "guided_practice"
+            ],
+            "educator_review": "pending"
+          },
+          {
+            "source": "curriculum/supplemental_k1.json:Listen and Build on an Idea",
+            "evidence_type": "observation",
+            "description": "Adult observation cue: listen to real talk and notice responses across turns. This is an unrecorded adult-practice opportunity; the app stores no observation result.",
+            "evidence_dimensions": [
+              "guided_practice"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -1734,7 +2389,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -1749,7 +2404,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -1764,7 +2419,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -1779,7 +2434,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -1794,7 +2449,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -1809,7 +2464,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -1824,7 +2479,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -1839,7 +2494,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -1854,7 +2509,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -1869,7 +2524,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -1884,7 +2539,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -1899,7 +2554,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -1914,7 +2569,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -1929,7 +2584,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -1944,7 +2599,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -1959,7 +2614,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -1974,7 +2629,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -1983,13 +2638,25 @@
       "strand": "Language",
       "description": "Use end punctuation for sentences.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/grade1.py:Print concepts and sentences",
+            "evidence_type": "lesson",
+            "description": "Questions distinguish the ? for a question from the . that ends a statement.",
+            "evidence_dimensions": [
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -2004,7 +2671,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -2013,13 +2680,26 @@
       "strand": "Language",
       "description": "Use conventional spelling for common words and patterns.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/grade1.py:Common vowel teams",
+            "evidence_type": "lesson",
+            "description": "Typed items require conventional spelling of taught common patterns, including day, team, boat, week, and soap.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -2028,13 +2708,26 @@
       "strand": "Language",
       "description": "Spell unknown words phonetically.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/grade1.py:Type the sounds",
+            "evidence_type": "lesson",
+            "description": "Typed responses spell words from provided phoneme sequences, including stop, flag, clap, and swim.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -2049,7 +2742,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -2064,7 +2757,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -2079,7 +2772,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -2094,7 +2787,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -2109,7 +2802,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -2124,7 +2817,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -2139,7 +2832,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -2154,7 +2847,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -2170,13 +2863,41 @@
         "assessment_evidence": false,
         "evidence": [
           {
-            "source": "curriculum/grade2.py:Read for meaning",
+            "source": "curriculum/grade2.py:Read a small story",
             "evidence_type": "lesson",
-            "description": "guided and independent passage-detail questions",
+            "description": "Questions ask who, what, where, why, and how details in the story A Brave Little Kite, including why Lena avoided pulling the kite.",
             "evidence_dimensions": [
               "guided_practice",
               "independent_demonstration",
               "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          },
+          {
+            "source": "curriculum/supplemental_grade23.json:Find Story Details",
+            "evidence_type": "lesson",
+            "description": "Instruction: models asking who, what, where, when, why, and how and looking back in the story.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice"
+            ],
+            "educator_review": "pending"
+          },
+          {
+            "source": "curriculum/supplemental_grade23.json:Find Story Details",
+            "evidence_type": "assessment",
+            "description": "Scored app items: 11 scored choices ask for explicit story or poem details, including four questions on Rain, Rain and who, what, where, when, why, and how facts.",
+            "evidence_dimensions": [
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          },
+          {
+            "source": "curriculum/supplemental_grade23.json:Find Story Details",
+            "evidence_type": "observation",
+            "description": "Adult observation cue: ask the child to point out story words that support an answer. This is an unrecorded adult-practice opportunity; the app stores no observation result.",
+            "evidence_dimensions": [
+              "guided_practice"
             ],
             "educator_review": "pending"
           }
@@ -2197,10 +2918,13 @@
         "assessment_evidence": false,
         "evidence": [
           {
-            "source": "curriculum/grade2.py:Informational texts",
+            "source": "curriculum/grade2.py:Read a small story",
             "evidence_type": "lesson",
-            "description": "main-topic and detail questions",
+            "description": "The literary text A Brave Little Kite includes the question 'What lesson does the ending support?' with the answer 'Teamwork helps.'",
             "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice",
+              "independent_demonstration",
               "assessment_evidence"
             ],
             "educator_review": "pending"
@@ -2215,13 +2939,25 @@
       "strand": "Reading Literature",
       "description": "Describe how characters respond to major events and challenges.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/grade2.py:Read a small story",
+            "evidence_type": "lesson",
+            "description": "Questions ask what challenge Lena faced and how she responded by asking Leo for help.",
+            "evidence_dimensions": [
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -2230,13 +2966,25 @@
       "strand": "Reading Literature",
       "description": "Describe how words supply rhythm and meaning in stories, poems, and songs.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/grade2.py:Read a small story",
+            "evidence_type": "lesson",
+            "description": "Questions on the poem Rain, Rain ask which words show the rain becomes calm and what makes a tapping sound.",
+            "evidence_dimensions": [
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -2251,7 +2999,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -2266,7 +3014,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -2281,7 +3029,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -2296,7 +3044,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -2311,7 +3059,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -2320,13 +3068,25 @@
       "strand": "Reading Informational Text",
       "description": "Ask and answer who, what, where, when, why, and how questions.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/grade2.py:Informational texts",
+            "evidence_type": "lesson",
+            "description": "Questions ask for details in informational passages, including what the sun warms and why monarchs migrate.",
+            "evidence_dimensions": [
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -2344,8 +3104,11 @@
           {
             "source": "curriculum/grade2.py:Informational texts",
             "evidence_type": "lesson",
-            "description": "main-topic, detail, and vocabulary-in-context questions",
+            "description": "Questions ask for the main topic of multiparagraph texts, including Water on the Move and Plants in a Dry Place.",
             "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice",
+              "independent_demonstration",
               "assessment_evidence"
             ],
             "educator_review": "pending"
@@ -2360,13 +3123,25 @@
       "strand": "Reading Informational Text",
       "description": "Describe connections between historical events, scientific ideas, or steps in procedures.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/grade2.py:Informational texts",
+            "evidence_type": "lesson",
+            "description": "Questions connect events and ideas, including how cooling water vapor forms clouds and why cactus roots are wide.",
+            "evidence_dimensions": [
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -2375,13 +3150,26 @@
       "strand": "Reading Informational Text",
       "description": "Determine meanings of words and phrases in context.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/grade2.py:Informational texts",
+            "evidence_type": "lesson",
+            "description": "Questions ask learners to determine meanings of cycle, habitat, and migrate from informational passage context.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -2390,13 +3178,25 @@
       "strand": "Reading Informational Text",
       "description": "Know and use text features to locate key facts or information.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/grade2.py:Informational texts",
+            "evidence_type": "lesson",
+            "description": "Questions about A City Map ask what explains map symbols and what helps readers find directions.",
+            "evidence_dimensions": [
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -2411,7 +3211,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -2426,7 +3226,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -2441,7 +3241,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -2450,13 +3250,25 @@
       "strand": "Reading Informational Text",
       "description": "Compare important points and details in two texts on the same topic.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/grade2.py:Informational texts",
+            "evidence_type": "lesson",
+            "description": "A paired-text question asks how Water on the Move and Plants in a Dry Place are related.",
+            "evidence_dimensions": [
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -2471,7 +3283,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -2480,13 +3292,26 @@
       "strand": "Reading Foundational Skills",
       "description": "Distinguish long and short vowels and read regularly spelled one-syllable words.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/grade2.py:Silent-e review",
+            "evidence_type": "lesson",
+            "description": "Questions identify and spell regularly patterned one-syllable final-e words such as cape, kite, hope, and home.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -2495,13 +3320,50 @@
       "strand": "Reading Foundational Skills",
       "description": "Know common vowel teams.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/grade2.py:Long a teams",
+            "evidence_type": "lesson",
+            "description": "Questions identify and sort ai and ay words for long a.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          },
+          {
+            "source": "curriculum/grade2.py:Long e and o teams",
+            "evidence_type": "lesson",
+            "description": "Questions identify ee, ea, oa, and ow spellings and distinguish the sounds they represent.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          },
+          {
+            "source": "curriculum/grade2.py:Complex vowel teams",
+            "evidence_type": "lesson",
+            "description": "Questions sort oi, oy, and ou and use these teams in spelling and word recognition.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -2510,13 +3372,26 @@
       "strand": "Reading Foundational Skills",
       "description": "Decode regularly spelled two-syllable words with long vowels.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/grade2.py:Two-syllable decoding",
+            "evidence_type": "lesson",
+            "description": "Learners divide and blend words such as robot and music and identify open and closed syllable parts.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -2525,13 +3400,26 @@
       "strand": "Reading Foundational Skills",
       "description": "Decode words with common prefixes and suffixes.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/grade2.py:Prefixes and suffixes",
+            "evidence_type": "lesson",
+            "description": "Questions ask what re-, pre-, un-, -ful, and -less mean in familiar base words.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -2546,7 +3434,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -2561,7 +3449,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -2570,13 +3458,25 @@
       "strand": "Reading Foundational Skills",
       "description": "Read text with purpose and understanding.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/grade2.py:Read for meaning",
+            "evidence_type": "lesson",
+            "description": "The lesson asks learners to read short connected passages and answer checked detail and why questions.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -2591,7 +3491,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -2606,7 +3506,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -2615,13 +3515,42 @@
       "strand": "Writing",
       "description": "Write opinion pieces that introduce a topic and connect opinion and reasons.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/supplemental_grade23.json:Plan an Opinion",
+            "evidence_type": "lesson",
+            "description": "Instruction: models writing an opinion, reasons, and a closing on paper; the choices are stated to support, not replace, writing.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice"
+            ],
+            "educator_review": "pending"
+          },
+          {
+            "source": "curriculum/supplemental_grade23.json:Plan an Opinion",
+            "evidence_type": "assessment",
+            "description": "Scored app items: eight scored choices identify an opinion, reasons, details, a topic introduction, and a closing; they assess planning choices, not a written opinion piece.",
+            "evidence_dimensions": [
+              "guided_practice"
+            ],
+            "educator_review": "pending"
+          },
+          {
+            "source": "curriculum/supplemental_grade23.json:Plan an Opinion",
+            "evidence_type": "observation",
+            "description": "Adult observation cue: read the child's paper for an opinion, connected reasons, and a closing. This is an unrecorded adult-practice opportunity; the app stores no observation result.",
+            "evidence_dimensions": [
+              "guided_practice"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -2636,7 +3565,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -2651,22 +3580,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
-      }
-    },
-    {
-      "id": "W.2.4",
-      "grade": "2",
-      "strand": "Writing",
-      "description": "Produce writing in which development and organization are appropriate to task and purpose.",
-      "coverage": {
-        "status": "missing",
-        "direct_instruction": false,
-        "guided_practice": false,
-        "independent_demonstration": false,
-        "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -2681,7 +3595,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -2696,7 +3610,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -2711,7 +3625,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -2726,7 +3640,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -2741,7 +3655,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -2750,20 +3664,49 @@
       "strand": "Speaking and Listening",
       "description": "Build on others' talk and link comments to remarks.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/supplemental_grade23.json:Build on a Partner's Idea",
+            "evidence_type": "lesson",
+            "description": "Instruction: models taking turns and responding to a partner during real discussion.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice"
+            ],
+            "educator_review": "pending"
+          },
+          {
+            "source": "curriculum/supplemental_grade23.json:Build on a Partner's Idea",
+            "evidence_type": "assessment",
+            "description": "Scored app items: eight scored choices select responses that connect to a partner's idea; the lesson explicitly says they do not replace oral discussion.",
+            "evidence_dimensions": [
+              "guided_practice"
+            ],
+            "educator_review": "pending"
+          },
+          {
+            "source": "curriculum/supplemental_grade23.json:Build on a Partner's Idea",
+            "evidence_type": "observation",
+            "description": "Adult observation cue: join or listen to discussion and notice turn-taking and links to a partner's ideas. This is an unrecorded adult-practice opportunity; the app stores no observation result.",
+            "evidence_dimensions": [
+              "guided_practice"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
       "id": "SL.2.1c",
       "grade": "2",
       "strand": "Speaking and Listening",
-      "description": "Ask for clarification and follow agreed discussion rules.",
+      "description": "Seek clarification and further explanation in discussions.",
       "coverage": {
         "status": "missing",
         "direct_instruction": false,
@@ -2771,7 +3714,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -2786,7 +3729,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -2801,7 +3744,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -2816,7 +3759,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -2831,7 +3774,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -2846,7 +3789,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -2861,7 +3804,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -2876,7 +3819,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -2891,7 +3834,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -2906,7 +3849,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -2921,7 +3864,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -2936,7 +3879,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -2951,7 +3894,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -2966,7 +3909,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -2981,14 +3924,14 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
       "id": "L.2.2d",
       "grade": "2",
       "strand": "Language",
-      "description": "Generalize spelling patterns and consult references.",
+      "description": "Generalize learned spelling patterns when spelling words.",
       "coverage": {
         "status": "missing",
         "direct_instruction": false,
@@ -2996,14 +3939,14 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
       "id": "L.2.2e",
       "grade": "2",
       "strand": "Language",
-      "description": "Spell irregularly spelled words.",
+      "description": "Consult reference materials, including dictionaries and glossaries.",
       "coverage": {
         "status": "missing",
         "direct_instruction": false,
@@ -3011,7 +3954,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -3026,7 +3969,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -3035,35 +3978,89 @@
       "strand": "Language",
       "description": "Use sentence-level context as a clue.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/grade2.py:Informational texts",
+            "evidence_type": "lesson",
+            "description": "Questions ask what cycle, habitat, and migrate mean using clues in nearby informational sentences.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          },
+          {
+            "source": "curriculum/supplemental_grade23.json:Use Sentence Clues",
+            "evidence_type": "lesson",
+            "description": "Instruction: models using nearby words in a sentence to determine an unfamiliar word's meaning.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice"
+            ],
+            "educator_review": "pending"
+          },
+          {
+            "source": "curriculum/supplemental_grade23.json:Use Sentence Clues",
+            "evidence_type": "assessment",
+            "description": "Scored app items: eight scored choices ask for context-based meanings of parched, timid, huge, slick, mended, dozed, narrow, and exhausted.",
+            "evidence_dimensions": [
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          },
+          {
+            "source": "curriculum/supplemental_grade23.json:Use Sentence Clues",
+            "evidence_type": "observation",
+            "description": "Adult observation cue: ask the child which nearby words helped explain the meaning. This is an unrecorded adult-practice opportunity; the app stores no observation result.",
+            "evidence_dimensions": [
+              "guided_practice"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
       "id": "L.2.4b",
       "grade": "2",
       "strand": "Language",
-      "description": "Determine meanings of compound words.",
+      "description": "Determine the meaning of a word formed with a known prefix and known word.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/grade2.py:Prefixes and suffixes",
+            "evidence_type": "lesson",
+            "description": "Questions use the parts re-, pre-, un-, -ful, and -less to determine meanings of whole words.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
       "id": "L.2.4c",
       "grade": "2",
       "strand": "Language",
-      "description": "Use individual words and parts of words to determine meaning.",
+      "description": "Use a known root as a clue to an unknown word with the same root.",
       "coverage": {
         "status": "missing",
         "direct_instruction": false,
@@ -3071,14 +4068,14 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
       "id": "L.2.4d",
       "grade": "2",
       "strand": "Language",
-      "description": "Use glossaries and beginning dictionaries.",
+      "description": "Use meanings of individual words to predict compound-word meaning.",
       "coverage": {
         "status": "missing",
         "direct_instruction": false,
@@ -3086,7 +4083,22 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
+      }
+    },
+    {
+      "id": "L.2.4e",
+      "grade": "2",
+      "strand": "Language",
+      "description": "Use glossaries and beginning dictionaries to determine or clarify meaning.",
+      "coverage": {
+        "status": "missing",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [],
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -3101,7 +4113,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -3116,7 +4128,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -3131,7 +4143,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -3140,13 +4152,54 @@
       "strand": "Reading Literature",
       "description": "Ask and answer questions to demonstrate understanding and refer explicitly to details.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/grade3.py:Constructed reading responses",
+            "evidence_type": "lesson",
+            "description": "The prompt 'Summarize Lin's problem and solution' requires a text-based response about the bridge problem, change, and result.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          },
+          {
+            "source": "curriculum/supplemental_grade23.json:Support an Answer with Details",
+            "evidence_type": "lesson",
+            "description": "Instruction: models answering story questions with details the text gives and explaining which detail supports the answer.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice"
+            ],
+            "educator_review": "pending"
+          },
+          {
+            "source": "curriculum/supplemental_grade23.json:Support an Answer with Details",
+            "evidence_type": "assessment",
+            "description": "Scored app items: eight scored choices ask about explicit details in a poem and short story-like passages, including where a mouse was and why Jun used a plank.",
+            "evidence_dimensions": [
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          },
+          {
+            "source": "curriculum/supplemental_grade23.json:Support an Answer with Details",
+            "evidence_type": "observation",
+            "description": "Adult observation cue: ask the child to name or point to a supporting detail. This is an unrecorded adult-practice opportunity; the app stores no observation result.",
+            "evidence_dimensions": [
+              "guided_practice"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -3164,9 +4217,22 @@
           {
             "source": "curriculum/grade3.py:Retell a story",
             "evidence_type": "lesson",
-            "description": "direct retelling instruction and independent sequence questions",
+            "description": "Questions ask learners to retell story events and identify the lesson in stories about practice and revision.",
             "evidence_dimensions": [
               "direct_instruction",
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          },
+          {
+            "source": "curriculum/grade3.py:Constructed reading responses",
+            "evidence_type": "lesson",
+            "description": "The prompt 'Explain the theme of Lin's story' requires the lesson, Lin's actions, and the result.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice",
               "independent_demonstration",
               "assessment_evidence"
             ],
@@ -3191,8 +4257,10 @@
           {
             "source": "curriculum/grade3.py:Story clues",
             "evidence_type": "lesson",
-            "description": "character and inference questions",
+            "description": "Passage questions ask what problem Lin faces and which change helps her bridge hold weight.",
             "evidence_dimensions": [
+              "guided_practice",
+              "independent_demonstration",
               "assessment_evidence"
             ],
             "educator_review": "pending"
@@ -3213,7 +4281,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -3228,7 +4296,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -3243,7 +4311,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -3258,7 +4326,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -3273,7 +4341,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -3288,7 +4356,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -3297,13 +4365,26 @@
       "strand": "Reading Informational Text",
       "description": "Ask and answer questions to demonstrate understanding and refer explicitly to text.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/grade3.py:Constructed reading responses",
+            "evidence_type": "lesson",
+            "description": "The prompt 'Explain how plate movement may cause an earthquake' requires details from the informational passage.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -3321,8 +4402,11 @@
           {
             "source": "curriculum/grade3.py:Informational texts",
             "evidence_type": "lesson",
-            "description": "main-idea, detail, and vocabulary-in-context questions",
+            "description": "Questions ask for main ideas and supporting details in texts about tree rings, bees, evaporation, beavers, and river restoration.",
             "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice",
+              "independent_demonstration",
               "assessment_evidence"
             ],
             "educator_review": "pending"
@@ -3337,13 +4421,25 @@
       "strand": "Reading Informational Text",
       "description": "Describe relationships among events, ideas, concepts, or steps.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/grade3.py:Informational texts",
+            "evidence_type": "lesson",
+            "description": "Questions ask how a beaver dam creates a pond and how river changes slow erosion, connecting cause and effect.",
+            "evidence_dimensions": [
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -3352,13 +4448,26 @@
       "strand": "Reading Informational Text",
       "description": "Determine meanings of general academic and domain-specific words.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/grade3.py:Informational texts",
+            "evidence_type": "lesson",
+            "description": "Questions ask what camouflage, nocturnal, and other topic words mean in their passage context.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -3373,7 +4482,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -3388,7 +4497,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -3403,7 +4512,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -3412,13 +4521,26 @@
       "strand": "Reading Informational Text",
       "description": "Describe logical connections between sentences and paragraphs.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/grade3.py:Constructed reading responses",
+            "evidence_type": "lesson",
+            "description": "The beaver-habitat response requires linking slower water to ponds and ponds to animal food or shelter.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -3427,13 +4549,25 @@
       "strand": "Reading Informational Text",
       "description": "Compare and contrast important points and details in two texts.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/grade3.py:Informational texts",
+            "evidence_type": "lesson",
+            "description": "A paired-text question compares Beavers Change a Wetland with Restoring a River and asks how both change water flow.",
+            "evidence_dimensions": [
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -3448,7 +4582,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -3457,13 +4591,26 @@
       "strand": "Reading Foundational Skills",
       "description": "Identify and know meanings of common prefixes and derivational suffixes.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/grade3.py:Prefixes and suffixes",
+            "evidence_type": "lesson",
+            "description": "Questions identify base words and determine how re-, un-, -ful, -less, and inflectional endings change words.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -3472,13 +4619,26 @@
       "strand": "Reading Foundational Skills",
       "description": "Decode words with common Latin suffixes.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/grade3.py:Latin-derived suffixes",
+            "evidence_type": "lesson",
+            "description": "Questions identify -tion, -ment, and -able and ask what -able means in readable and washable.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -3487,13 +4647,54 @@
       "strand": "Reading Foundational Skills",
       "description": "Decode multisyllabic words.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/grade3.py:Multisyllabic decoding",
+            "evidence_type": "lesson",
+            "description": "Questions divide sunset, napkin, and picnic, classify syllables in robot and music, and identify vowel-based decoding steps.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
+      }
+    },
+    {
+      "id": "RF.3.3d",
+      "grade": "3",
+      "strand": "Reading Foundational Skills",
+      "description": "Read grade-appropriate irregularly spelled words.",
+      "coverage": {
+        "status": "unreviewed",
+        "direct_instruction": false,
+        "guided_practice": false,
+        "independent_demonstration": false,
+        "assessment_evidence": false,
+        "evidence": [
+          {
+            "source": "curriculum/grade3.py:High-frequency and irregular words",
+            "evidence_type": "lesson",
+            "description": "The lesson teaches that ough has different sounds in though, through, thought, and enough; scored sentence choices ask learners to recognize these words.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -3502,13 +4703,26 @@
       "strand": "Reading Foundational Skills",
       "description": "Read text with purpose and understanding.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/grade3.py:Meaning from stories",
+            "evidence_type": "lesson",
+            "description": "Learners read short passages and answer questions requiring passage details and simple inferences.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -3523,7 +4737,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -3538,7 +4752,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -3553,7 +4767,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -3562,13 +4776,42 @@
       "strand": "Writing",
       "description": "Write informative/explanatory texts with a topic and supporting facts.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/supplemental_grade23.json:Plan an Informational Piece",
+            "evidence_type": "lesson",
+            "description": "Instruction: models writing a plant report with an introduction, grouped accurate facts, details, and a conclusion.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice"
+            ],
+            "educator_review": "pending"
+          },
+          {
+            "source": "curriculum/supplemental_grade23.json:Plan an Informational Piece",
+            "evidence_type": "assessment",
+            "description": "Scored app items: eight scored choices identify topic sentences, relevant facts, organization, supporting details, conclusions, and checking a source; they do not assess the child's written report.",
+            "evidence_dimensions": [
+              "guided_practice"
+            ],
+            "educator_review": "pending"
+          },
+          {
+            "source": "curriculum/supplemental_grade23.json:Plan an Informational Piece",
+            "evidence_type": "observation",
+            "description": "Adult observation cue: read the child's paper for a clear topic, grouped accurate facts, details, and a conclusion. This is an unrecorded adult-practice opportunity; the app stores no observation result.",
+            "evidence_dimensions": [
+              "guided_practice"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -3583,7 +4826,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -3592,13 +4835,26 @@
       "strand": "Writing",
       "description": "Produce writing appropriate to task and purpose.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/grade3.py:Constructed reading responses",
+            "evidence_type": "lesson",
+            "description": "Learners type short text-based answers to explicit prompts; the river-retelling item requires two sentences. The rubric checks selected content, not general writing quality.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -3613,7 +4869,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -3628,7 +4884,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -3643,7 +4899,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -3658,7 +4914,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -3673,14 +4929,14 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
       "id": "SL.3.1a",
       "grade": "3",
       "strand": "Speaking and Listening",
-      "description": "Come prepared and explicitly follow agreed discussion rules.",
+      "description": "Prepare for discussions and draw on preparation and known information.",
       "coverage": {
         "status": "missing",
         "direct_instruction": false,
@@ -3688,14 +4944,14 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
       "id": "SL.3.1b",
       "grade": "3",
       "strand": "Speaking and Listening",
-      "description": "Build on others' talk and link comments to evidence.",
+      "description": "Follow agreed-upon rules for discussions.",
       "coverage": {
         "status": "missing",
         "direct_instruction": false,
@@ -3703,37 +4959,95 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
       "id": "SL.3.1c",
       "grade": "3",
       "strand": "Speaking and Listening",
-      "description": "Ask for clarification and explain own ideas.",
+      "description": "Ask questions to check understanding, stay on topic, and link comments to others' remarks.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/supplemental_grade23.json:Ask and Explain in Discussion",
+            "evidence_type": "lesson",
+            "description": "Instruction: models checking an unclear point and asking a partner a focused clarification question.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice"
+            ],
+            "educator_review": "pending"
+          },
+          {
+            "source": "curriculum/supplemental_grade23.json:Ask and Explain in Discussion",
+            "evidence_type": "assessment",
+            "description": "Scored app items: four scored choices ask how to clarify an idea, such as asking what 'cozy' means or where more light is needed; they do not capture spoken discussion.",
+            "evidence_dimensions": [
+              "guided_practice"
+            ],
+            "educator_review": "pending"
+          },
+          {
+            "source": "curriculum/supplemental_grade23.json:Ask and Explain in Discussion",
+            "evidence_type": "observation",
+            "description": "Adult observation cue: join or listen to discussion and notice whether the child asks for clarification. This is an unrecorded adult-practice opportunity; the app stores no observation result.",
+            "evidence_dimensions": [
+              "guided_practice"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
       "id": "SL.3.1d",
       "grade": "3",
       "strand": "Speaking and Listening",
-      "description": "Review key ideas and conclude discussions.",
+      "description": "Explain own ideas and understanding in light of discussion.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/supplemental_grade23.json:Ask and Explain in Discussion",
+            "evidence_type": "lesson",
+            "description": "Instruction: models explaining an idea in response to a partner's question.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice"
+            ],
+            "educator_review": "pending"
+          },
+          {
+            "source": "curriculum/supplemental_grade23.json:Ask and Explain in Discussion",
+            "evidence_type": "assessment",
+            "description": "Scored app items: four scored choices select explanations for ideas, such as why a low shelf helps or a basket keeps books near; they do not capture spoken discussion.",
+            "evidence_dimensions": [
+              "guided_practice"
+            ],
+            "educator_review": "pending"
+          },
+          {
+            "source": "curriculum/supplemental_grade23.json:Ask and Explain in Discussion",
+            "evidence_type": "observation",
+            "description": "Adult observation cue: join or listen to discussion and notice whether the child explains an idea. This is an unrecorded adult-practice opportunity; the app stores no observation result.",
+            "evidence_dimensions": [
+              "guided_practice"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -3748,7 +5062,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -3763,7 +5077,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -3778,7 +5092,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -3793,7 +5107,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -3808,7 +5122,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -3823,7 +5137,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -3838,7 +5152,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -3853,7 +5167,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -3868,7 +5182,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -3883,7 +5197,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -3898,7 +5212,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -3913,7 +5227,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -3928,7 +5242,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -3943,7 +5257,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -3958,7 +5272,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -3973,14 +5287,14 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
       "id": "L.3.2c",
       "grade": "3",
       "strand": "Language",
-      "description": "Use apostrophes for possessives.",
+      "description": "Use commas and quotation marks in dialogue.",
       "coverage": {
         "status": "missing",
         "direct_instruction": false,
@@ -3988,7 +5302,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -4003,7 +5317,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -4012,13 +5326,26 @@
       "strand": "Language",
       "description": "Use conventional spelling for regular and irregular words.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/grade3.py:Spell multisyllabic words",
+            "evidence_type": "lesson",
+            "description": "Typed spelling items check conventional spellings of compounds and inflected forms such as sunset, raincoat, bedtime, helped, and jumping.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -4033,7 +5360,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -4048,7 +5375,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -4063,7 +5390,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -4078,7 +5405,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -4087,13 +5414,54 @@
       "strand": "Language",
       "description": "Use sentence-level context.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/grade3.py:Informational texts",
+            "evidence_type": "lesson",
+            "description": "Questions ask for meanings of words such as camouflage and nocturnal using nearby passage information.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          },
+          {
+            "source": "curriculum/supplemental_grade23.json:Solve Words in Context",
+            "evidence_type": "lesson",
+            "description": "Instruction: models using surrounding sentence clues to determine unfamiliar word meanings.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice"
+            ],
+            "educator_review": "pending"
+          },
+          {
+            "source": "curriculum/supplemental_grade23.json:Solve Words in Context",
+            "evidence_type": "assessment",
+            "description": "Scored app items: eight scored choices ask for meanings of gather, fragile, steep, crowded, reluctant, arranged, shallow, and scent in context.",
+            "evidence_dimensions": [
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          },
+          {
+            "source": "curriculum/supplemental_grade23.json:Solve Words in Context",
+            "evidence_type": "observation",
+            "description": "Adult observation cue: ask the child to explain which sentence words support the chosen meaning. This is an unrecorded adult-practice opportunity; the app stores no observation result.",
+            "evidence_dimensions": [
+              "guided_practice"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -4102,13 +5470,26 @@
       "strand": "Language",
       "description": "Determine meanings of known root words and affixes.",
       "coverage": {
-        "status": "missing",
+        "status": "unreviewed",
         "direct_instruction": false,
         "guided_practice": false,
         "independent_demonstration": false,
         "assessment_evidence": false,
-        "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "evidence": [
+          {
+            "source": "curriculum/grade3.py:Prefixes and suffixes",
+            "evidence_type": "lesson",
+            "description": "Questions combine familiar base words with prefixes and suffixes to determine meanings such as replay, unkind, helpful, and careless.",
+            "evidence_dimensions": [
+              "direct_instruction",
+              "guided_practice",
+              "independent_demonstration",
+              "assessment_evidence"
+            ],
+            "educator_review": "pending"
+          }
+        ],
+        "gap": "Candidate evidence is listed, but educator review is pending; no coverage dimensions are yet claimed."
       }
     },
     {
@@ -4123,7 +5504,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -4138,7 +5519,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -4153,7 +5534,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -4168,7 +5549,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -4183,7 +5564,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     },
     {
@@ -4198,7 +5579,7 @@
         "independent_demonstration": false,
         "assessment_evidence": false,
         "evidence": [],
-        "gap": "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        "gap": "No candidate evidence is currently mapped; this does not establish that no relevant activity exists."
       }
     }
   ]

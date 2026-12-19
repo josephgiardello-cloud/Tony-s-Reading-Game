@@ -7,10 +7,14 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from curriculum import WORLDS
+from curriculum import grade1, grade2, grade3, kindergarten
 
 
 ARTIFACT = ROOT / "standards" / "ccss_ela_k3.json"
+SUPPLEMENTAL_FILES = {
+    "supplemental_k1.json": {"K", "1"},
+    "supplemental_grade23.json": {"2", "3"},
+}
 ALLOWED_GRADES = {"K", "1", "2", "3"}
 ALLOWED_STRANDS = {
     "Reading Literature",
@@ -27,6 +31,34 @@ DIMENSIONS = (
     "independent_demonstration",
     "assessment_evidence",
 )
+LEGACY_MODULES_BY_GRADE = {
+    "K": ("kindergarten", kindergarten),
+    "1": ("grade1", grade1),
+    "2": ("grade2", grade2),
+    "3": ("grade3", grade3),
+}
+
+
+def _supplemental_lessons():
+    lessons = []
+    for filename in SUPPLEMENTAL_FILES:
+        path = ROOT / "curriculum" / filename
+        data = json.loads(path.read_text(encoding="utf-8"))
+        for lesson in data["lessons"]:
+            lessons.append((filename, lesson))
+    return lessons
+
+
+def _validate_supplemental_skills(standard_grades, supplemental_lessons):
+    for filename, lesson in supplemental_lessons:
+        grade = lesson["grade"]
+        skill = lesson["skill"]
+        if (grade not in SUPPLEMENTAL_FILES[filename]
+                or standard_grades.get(skill) != grade):
+            raise ValueError(
+                f"Invalid supplemental skill reference: "
+                f"{filename}:{lesson['title']} ({skill}, grade {grade})"
+            )
 
 
 def validate(data=None):
@@ -39,12 +71,17 @@ def validate(data=None):
     if not isinstance(data.get("standards"), list) or not data["standards"]:
         raise ValueError("standards must be a non-empty list")
 
-    worlds = {world.grade: world for world in WORLDS}
-    lessons_by_grade = {
-        grade: {lesson.title: lesson for lesson in world.lessons}
-        for grade, world in worlds.items()
+    legacy_lessons_by_grade = {
+        grade: {lesson[0] for lesson in module.LESSONS}
+        for grade, (_, module) in LEGACY_MODULES_BY_GRADE.items()
+    }
+    supplemental_lessons = _supplemental_lessons()
+    supplemental_sources = {
+        (filename, lesson["title"], lesson["grade"])
+        for filename, lesson in supplemental_lessons
     }
     ids = set()
+    standard_grades = {}
     grade_counts = {grade: 0 for grade in ALLOWED_GRADES}
 
     for item in data["standards"]:
@@ -62,6 +99,7 @@ def validate(data=None):
         if standard_id in ids:
             raise ValueError(f"Duplicate standard ID: {standard_id}")
         ids.add(standard_id)
+        standard_grades[standard_id] = grade
         if grade not in ALLOWED_GRADES:
             raise ValueError(f"Invalid grade for {standard_id}: {grade}")
         if standard_id.split(".")[1] != grade:
@@ -93,6 +131,12 @@ def validate(data=None):
                     "source", "evidence_type", "description",
                     "evidence_dimensions", "educator_review"}:
                 raise ValueError(f"Invalid evidence entry: {standard_id}")
+            for field in ("source", "description"):
+                if (not isinstance(evidence[field], str)
+                        or not evidence[field].strip()):
+                    raise ValueError(
+                        f"Evidence {field} must be a non-empty string: {standard_id}"
+                    )
             if evidence["evidence_type"] not in ("lesson", "observation", "assessment"):
                 raise ValueError(f"Invalid evidence type: {standard_id}")
             if evidence["educator_review"] not in ("pending", "approved", "rejected"):
@@ -137,18 +181,41 @@ def validate(data=None):
 
         for evidence in coverage["evidence"]:
             reference = evidence["source"]
-            match = re.fullmatch(r"curriculum/(kindergarten|grade1|grade2|grade3)\.py:(.+)", reference)
-            if not match:
-                raise ValueError(f"Invalid evidence reference: {reference}")
-            lesson_title = match.group(2)
-            if lesson_title not in lessons_by_grade[grade]:
-                raise ValueError(f"Unknown lesson evidence: {reference}")
+            legacy_match = re.fullmatch(
+                r"curriculum/(kindergarten|grade1|grade2|grade3)\.py:(.+)",
+                reference,
+            )
+            if legacy_match:
+                module_name, lesson_title = legacy_match.groups()
+                expected_module = LEGACY_MODULES_BY_GRADE[grade][0]
+                if (module_name != expected_module
+                        or lesson_title not in legacy_lessons_by_grade[grade]):
+                    raise ValueError(f"Unknown lesson evidence: {reference}")
+                continue
+
+            supplemental_match = re.fullmatch(
+                r"curriculum/(supplemental_k1|supplemental_grade23)\.json:(.+)",
+                reference,
+            )
+            if supplemental_match:
+                filename = f"{supplemental_match.group(1)}.json"
+                lesson_title = supplemental_match.group(2)
+                if (filename, lesson_title, grade) not in supplemental_sources:
+                    raise ValueError(f"Unknown lesson evidence: {reference}")
+                continue
+
+            raise ValueError(f"Invalid evidence reference: {reference}")
 
         grade_counts[grade] += 1
 
-    expected = {"K": 64, "1": 72, "2": 63, "3": 69}
+    _validate_supplemental_skills(standard_grades, supplemental_lessons)
+
+    expected = {"K": 64, "1": 72, "2": 63, "3": 70}
     if grade_counts != expected:
         raise ValueError(f"Unexpected standards counts: {grade_counts}")
+
+    if len(ids) != 269:
+        raise ValueError(f"Unexpected total standards count: {len(ids)}")
 
     return len(ids), grade_counts
 

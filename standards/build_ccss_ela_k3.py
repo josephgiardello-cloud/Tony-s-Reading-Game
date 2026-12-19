@@ -1,13 +1,6 @@
 """Generate the machine-validated K-3 Common Core ELA standards artifact."""
 import json
 from pathlib import Path
-import sys
-
-ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
-
-from curriculum import WORLDS
-
 
 def entry(standard_id, description):
     return {"id": standard_id, "description": description}
@@ -96,7 +89,7 @@ add_strand(rows, "K", "Language", [
     entry("L.K.4a", "Identify multiple meanings of frequently occurring words."),
     entry("L.K.4b", "Use frequently occurring inflections and affixes as clues to word meaning."),
     entry("L.K.5a", "Sort common objects into categories."),
-    entry("L.K.5b", "Define common words by category and one or more key attributes."),
+    entry("L.K.5b", "Relate frequently occurring verbs and adjectives to their opposites."),
     entry("L.K.5c", "Identify real-life connections between words and uses."),
     entry("L.K.5d", "Distinguish shades of meaning among verbs and adjectives."),
     entry("L.K.6", "Use newly acquired words and phrases in conversation and responses."),
@@ -228,7 +221,6 @@ for grade in ("2", "3"):
             ("W.2.1", "Write opinion pieces that introduce a topic and connect opinion and reasons."),
             ("W.2.2", "Write informative/explanatory texts to introduce a topic and use facts and definitions."),
             ("W.2.3", "Write narratives with an ordered event sequence and details."),
-            ("W.2.4", "Produce writing in which development and organization are appropriate to task and purpose."),
             ("W.2.5", "Focus on a topic and strengthen writing with support."),
             ("W.2.6", "Use digital tools to produce and publish writing."),
             ("W.2.7", "Participate in shared research and writing projects."),
@@ -237,7 +229,7 @@ for grade in ("2", "3"):
         sl_entries = [
             ("SL.2.1a", "Follow agreed-upon rules for discussions."),
             ("SL.2.1b", "Build on others' talk and link comments to remarks."),
-            ("SL.2.1c", "Ask for clarification and follow agreed discussion rules."),
+            ("SL.2.1c", "Seek clarification and further explanation in discussions."),
             ("SL.2.2", "Recount or describe key ideas from text or media."),
             ("SL.2.3", "Ask and answer questions about reasons for ideas or explanations."),
             ("SL.2.4", "Tell a story or recount experiences with facts and details."),
@@ -254,13 +246,14 @@ for grade in ("2", "3"):
             ("L.2.2a", "Capitalize holidays, product names, and geographic names."),
             ("L.2.2b", "Use commas in greetings and closings."),
             ("L.2.2c", "Use apostrophes for contractions and possessives."),
-            ("L.2.2d", "Generalize spelling patterns and consult references."),
-            ("L.2.2e", "Spell irregularly spelled words."),
+            ("L.2.2d", "Generalize learned spelling patterns when spelling words."),
+            ("L.2.2e", "Consult reference materials, including dictionaries and glossaries."),
             ("L.2.3a", "Compare formal and informal uses of English."),
             ("L.2.4a", "Use sentence-level context as a clue."),
-            ("L.2.4b", "Determine meanings of compound words."),
-            ("L.2.4c", "Use individual words and parts of words to determine meaning."),
-            ("L.2.4d", "Use glossaries and beginning dictionaries."),
+            ("L.2.4b", "Determine the meaning of a word formed with a known prefix and known word."),
+            ("L.2.4c", "Use a known root as a clue to an unknown word with the same root."),
+            ("L.2.4d", "Use meanings of individual words to predict compound-word meaning."),
+            ("L.2.4e", "Use glossaries and beginning dictionaries to determine or clarify meaning."),
             ("L.2.5a", "Identify real-life connections between words and uses."),
             ("L.2.5b", "Distinguish shades of meaning among closely related verbs."),
             ("L.2.6", "Use grade-appropriate words and phrases."),
@@ -293,6 +286,7 @@ for grade in ("2", "3"):
             ("RF.3.3a", "Identify and know meanings of common prefixes and derivational suffixes."),
             ("RF.3.3b", "Decode words with common Latin suffixes."),
             ("RF.3.3c", "Decode multisyllabic words."),
+            ("RF.3.3d", "Read grade-appropriate irregularly spelled words."),
             ("RF.3.4a", "Read text with purpose and understanding."),
             ("RF.3.4b", "Read orally with accuracy, appropriate rate, and expression on successive readings."),
             ("RF.3.4c", "Use context to confirm or self-correct and reread as necessary."),
@@ -309,10 +303,10 @@ for grade in ("2", "3"):
             ("W.3.10", "Write routinely over varied time frames."),
         ]
         sl_entries = [
-            ("SL.3.1a", "Come prepared and explicitly follow agreed discussion rules."),
-            ("SL.3.1b", "Build on others' talk and link comments to evidence."),
-            ("SL.3.1c", "Ask for clarification and explain own ideas."),
-            ("SL.3.1d", "Review key ideas and conclude discussions."),
+            ("SL.3.1a", "Prepare for discussions and draw on preparation and known information."),
+            ("SL.3.1b", "Follow agreed-upon rules for discussions."),
+            ("SL.3.1c", "Ask questions to check understanding, stay on topic, and link comments to others' remarks."),
+            ("SL.3.1d", "Explain own ideas and understanding in light of discussion."),
             ("SL.3.2", "Determine main ideas and supporting details from text or media."),
             ("SL.3.3", "Ask and answer questions about information from a speaker."),
             ("SL.3.4", "Report on topics or texts with appropriate facts and details."),
@@ -331,7 +325,7 @@ for grade in ("2", "3"):
             ("L.3.1i", "Produce simple, compound, and complex sentences."),
             ("L.3.2a", "Capitalize appropriate words."),
             ("L.3.2b", "Use commas in addresses."),
-            ("L.3.2c", "Use apostrophes for possessives."),
+            ("L.3.2c", "Use commas and quotation marks in dialogue."),
             ("L.3.2d", "Form and use possessives."),
             ("L.3.2e", "Use conventional spelling for regular and irregular words."),
             ("L.3.2f", "Use spelling patterns and dictionaries."),
@@ -362,81 +356,609 @@ for grade in ("2", "3"):
                [(entry(*item)) for item in l_entries])
 
 
-# Map lesson evidence directly from the curriculum modules.
-lesson_matches = {}
-for world in WORLDS:
-    for lesson_index, lesson in enumerate(world.lessons):
-        lesson_matches.setdefault(world.grade, [])
-        lesson_matches[world.grade].append({
-            "title": lesson.title,
-            "skill": lesson.skill,
-            "lesson_index": lesson_index,
-        })
+def evidence(lesson_title, description, *dimensions, source=None,
+             evidence_type="lesson"):
+    return {
+        "lesson_title": lesson_title,
+        "description": description,
+        "dimensions": list(dimensions),
+        "source": source,
+        "evidence_type": evidence_type,
+    }
 
-manual_partial = {
-    "RL.K.1", "RL.K.2", "RL.K.3", "RL.K.6", "RI.K.5", "RI.K.6",
-    "RF.K.1a", "RF.K.1b", "RF.K.1c", "RF.K.1d", "RF.K.2a",
-    "RF.K.2b", "RF.K.2c", "RF.K.2d", "RF.K.2e", "RF.K.3a",
-    "RF.K.3b", "RF.K.3c", "RF.K.3d", "RF.K.4",
-    "RL.1.1", "RL.1.2", "RI.1.1", "RI.1.2",
-    "RF.1.1a", "RF.1.2a", "RF.1.2b", "RF.1.2c", "RF.1.2d",
-    "RF.1.3a", "RF.1.3b", "RF.1.3c", "RF.1.3d", "RF.1.3e",
-    "RF.1.3f", "RF.1.3g", "RF.1.4a", "RF.1.4b",
-}
 
-# Explicit allowlist for evidence. A lesson ID alone is not sufficient.
-# Each entry names only the dimensions directly supported by its description.
-# Candidate evidence remains unclaimed until an educator approves it.
+INSTRUCTIONAL_CHECK = (
+    "direct_instruction",
+    "guided_practice",
+    "independent_demonstration",
+    "assessment_evidence",
+)
+QUESTION_CHECK = (
+    "guided_practice",
+    "independent_demonstration",
+    "assessment_evidence",
+)
+
+# Only named lessons in the original grade modules are listed here. Descriptions
+# cite the actual prompts or tasks; lesson skill tags are not used as evidence.
+# These are candidate mappings only and remain pending educator review.
 EXPLICIT_LESSON_EVIDENCE = {
-    "RF.K.1d": ("Kindergarten", "Letter names",
-                "direct instruction and choice-based independent letter-name assessment",
-                ("direct_instruction", "independent_demonstration", "assessment_evidence")),
-    "RL.K.1": ("Kindergarten", "Read short passages",
-                "guided and independent key-detail questions",
-                ("guided_practice", "independent_demonstration", "assessment_evidence")),
-    "RL.K.2": ("Kindergarten", "Read short passages",
-                "guided sequencing and retelling prompts",
-                ("guided_practice",)),
-    "RL.K.3": ("Kindergarten", "Read short passages",
-                "character, setting, and event questions",
-                ("assessment_evidence",)),
-    "RI.K.1": ("Kindergarten", "Read short passages",
-                "guided and independent informational detail questions",
-                ("guided_practice", "independent_demonstration", "assessment_evidence")),
-    "RI.K.2": ("Kindergarten", "Read short passages",
-                "main-topic and supporting-detail questions",
-                ("assessment_evidence",)),
-    "RL.1.1": ("1", "Story details and retelling",
-                "guided and independent story-detail questions",
-                ("guided_practice", "independent_demonstration", "assessment_evidence")),
-    "RL.1.2": ("1", "Story details and retelling",
-                "direct retelling instruction and independent sequence questions",
-                ("direct_instruction", "independent_demonstration", "assessment_evidence")),
-    "RI.1.1": ("1", "Informational details",
-                "guided and independent informational detail questions",
-                ("guided_practice", "independent_demonstration", "assessment_evidence")),
-    "RI.1.2": ("1", "Informational details",
-                "main-topic and supporting-detail questions",
-                ("assessment_evidence",)),
-    "RL.2.1": ("2", "Read for meaning",
-                "guided and independent passage-detail questions",
-                ("guided_practice", "independent_demonstration", "assessment_evidence")),
-    "RL.2.2": ("2", "Informational texts",
-                "main-topic and detail questions",
-                ("assessment_evidence",)),
-    "RI.2.2": ("2", "Informational texts",
-                "main-topic, detail, and vocabulary-in-context questions",
-                ("assessment_evidence",)),
-    "RL.3.2": ("3", "Retell a story",
-                "direct retelling instruction and independent sequence questions",
-                ("direct_instruction", "independent_demonstration", "assessment_evidence")),
-    "RL.3.3": ("3", "Story clues",
-                "character and inference questions",
-                ("assessment_evidence",)),
-    "RI.3.2": ("3", "Informational texts",
-                "main-idea, detail, and vocabulary-in-context questions",
-                ("assessment_evidence",)),
+    "RL.K.1": [
+        evidence("Read short passages",
+                 "Choice questions ask who is in Mia's story, what the cat did, and what the dog did.",
+                 *QUESTION_CHECK),
+    ],
+    "RL.K.2": [
+        evidence("Read short passages",
+                 "Questions ask what happened first and next in Mia's ball story and what happened after rain in The Rainy Picnic.",
+                 *INSTRUCTIONAL_CHECK),
+    ],
+    "RL.K.3": [
+        evidence("Read short passages",
+                 "Questions ask who is in Mia's story, where it happens, and what happens first.",
+                 *QUESTION_CHECK),
+    ],
+    "RI.K.1": [
+        evidence("Read short passages",
+                 "Informational-passage questions ask what a seed needs, what a rabbit's shelter is, and where a root grows.",
+                 *QUESTION_CHECK),
+    ],
+    "RI.K.2": [
+        evidence("Read short passages",
+                 "Questions ask what the butterfly-growth passage is mostly about and what a seed needs to grow.",
+                 *QUESTION_CHECK),
+    ],
+    "RI.K.3": [
+        evidence("Read short passages",
+                 "Informational questions ask what comes after a caterpillar and what grows from a seed, making sequence relationships observable.",
+                 *QUESTION_CHECK),
+    ],
+    "RF.K.1a": [
+        evidence("Print concepts",
+                 "Questions ask where to start an English line and where to look after reaching its end.",
+                 *INSTRUCTIONAL_CHECK),
+    ],
+    "RF.K.1c": [
+        evidence("Print concepts",
+                 "The teaching text says spaces mark word boundaries; questions ask learners to count words in printed sentences.",
+                 *INSTRUCTIONAL_CHECK),
+    ],
+    "RF.K.1d": [
+        evidence("Letter names",
+                 "Choice questions name uppercase letters and ask for their lowercase matches, including A/a through Z/z.",
+                 *INSTRUCTIONAL_CHECK),
+    ],
+    "RF.K.2a": [
+        evidence("Rhyming pairs",
+                 "Choice and say-or-type prompts ask learners to identify or produce rhymes for pig, top, hen, map, and other words.",
+                 *INSTRUCTIONAL_CHECK),
+    ],
+    "RF.K.2b": [
+        evidence("Clap word beats",
+                 "Questions ask learners to count syllable beats in words including banana, picnic, and butterfly.",
+                 *INSTRUCTIONAL_CHECK),
+    ],
+    "RF.K.2c": [
+        evidence("Start and ending",
+                 "Questions ask learners to blend and split onsets and rimes, such as /m/ + /ap/ and map into m + ap.",
+                 *INSTRUCTIONAL_CHECK),
+    ],
+    "RF.K.2d": [
+        evidence("First and last sounds",
+                 "Questions ask learners to identify initial and final phonemes in CVC words such as sun, map, and pet.",
+                 *INSTRUCTIONAL_CHECK),
+        evidence("Hear the middle vowel",
+                 "Questions ask learners to identify and compare the medial short vowel in CVC words.",
+                 *INSTRUCTIONAL_CHECK),
+        evidence("Sound boxes",
+                 "Interactive sound-box items require a phoneme-by-phoneme sequence for CVC words such as cat, pet, and rug.",
+                 *INSTRUCTIONAL_CHECK),
+    ],
+    "RF.K.2e": [
+        evidence("Change the sounds",
+                 "Teaching text describes sound changes; printed-choice questions ask learners to select outcomes such as map to tap and pet to pen, but do not capture oral production.",
+                 "direct_instruction", "guided_practice"),
+    ],
+    "RF.K.3a": [
+        evidence("Letter sounds",
+                 "Questions ask learners to match initial and final sounds in printed words such as map, sun, and top to letters; an adult can model the sounds.",
+                 *INSTRUCTIONAL_CHECK),
+    ],
+    "RF.K.3b": [
+        evidence("Hear the middle vowel",
+                 "Questions identify words with short a, e, i, o, and u and compare medial vowel sounds.",
+                 *INSTRUCTIONAL_CHECK),
+    ],
+    "RF.K.3c": [
+        evidence("Kindergarten high-frequency words",
+                 "Choice questions ask learners to recognize specific high-frequency words in isolation and in short sentences.",
+                 *INSTRUCTIONAL_CHECK),
+    ],
+    "RF.K.4": [
+        evidence("Read short passages",
+                 "Learners are asked to read short connected passages and answer who, what, where, and sequence questions; the lesson explicitly says it does not check spoken-word accuracy.",
+                 "direct_instruction", "independent_demonstration", "assessment_evidence"),
+    ],
+    "L.K.2b": [
+        evidence("Print concepts",
+                 "A question asks which end mark closes a question, with ? as the answer.",
+                 *QUESTION_CHECK),
+    ],
+    "L.K.2c": [
+        evidence("Type short words",
+                 "Typed prompts give CVC phonemes and ask learners to enter a letter for each sound, as in /m/ /a/ /p/.",
+                 *INSTRUCTIONAL_CHECK),
+    ],
+    "L.K.2d": [
+        evidence("Type short words",
+                 "Typed spelling prompts require encoding simple CVC words from their phoneme sequences.",
+                 *INSTRUCTIONAL_CHECK),
+    ],
+    "RL.1.1": [
+        evidence("Story details and retelling",
+                 "Questions ask what Jo found, who she showed it to, and where she found the mitten.",
+                 *QUESTION_CHECK),
+    ],
+    "RL.1.2": [
+        evidence("Story details and retelling",
+                 "Questions ask what happened first, which choice retells the story, and what lesson Ava's story supports.",
+                 *INSTRUCTIONAL_CHECK),
+    ],
+    "RL.1.3": [
+        evidence("Story details and retelling",
+                 "Questions identify Jo and her brother, the snow-covered path and gate, and events involving the lost mitten.",
+                 *QUESTION_CHECK),
+    ],
+    "RI.1.1": [
+        evidence("Informational details",
+                 "Questions ask for explicit passage details, including what earthworm tunnels bring to roots and what an owl eats.",
+                 *QUESTION_CHECK),
+    ],
+    "RI.1.2": [
+        evidence("Informational details",
+                 "Questions ask what passages about earthworms, owls, and squirrels are mostly about.",
+                 *INSTRUCTIONAL_CHECK),
+    ],
+    "RI.1.3": [
+        evidence("Informational details",
+                 "Questions connect details and events, such as how owl eyes help it hunt and what happens to a seed's root.",
+                 *QUESTION_CHECK),
+    ],
+    "RI.1.4": [
+        evidence("Informational details",
+                 "A question asks what the unfamiliar word migrate means in a passage about birds moving with the seasons.",
+                 *QUESTION_CHECK),
+    ],
+    "RI.1.9": [
+        evidence("Informational details",
+                 "A paired-text question asks how owls and squirrels differ, using the Owls at Night and Squirrels in the Day passages.",
+                 *QUESTION_CHECK),
+    ],
+    "RF.1.1a": [
+        evidence("Print concepts and sentences",
+                 "The lesson teaches sentence features and asks learners to identify a capitalized sentence and its end punctuation.",
+                 *INSTRUCTIONAL_CHECK),
+    ],
+    "RF.1.2b": [
+        evidence("Consonant blends",
+                 "Teaching text illustrates blending /s/ /t/ /o/ /p/; written choices and typed spelling items do not capture oral production of one-syllable words.",
+                 "direct_instruction", "guided_practice"),
+    ],
+    "RF.1.2d": [
+        evidence("Segment spoken sounds",
+                 "Interactive sound-box questions require segmenting one-syllable words such as cat, fish, stop, and plant into phonemes.",
+                 *INSTRUCTIONAL_CHECK),
+    ],
+    "RF.1.3a": [
+        evidence("Read digraph words",
+                 "Questions identify ch and sh at word beginnings and endings; spelling items require ch or sh for one sound.",
+                 *INSTRUCTIONAL_CHECK),
+    ],
+    "RF.1.3b": [
+        evidence("Type short vowels",
+                 "Typed prompts give short-vowel phonemes and require spelling and reading back one-syllable CVC words such as pin, hot, and cup.",
+                 *INSTRUCTIONAL_CHECK),
+        evidence("Read beginning blends",
+                 "Passage questions identify one-syllable words beginning with blends such as fr, gr, fl, and cr.",
+                 *QUESTION_CHECK),
+    ],
+    "RF.1.3c": [
+        evidence("Silent e",
+                 "Questions identify and spell one-syllable final-e words such as cake, pine, hope, and game.",
+                 *INSTRUCTIONAL_CHECK),
+        evidence("Common vowel teams",
+                 "Questions sort or spell words with ai, ay, ee, ea, and oa vowel teams.",
+                 *INSTRUCTIONAL_CHECK),
+    ],
+    "RF.1.3e": [
+        evidence("Two-syllable words",
+                 "Questions ask learners to identify two-syllable words and select printed splits of sunset and other longer words.",
+                 *INSTRUCTIONAL_CHECK),
+    ],
+    "RF.1.3f": [
+        evidence("Inflectional endings",
+                 "Questions distinguish -s, -ed, and -ing forms by number or action time and ask learners to spell -ed and -ing forms.",
+                 *INSTRUCTIONAL_CHECK),
+    ],
+    "RF.1.3g": [
+        evidence("Sight words",
+                 "The lesson distinguishes common from automatically irregular words, names said and was as surprising spellings, and asks learners to recognize them.",
+                 *INSTRUCTIONAL_CHECK),
+    ],
+    "RF.1.4a": [
+        evidence("Story details and retelling",
+                 "The lesson asks learners to read short stories for key events, retell them in order, and answer text questions.",
+                 *INSTRUCTIONAL_CHECK),
+    ],
+    "L.1.2b": [
+        evidence("Print concepts and sentences",
+                 "Questions distinguish the ? for a question from the . that ends a statement.",
+                 *QUESTION_CHECK),
+    ],
+    "L.1.2d": [
+        evidence("Common vowel teams",
+                 "Typed items require conventional spelling of taught common patterns, including day, team, boat, week, and soap.",
+                 *INSTRUCTIONAL_CHECK),
+    ],
+    "L.1.2e": [
+        evidence("Type the sounds",
+                 "Typed responses spell words from provided phoneme sequences, including stop, flag, clap, and swim.",
+                 *INSTRUCTIONAL_CHECK),
+    ],
+    "RL.2.1": [
+        evidence("Read a small story",
+                 "Questions ask who, what, where, why, and how details in the story A Brave Little Kite, including why Lena avoided pulling the kite.",
+                 *QUESTION_CHECK),
+    ],
+    "RL.2.2": [
+        evidence("Read a small story",
+                 "The literary text A Brave Little Kite includes the question 'What lesson does the ending support?' with the answer 'Teamwork helps.'",
+                 *INSTRUCTIONAL_CHECK),
+    ],
+    "RL.2.3": [
+        evidence("Read a small story",
+                 "Questions ask what challenge Lena faced and how she responded by asking Leo for help.",
+                 *QUESTION_CHECK),
+    ],
+    "RL.2.4": [
+        evidence("Read a small story",
+                 "Questions on the poem Rain, Rain ask which words show the rain becomes calm and what makes a tapping sound.",
+                 *QUESTION_CHECK),
+    ],
+    "RI.2.1": [
+        evidence("Informational texts",
+                 "Questions ask for details in informational passages, including what the sun warms and why monarchs migrate.",
+                 *QUESTION_CHECK),
+    ],
+    "RI.2.2": [
+        evidence("Informational texts",
+                 "Questions ask for the main topic of multiparagraph texts, including Water on the Move and Plants in a Dry Place.",
+                 *INSTRUCTIONAL_CHECK),
+    ],
+    "RI.2.3": [
+        evidence("Informational texts",
+                 "Questions connect events and ideas, including how cooling water vapor forms clouds and why cactus roots are wide.",
+                 *QUESTION_CHECK),
+    ],
+    "RI.2.4": [
+        evidence("Informational texts",
+                 "Questions ask learners to determine meanings of cycle, habitat, and migrate from informational passage context.",
+                 *INSTRUCTIONAL_CHECK),
+    ],
+    "RI.2.5": [
+        evidence("Informational texts",
+                 "Questions about A City Map ask what explains map symbols and what helps readers find directions.",
+                 *QUESTION_CHECK),
+    ],
+    "RI.2.9": [
+        evidence("Informational texts",
+                 "A paired-text question asks how Water on the Move and Plants in a Dry Place are related.",
+                 *QUESTION_CHECK),
+    ],
+    "RF.2.3a": [
+        evidence("Silent-e review",
+                 "Questions identify and spell regularly patterned one-syllable final-e words such as cape, kite, hope, and home.",
+                 *INSTRUCTIONAL_CHECK),
+    ],
+    "RF.2.3b": [
+        evidence("Long a teams",
+                 "Questions identify and sort ai and ay words for long a.",
+                 *INSTRUCTIONAL_CHECK),
+        evidence("Long e and o teams",
+                 "Questions identify ee, ea, oa, and ow spellings and distinguish the sounds they represent.",
+                 *INSTRUCTIONAL_CHECK),
+        evidence("Complex vowel teams",
+                 "Questions sort oi, oy, and ou and use these teams in spelling and word recognition.",
+                 *INSTRUCTIONAL_CHECK),
+    ],
+    "RF.2.3c": [
+        evidence("Two-syllable decoding",
+                 "Learners divide and blend words such as robot and music and identify open and closed syllable parts.",
+                 *INSTRUCTIONAL_CHECK),
+    ],
+    "RF.2.3d": [
+        evidence("Prefixes and suffixes",
+                 "Questions ask what re-, pre-, un-, -ful, and -less mean in familiar base words.",
+                 *INSTRUCTIONAL_CHECK),
+    ],
+    "RF.2.4a": [
+        evidence("Read for meaning",
+                 "The lesson asks learners to read short connected passages and answer checked detail and why questions.",
+                 "direct_instruction", "independent_demonstration", "assessment_evidence"),
+    ],
+    "L.2.4a": [
+        evidence("Informational texts",
+                 "Questions ask what cycle, habitat, and migrate mean using clues in nearby informational sentences.",
+                 *INSTRUCTIONAL_CHECK),
+    ],
+    "L.2.4b": [
+        evidence("Prefixes and suffixes",
+                 "Questions use the parts re-, pre-, un-, -ful, and -less to determine meanings of whole words.",
+                 *INSTRUCTIONAL_CHECK),
+    ],
+    "RL.3.1": [
+        evidence("Constructed reading responses",
+                 "The prompt 'Summarize Lin's problem and solution' requires a text-based response about the bridge problem, change, and result.",
+                 *INSTRUCTIONAL_CHECK),
+    ],
+    "RL.3.2": [
+        evidence("Retell a story",
+                 "Questions ask learners to retell story events and identify the lesson in stories about practice and revision.",
+                 *INSTRUCTIONAL_CHECK),
+        evidence("Constructed reading responses",
+                 "The prompt 'Explain the theme of Lin's story' requires the lesson, Lin's actions, and the result.",
+                 *INSTRUCTIONAL_CHECK),
+    ],
+    "RL.3.3": [
+        evidence("Story clues",
+                 "Passage questions ask what problem Lin faces and which change helps her bridge hold weight.",
+                 *QUESTION_CHECK),
+    ],
+    "RI.3.1": [
+        evidence("Constructed reading responses",
+                 "The prompt 'Explain how plate movement may cause an earthquake' requires details from the informational passage.",
+                 *INSTRUCTIONAL_CHECK),
+    ],
+    "RI.3.2": [
+        evidence("Informational texts",
+                 "Questions ask for main ideas and supporting details in texts about tree rings, bees, evaporation, beavers, and river restoration.",
+                 *INSTRUCTIONAL_CHECK),
+    ],
+    "RI.3.3": [
+        evidence("Informational texts",
+                 "Questions ask how a beaver dam creates a pond and how river changes slow erosion, connecting cause and effect.",
+                 *QUESTION_CHECK),
+    ],
+    "RI.3.4": [
+        evidence("Informational texts",
+                 "Questions ask what camouflage, nocturnal, and other topic words mean in their passage context.",
+                 *INSTRUCTIONAL_CHECK),
+    ],
+    "RI.3.8": [
+        evidence("Constructed reading responses",
+                 "The beaver-habitat response requires linking slower water to ponds and ponds to animal food or shelter.",
+                 *INSTRUCTIONAL_CHECK),
+    ],
+    "RI.3.9": [
+        evidence("Informational texts",
+                 "A paired-text question compares Beavers Change a Wetland with Restoring a River and asks how both change water flow.",
+                 *QUESTION_CHECK),
+    ],
+    "RF.3.3a": [
+        evidence("Prefixes and suffixes",
+                 "Questions identify base words and determine how re-, un-, -ful, -less, and inflectional endings change words.",
+                 *INSTRUCTIONAL_CHECK),
+    ],
+    "RF.3.3b": [
+        evidence("Latin-derived suffixes",
+                 "Questions identify -tion, -ment, and -able and ask what -able means in readable and washable.",
+                 *INSTRUCTIONAL_CHECK),
+    ],
+    "RF.3.3c": [
+        evidence("Multisyllabic decoding",
+                 "Questions divide sunset, napkin, and picnic, classify syllables in robot and music, and identify vowel-based decoding steps.",
+                 *INSTRUCTIONAL_CHECK),
+    ],
+    "RF.3.3d": [
+        evidence("High-frequency and irregular words",
+                 "The lesson teaches that ough has different sounds in though, through, thought, and enough; scored sentence choices ask learners to recognize these words.",
+                 *INSTRUCTIONAL_CHECK),
+    ],
+    "RF.3.4a": [
+        evidence("Meaning from stories",
+                 "Learners read short passages and answer questions requiring passage details and simple inferences.",
+                 *INSTRUCTIONAL_CHECK),
+    ],
+    "W.3.4": [
+        evidence("Constructed reading responses",
+                 "Learners type short text-based answers to explicit prompts; the river-retelling item requires two sentences. The rubric checks selected content, not general writing quality.",
+                 *INSTRUCTIONAL_CHECK),
+    ],
+    "L.3.2e": [
+        evidence("Spell multisyllabic words",
+                 "Typed spelling items check conventional spellings of compounds and inflected forms such as sunset, raincoat, bedtime, helped, and jumping.",
+                 *INSTRUCTIONAL_CHECK),
+    ],
+    "L.3.4a": [
+        evidence("Informational texts",
+                 "Questions ask for meanings of words such as camouflage and nocturnal using nearby passage information.",
+                 *INSTRUCTIONAL_CHECK),
+    ],
+    "L.3.4b": [
+        evidence("Prefixes and suffixes",
+                 "Questions combine familiar base words with prefixes and suffixes to determine meanings such as replay, unkind, helpful, and careless.",
+                 *INSTRUCTIONAL_CHECK),
+    ],
 }
+
+
+def supplemental_evidence(filename, title, instruction, scored_items,
+                           adult_observation, independent=False,
+                           scored_for_standard=True):
+    source = f"curriculum/{filename}:{title}"
+    scored_dimensions = (
+        ["assessment_evidence"] if scored_for_standard else ["guided_practice"]
+    )
+    if independent and scored_for_standard:
+        scored_dimensions.insert(0, "independent_demonstration")
+    return [
+        evidence(
+            title,
+            f"Instruction: {instruction}",
+            "direct_instruction",
+            "guided_practice",
+            source=source,
+        ),
+        evidence(
+            title,
+            f"Scored app items: {scored_items}",
+            *scored_dimensions,
+            source=source,
+            evidence_type="assessment",
+        ),
+        evidence(
+            title,
+            "Adult observation cue: "
+            f"{adult_observation} This is an unrecorded adult-practice "
+            "opportunity; the app stores no observation result.",
+            "guided_practice",
+            source=source,
+            evidence_type="observation",
+        ),
+    ]
+
+
+EXPLICIT_LESSON_EVIDENCE["RF.K.3a"].extend(supplemental_evidence(
+    "supplemental_k1.json",
+    "First Sounds and Letters",
+    "models m with the first sound in moon, then practices matching first sounds to letters.",
+    "eight scored letter-choice questions cover first sounds in sun, map, top, bed, fish, nose, log, and red; a ninth typed item asks for map.",
+    "listen as the child says a word and its first sound, then names the matching letter.",
+))
+EXPLICIT_LESSON_EVIDENCE["RI.K.1"].extend(supplemental_evidence(
+    "supplemental_k1.json",
+    "Find a Text Detail",
+    "models locating an answer in a read-aloud text, then practices another answer together.",
+    "eight scored choices ask about details in short printed statements, including what hatches, where a frog swims, and what a plant needs.",
+    "notice whether the child points to or tells a text detail and answers a follow-up.",
+))
+EXPLICIT_LESSON_EVIDENCE["W.K.2"] = supplemental_evidence(
+    "supplemental_k1.json",
+    "Tell About a Topic",
+    "models naming a topic and fact and plans drawing, writing, or dictating a fact on paper with an adult.",
+    "eight scored choices identify a topic, label, or relevant detail; they support planning but do not assess the child's actual drawing, dictation, or writing.",
+    "look at the child's paper for a topic and fact and invite another detail.",
+    scored_for_standard=False,
+)
+EXPLICIT_LESSON_EVIDENCE["SL.K.1b"] = supplemental_evidence(
+    "supplemental_k1.json",
+    "Keep a Conversation Going",
+    "models a reply and plans several real conversational turns with an adult or peer.",
+    "eight scored choices select a possible on-topic reply or follow-up question; they do not capture spoken conversation or multiple real exchanges.",
+    "listen to real talk across turns and notice replies to a partner's ideas.",
+    scored_for_standard=False,
+)
+EXPLICIT_LESSON_EVIDENCE["RF.1.3a"].extend(supplemental_evidence(
+    "supplemental_k1.json",
+    "Two Letters, One Starting Sound",
+    "models sh in ship and reads words with sh, ch, and th.",
+    "eight scored choices identify or complete sh, ch, and th words, and a ninth typed item spells ship.",
+    "listen as the child reads words with the letter pairs and identifies their sounds.",
+    independent=True,
+))
+EXPLICIT_LESSON_EVIDENCE["RI.1.1"].extend(supplemental_evidence(
+    "supplemental_k1.json",
+    "Ask About Text Details",
+    "models finding words that answer questions about text and answers one question together.",
+    "eight scored choices ask for explicit details in short text passages, such as what moves clouds, what a stool lacks, and what mittens cover.",
+    "ask the child to point out or explain supporting words and ask a question of their own.",
+    independent=True,
+))
+EXPLICIT_LESSON_EVIDENCE["W.1.3"] = supplemental_evidence(
+    "supplemental_k1.json",
+    "Plan and Write Events in Order",
+    "models planning two events on paper and asks the child to write an ordered sequence with a detail and ending.",
+    "eight scored choices identify event order, time words, details, and possible endings; they support planning but do not score the child's paper narrative.",
+    "read the child's paper for event order, a detail, a time word, and an ending.",
+    scored_for_standard=False,
+)
+EXPLICIT_LESSON_EVIDENCE["SL.1.1b"] = supplemental_evidence(
+    "supplemental_k1.json",
+    "Listen and Build on an Idea",
+    "models a connected reply and plans real conversation with an adult or peer.",
+    "eight scored choices select replies or questions that connect to a partner's idea; they do not record spoken responses or actual turn-taking.",
+    "listen to real talk and notice responses across turns.",
+    scored_for_standard=False,
+)
+EXPLICIT_LESSON_EVIDENCE["RL.2.1"].extend(supplemental_evidence(
+    "supplemental_grade23.json",
+    "Find Story Details",
+    "models asking who, what, where, when, why, and how and looking back in the story.",
+    "11 scored choices ask for explicit story or poem details, including four questions on Rain, Rain and who, what, where, when, why, and how facts.",
+    "ask the child to point out story words that support an answer.",
+))
+EXPLICIT_LESSON_EVIDENCE["L.2.4a"].extend(supplemental_evidence(
+    "supplemental_grade23.json",
+    "Use Sentence Clues",
+    "models using nearby words in a sentence to determine an unfamiliar word's meaning.",
+    "eight scored choices ask for context-based meanings of parched, timid, huge, slick, mended, dozed, narrow, and exhausted.",
+    "ask the child which nearby words helped explain the meaning.",
+))
+EXPLICIT_LESSON_EVIDENCE["W.2.1"] = supplemental_evidence(
+    "supplemental_grade23.json",
+    "Plan an Opinion",
+    "models writing an opinion, reasons, and a closing on paper; the choices are stated to support, not replace, writing.",
+    "eight scored choices identify an opinion, reasons, details, a topic introduction, and a closing; they assess planning choices, not a written opinion piece.",
+    "read the child's paper for an opinion, connected reasons, and a closing.",
+    scored_for_standard=False,
+)
+EXPLICIT_LESSON_EVIDENCE["SL.2.1b"] = supplemental_evidence(
+    "supplemental_grade23.json",
+    "Build on a Partner's Idea",
+    "models taking turns and responding to a partner during real discussion.",
+    "eight scored choices select responses that connect to a partner's idea; the lesson explicitly says they do not replace oral discussion.",
+    "join or listen to discussion and notice turn-taking and links to a partner's ideas.",
+    scored_for_standard=False,
+)
+EXPLICIT_LESSON_EVIDENCE["RL.3.1"].extend(supplemental_evidence(
+    "supplemental_grade23.json",
+    "Support an Answer with Details",
+    "models answering story questions with details the text gives and explaining which detail supports the answer.",
+    "eight scored choices ask about explicit details in a poem and short story-like passages, including where a mouse was and why Jun used a plank.",
+    "ask the child to name or point to a supporting detail.",
+))
+EXPLICIT_LESSON_EVIDENCE["L.3.4a"].extend(supplemental_evidence(
+    "supplemental_grade23.json",
+    "Solve Words in Context",
+    "models using surrounding sentence clues to determine unfamiliar word meanings.",
+    "eight scored choices ask for meanings of gather, fragile, steep, crowded, reluctant, arranged, shallow, and scent in context.",
+    "ask the child to explain which sentence words support the chosen meaning.",
+))
+EXPLICIT_LESSON_EVIDENCE["W.3.2"] = supplemental_evidence(
+    "supplemental_grade23.json",
+    "Plan an Informational Piece",
+    "models writing a plant report with an introduction, grouped accurate facts, details, and a conclusion.",
+    "eight scored choices identify topic sentences, relevant facts, organization, supporting details, conclusions, and checking a source; they do not assess the child's written report.",
+    "read the child's paper for a clear topic, grouped accurate facts, details, and a conclusion.",
+    scored_for_standard=False,
+)
+EXPLICIT_LESSON_EVIDENCE["SL.3.1c"] = supplemental_evidence(
+    "supplemental_grade23.json",
+    "Ask and Explain in Discussion",
+    "models checking an unclear point and asking a partner a focused clarification question.",
+    "four scored choices ask how to clarify an idea, such as asking what 'cozy' means or where more light is needed; they do not capture spoken discussion.",
+    "join or listen to discussion and notice whether the child asks for clarification.",
+    scored_for_standard=False,
+)
+EXPLICIT_LESSON_EVIDENCE["SL.3.1d"] = supplemental_evidence(
+    "supplemental_grade23.json",
+    "Ask and Explain in Discussion",
+    "models explaining an idea in response to a partner's question.",
+    "four scored choices select explanations for ideas, such as why a low shelf helps or a basket keeps books near; they do not capture spoken discussion.",
+    "join or listen to discussion and notice whether the child explains an idea.",
+    scored_for_standard=False,
+)
+
 
 # Change a standard's value only after an educator reviews its listed evidence.
 EDUCATOR_REVIEW_STATUS = {
@@ -452,10 +974,12 @@ DIMENSIONS = (
 
 standards = []
 for row in rows:
-    explicit = EXPLICIT_LESSON_EVIDENCE.get(row["id"])
+    explicit = EXPLICIT_LESSON_EVIDENCE.get(row["id"], ())
     evidence = []
-    if explicit:
-        _, lesson_title, evidence_description, evidence_dimensions = explicit
+    for candidate in explicit:
+        lesson_title = candidate["lesson_title"]
+        evidence_description = candidate["description"]
+        evidence_dimensions = candidate["dimensions"]
         grade_filename = {
             "K": "kindergarten",
             "1": "grade1",
@@ -463,10 +987,12 @@ for row in rows:
             "3": "grade3",
         }[row["grade"]]
         evidence.append({
-            "source": f"curriculum/{grade_filename}.py:{lesson_title}",
-            "evidence_type": "lesson",
+            "source": candidate["source"] or (
+                f"curriculum/{grade_filename}.py:{lesson_title}"
+            ),
+            "evidence_type": candidate["evidence_type"],
             "description": evidence_description,
-            "evidence_dimensions": list(evidence_dimensions),
+            "evidence_dimensions": evidence_dimensions,
             "educator_review": EDUCATOR_REVIEW_STATUS[row["id"]],
         })
     approved_dimensions = {
@@ -489,7 +1015,8 @@ for row in rows:
                "no coverage dimensions are yet claimed.")
     else:
         status = "missing"
-        gap = "No directly targeted lesson or assessment evidence was found in the starter curriculum."
+        gap = ("No candidate evidence is currently mapped; this does not establish "
+               "that no relevant activity exists.")
     standards.append({
         **row,
         "coverage": {

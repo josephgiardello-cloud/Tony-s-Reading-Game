@@ -1,0 +1,143 @@
+{
+  "lessons": [
+    {
+      "grade": "2",
+      "title": "Find Story Details",
+      "skill": "RL.2.1",
+      "teaching": "Ask who, what, where, when, why, and how. Look back at the story for a detail that answers the question.",
+      "adult_observation": "Ask the child to point out the story words that support an answer.",
+      "questions": [
+        {"prompt": "In Rain, Rain, what taps on the sill?", "text_id": "G2-rain-poem", "choices": ["rain", "a bird", "a ball"], "answer": "rain", "hint": "Look at the first line."},
+        {"text_id": "G2-rain-poem", "question_prompt": "What makes a tapping sound?"},
+        {"prompt": "Where does rain tap?", "text_id": "G2-rain-poem", "choices": ["on the sill", "on a drum", "on a boat"], "answer": "on the sill", "hint": "Find the place."},
+        {"prompt": "How does the rain end?", "text_id": "G2-rain-poem", "choices": ["quiet and still", "loud and fast", "hot and dry"], "answer": "quiet and still", "hint": "Look at the end."},
+        {"prompt": "Mina left her boots by the door. Who left the boots?", "choices": ["Mina", "the door", "a dog"], "answer": "Mina", "hint": "Find the name at the start."},
+        {"prompt": "A frog sat on a log beside the pond. Where did the frog sit?", "choices": ["on a log", "in a basket", "under a bed"], "answer": "on a log", "hint": "Look after the word sat."},
+        {"prompt": "At dawn, Eli filled the bird feeder. When did Eli fill it?", "choices": ["at dawn", "at noon", "at bedtime"], "answer": "at dawn", "hint": "The time comes first."},
+        {"prompt": "Rain started, so Ava opened her umbrella. Why did Ava open it?", "choices": ["Rain started.", "The sun came out.", "She saw a cat."], "answer": "Rain started.", "hint": "Find what happened before she opened it."},
+        {"prompt": "Omar carried the soup with both hands. How did he carry it?", "choices": ["with both hands", "on his head", "in a wagon"], "answer": "with both hands", "hint": "Look after the word with."},
+        {"prompt": "Nell found a smooth stone near the gate. What did Nell find?", "choices": ["a smooth stone", "a red leaf", "a lost hat"], "answer": "a smooth stone", "hint": "Find the thing after found."},
+        {"prompt": "The bus stopped at the corner, and Jay climbed aboard. Where did the bus stop?", "choices": ["at the corner", "at the lake", "in the yard"], "answer": "at the corner", "hint": "Look just after stopped."}
+      ]
+    },
+    {
+      "grade": "2",
+      "title": "Use Sentence Clues",
+      "skill": "L.2.4a",
+      "teaching": "Read the whole sentence and use nearby words to figure out an unfamiliar word.",
+      "adult_observation": "Ask the child which nearby words helped explain the meaning.",
+      "questions": [
+        {"prompt": "The parched plant needed water; its soil was very dry. What does parched mean here?", "choices": ["very dry", "very noisy", "very tall"], "answer": "very dry", "hint": "Look at the soil."},
+        {"prompt": "The puppy was timid and hid behind the chair when visitors came. What does timid mean here?", "choices": ["shy or afraid", "very hungry", "ready to race"], "answer": "shy or afraid", "hint": "Notice that the puppy hid."},
+        {"prompt": "The huge box was so big that it blocked the doorway. What does huge mean?", "choices": ["very big", "very light", "very old"], "answer": "very big", "hint": "The sentence tells how big the box was."},
+        {"prompt": "The icy path was slick, so we walked carefully to avoid slipping. What does slick mean here?", "choices": ["slippery", "dusty", "wide"], "answer": "slippery", "hint": "Think about what they wanted to avoid."},
+        {"prompt": "Nico mended the torn bag by sewing the hole shut. What does mended mean?", "choices": ["fixed", "lost", "filled"], "answer": "fixed", "hint": "Sewing the hole shut repaired the bag."},
+        {"prompt": "The kitten dozed in a sunny spot and woke when the door closed. What does dozed mean?", "choices": ["slept lightly", "jumped high", "ate quickly"], "answer": "slept lightly", "hint": "Think about what happened when it woke."},
+        {"prompt": "The narrow path was too thin for two people to walk side by side. What does narrow mean?", "choices": ["not wide", "very long", "full of rocks"], "answer": "not wide", "hint": "The path was too thin for two side by side."},
+        {"prompt": "After the game, the exhausted players needed a long rest. What does exhausted mean?", "choices": ["very tired", "very early", "very quiet"], "answer": "very tired", "hint": "Think about why they needed rest."}
+      ]
+    },
+    {
+      "grade": "2",
+      "title": "Plan an Opinion",
+      "skill": "W.2.1",
+      "teaching": "On paper, write your opinion about a favorite reading spot. Give reasons and a closing. Choices help you plan; they do not replace writing.",
+      "adult_observation": "Read the child's paper writing together. Look for an opinion, connected reasons, and a closing; invite the child to add or revise an idea.",
+      "questions": [
+        {"prompt": "Which sentence states an opinion about a reading spot?", "choices": ["The porch is best.", "The porch has steps.", "The porch is red."], "answer": "The porch is best.", "hint": "Look for what someone thinks is best."},
+        {"prompt": "I like reading by the window because it is bright. Which words give the reason?", "choices": ["it is bright", "I like reading", "by the window"], "answer": "it is bright", "hint": "Look after because."},
+        {"prompt": "A writer likes the library because it is quiet. Which detail supports that reason?", "choices": ["People speak softly.", "The door is blue.", "My coat is red."], "answer": "People speak softly.", "hint": "Which detail tells more about quiet?"},
+        {"prompt": "Which word can connect an opinion to a reason?", "choices": ["because", "yesterday", "under"], "answer": "because", "hint": "Try saying: I like it ___ it is cozy."},
+        {"prompt": "A writer chooses a sunny chair for reading. Which sentence could introduce the topic?", "choices": ["I read in my chair.", "My socks are away.", "Rain fell Tuesday."], "answer": "I read in my chair.", "hint": "Name the spot the piece is about."},
+        {"prompt": "A writer says a reading nook is comfy. Which sentence gives a matching reason?", "choices": ["Soft pillows help.", "Lunch is in a box.", "A bus goes by."], "answer": "Soft pillows help.", "hint": "Choose the detail about comfort."},
+        {"prompt": "A piece says the garden is a good reading spot because it is peaceful. Which is a fitting closing?", "choices": ["I love reading here.", "Mix flour and water.", "My boots are big."], "answer": "I love reading here.", "hint": "A closing returns to the opinion."},
+        {"prompt": "A draft says, 'I like the porch.' What could the writer add to explain why?", "choices": ["I hear birds sing.", "It is a porch.", "I used a pencil."], "answer": "I hear birds sing.", "hint": "Choose a reason someone might enjoy the spot."}
+      ]
+    },
+    {
+      "grade": "2",
+      "title": "Build on a Partner's Idea",
+      "skill": "SL.2.1b",
+      "teaching": "Discuss a game to play with an adult or peer. Take turns and respond to their ideas. Choices support, but do not replace, real oral discussion.",
+      "adult_observation": "Join or listen to the oral discussion. Notice if the child listens, takes turns, and links comments to the partner's ideas; invite another turn if needed.",
+      "questions": [
+        {"prompt": "A partner says, 'I like tag because we can run.' Which reply builds on that idea?", "choices": ["Let's run outside!", "My pencil is yellow.", "I will not listen."], "answer": "Let's run outside!", "hint": "Find the reply that connects to running."},
+        {"prompt": "A partner says, 'Let's play a quiet game.' Which reply connects to the idea?", "choices": ["Let's play cards.", "The moon is far.", "My shoe is untied."], "answer": "Let's play cards.", "hint": "Look for a reply about a quiet game."},
+        {"prompt": "Your partner suggests a board game because it is raining. Which response links to that reason?", "choices": ["We can play inside.", "Rain is a word.", "I ate toast."], "answer": "We can play inside.", "hint": "Connect the game to rainy weather."},
+        {"prompt": "A partner says, 'We need a game everyone can learn.' Which reply builds on that concern?", "choices": ["Use simple rules.", "I saw a squirrel.", "I like green."], "answer": "Use simple rules.", "hint": "Which idea would help everyone learn?"},
+        {"prompt": "A partner says, 'I like drawing games.' Which question connects to that idea?", "choices": ["Which art game?", "Where is lunch?", "How old is the sun?"], "answer": "Which art game?", "hint": "Ask about the game your partner mentioned."},
+        {"prompt": "A partner suggests a long race. You prefer a short one. Which reply connects respectfully?", "choices": ["A shorter race?", "Your idea is silly.", "I won't listen."], "answer": "A shorter race?", "hint": "Refer to the race and suggest a change kindly."},
+        {"prompt": "A partner says, 'We could play catch with a soft ball.' Which reply adds a related idea?", "choices": ["Let's take turns!", "My hat is on a peg.", "Fish live in water."], "answer": "Let's take turns!", "hint": "Find the idea about playing catch."},
+        {"prompt": "Your partner finishes explaining a game you do not know. What could you say to keep discussing that game?", "choices": ["How do turns work?", "Let's talk dinner.", "I did not listen."], "answer": "How do turns work?", "hint": "Ask about the game just described."}
+      ]
+    },
+    {
+      "grade": "3",
+      "title": "Support an Answer with Details",
+      "skill": "RL.3.1",
+      "teaching": "Answer questions about a story by using details the text actually gives. Explain which detail supports your answer.",
+      "adult_observation": "Ask the child to name or point to the detail that supports an answer.",
+      "questions": [
+        {"prompt": "The Restless River: 'Over stones and under sky...' What is the river over?", "choices": ["stones", "rooftops", "bridges"], "answer": "stones", "hint": "Look after the word over."},
+        {"prompt": "Mara checked the empty birdbath, fetched a pitcher, and filled the bowl. Why did Mara fetch a pitcher?", "choices": ["to fill the birdbath", "to paint the bowl", "to carry a bird"], "answer": "to fill the birdbath", "hint": "Look at what she did after fetching it."},
+        {"prompt": "The trail was muddy, so Jun placed a plank across the puddle. Which detail explains why Jun used a plank?", "choices": ["The trail was muddy.", "Jun wore a hat.", "The sky was blue."], "answer": "The trail was muddy.", "hint": "Find the problem before Jun acted."},
+        {"prompt": "Zoe heard a squeak inside the shed. She opened the door and found a mouse beside a sack. Where was the mouse?", "choices": ["beside a sack", "under Zoe's bed", "in a tree"], "answer": "beside a sack", "hint": "Read where Zoe found it."},
+        {"prompt": "Before breakfast, Kai gathered his seeds. After breakfast, he planted them. When did Kai plant the seeds?", "choices": ["after breakfast", "before breakfast", "at midnight"], "answer": "after breakfast", "hint": "The second sentence tells when."},
+        {"prompt": "A gust scattered the cards. Tia held down the box while Sam picked up the cards. Who picked up the cards?", "choices": ["Sam", "Tia", "the gust"], "answer": "Sam", "hint": "Look for the name next to picked up."},
+        {"prompt": "Paco could not reach the book. He asked an adult for help, and they got it down together. How did Paco get the book?", "choices": ["He asked for help.", "He climbed the roof.", "He waited for it."], "answer": "He asked for help.", "hint": "Find the action after he could not reach it."},
+        {"prompt": "Leah's paper boat tipped in the puddle. She folded a wider base and tried again. What did Leah change?", "choices": ["the base width", "the puddle color", "the weather"], "answer": "the base width", "hint": "Look for the word wider."}
+      ]
+    },
+    {
+      "grade": "3",
+      "title": "Solve Words in Context",
+      "skill": "L.3.4a",
+      "teaching": "Use clues in the surrounding sentence to decide what an unfamiliar word means in that context.",
+      "adult_observation": "Ask the child to explain which words in the sentence support the chosen meaning.",
+      "questions": [
+        {"prompt": "Beavers gather branches, bringing them together to build a dam. What does gather mean?", "choices": ["collect", "paint", "hide from"], "answer": "collect", "hint": "Think about bringing branches together."},
+        {"prompt": "The fragile shell cracked when Ari pressed it too hard. What does fragile mean?", "choices": ["easily broken", "very colorful", "hard to find"], "answer": "easily broken", "hint": "The shell cracked under pressure."},
+        {"prompt": "The trail was steep, climbing sharply up the hill. What does steep mean?", "choices": ["rising sharply", "covered with leaves", "leading home"], "answer": "rising sharply", "hint": "Look at how the trail climbs."},
+        {"prompt": "Because the hallway was crowded with people, we had little room to move. What does crowded mean?", "choices": ["filled with people", "freshly painted", "completely silent"], "answer": "filled with people", "hint": "Notice why there was little room."},
+        {"prompt": "The child was reluctant to cross the wobbly bridge and paused at its edge. What does reluctant mean?", "choices": ["unwilling or unsure", "excited and eager", "ready to run"], "answer": "unwilling or unsure", "hint": "The child paused instead of crossing."},
+        {"prompt": "Luz arranged the books in neat rows on the shelf. What does arranged mean?", "choices": ["put in order", "borrowed for a day", "covered with paper"], "answer": "put in order", "hint": "Think about how the books looked on the shelf."},
+        {"prompt": "The stream was shallow, and the water barely covered our ankles. What does shallow mean?", "choices": ["not deep", "very cold", "fast flowing"], "answer": "not deep", "hint": "The water barely covered their ankles."},
+        {"prompt": "The scent of warm bread drifted from the kitchen and made us hungry. What does scent mean?", "choices": ["smell", "sound", "shape"], "answer": "smell", "hint": "Which sense can notice bread from another room?"}
+      ]
+    },
+    {
+      "grade": "3",
+      "title": "Plan an Informational Piece",
+      "skill": "W.3.2",
+      "teaching": "On paper, write about a plant: introduce it, group accurate facts and details, and conclude. Choices help planning; they do not replace writing.",
+      "adult_observation": "Read the child's paper composition together. Look for a clear topic, grouped accurate facts and details, and a conclusion; help the child check facts and revise where needed.",
+      "questions": [
+        {"prompt": "A child is writing facts about sunflowers. Which sentence introduces the topic?", "choices": ["Sunflowers grow.", "Purple is the best.", "I lost my shoe."], "answer": "Sunflowers grow.", "hint": "Choose a sentence that names the plant."},
+        {"prompt": "A piece is about how a bean plant grows. Which detail belongs?", "choices": ["A seed grows roots.", "My backpack is red.", "A train has tracks."], "answer": "A seed grows roots.", "hint": "Find the detail about the plant."},
+        {"prompt": "A writer has facts about a cactus's stem and roots. How could the writer organize them?", "choices": ["Group part facts.", "Add a sock story.", "Leave out the topic."], "answer": "Group part facts.", "hint": "Both facts describe parts of the same plant."},
+        {"prompt": "A child wants to include the fact that a mint plant has leaves. Which detail could explain that fact?", "choices": ["Leaves line stems.", "The shoes are blue.", "A bus has wheels."], "answer": "Leaves line stems.", "hint": "Choose the sentence that tells more about leaves."},
+        {"prompt": "Which sentence is a fitting conclusion to a piece about a bean plant's roots, stem, and leaves?", "choices": ["Its parts help it.", "I will tie my shoes.", "There was a dragon."], "answer": "Its parts help it.", "hint": "A conclusion returns to the topic."},
+        {"prompt": "A writer is unsure whether a plant grows in shade. What should the writer do before stating it as fact?", "choices": ["Check a plant guide.", "Guess it is true.", "Copy unrelated text."], "answer": "Check a plant guide.", "hint": "Facts should be checked."},
+        {"prompt": "A draft says, 'A cactus has roots.' Which sentence adds a related detail?", "choices": ["Roots take in water.", "My desk has a lamp.", "A cat chased a toy."], "answer": "Roots take in water.", "hint": "Find a detail about what roots do."},
+        {"prompt": "A writer has notes about a plant's roots, flowers, and a favorite sandwich. Which note should be left out of the plant report?", "choices": ["the sandwich", "the roots", "the flowers"], "answer": "the sandwich", "hint": "Which note is not about the plant?"}
+      ]
+    },
+    {
+      "grade": "3",
+      "title": "Ask and Explain in Discussion",
+      "skill": "SL.3.1c",
+      "teaching": "Discuss a welcoming reading space with an adult or peer. Ask for clarification and explain ideas. Choices support, not replace, oral discussion.",
+      "adult_observation": "Join or listen to the oral discussion. Notice if the child asks for clarification and explains an idea to a partner; invite follow-up if needed.",
+      "questions": [
+        {"prompt": "A partner says, 'We should make the reading space cozy,' but you are unsure what they mean. What could you ask?", "choices": ["What feels cozy?", "Why is it gray?", "Stop listening?"], "answer": "What feels cozy?", "hint": "Ask what your partner means by cozy."},
+        {"prompt": "You suggest a low shelf so everyone can reach books. Which reply explains your idea?", "choices": ["More kids can reach.", "A shelf is a shelf.", "I will not say why."], "answer": "More kids can reach.", "hint": "Give a reason related to reaching."},
+        {"prompt": "A partner suggests 'more light' without saying where. Which question asks for clarification?", "choices": ["Where is it needed?", "What did you eat?", "Is your pen sharp?"], "answer": "Where is it needed?", "hint": "Ask about the missing location."},
+        {"prompt": "Your partner asks why you want a basket for books. Which response explains your idea?", "choices": ["It keeps books near.", "Because I said so.", "I like apples."], "answer": "It keeps books near.", "hint": "Tell how the basket helps readers."},
+        {"prompt": "A partner says chairs should be 'easy to move.' What question would help you understand the idea?", "choices": ["Who moves them?", "How many stars?", "Did you bring lunch?"], "answer": "Who moves them?", "hint": "Ask about the chair idea."},
+        {"prompt": "You propose a quiet corner, but a partner asks how it helps. Which answer explains?", "choices": ["It helps us focus.", "Corners have sides.", "I forgot."], "answer": "It helps us focus.", "hint": "Explain what the quiet does for readers."},
+        {"prompt": "A partner says, 'Let's share the space fairly.' Which question asks for more detail?", "choices": ["Who gets a turn?", "What fruit is best?", "Ignore the space?"], "answer": "Who gets a turn?", "hint": "Ask what sharing fairly might look like."},
+        {"prompt": "You suggest labels on book baskets. A partner asks why. Which response gives a clear reason?", "choices": ["They help us sort.", "Labels are words.", "I won't explain."], "answer": "They help us sort.", "hint": "Explain how labels help people use the baskets."}
+      ]
+    }
+  ]
+}

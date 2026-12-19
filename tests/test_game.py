@@ -1,3 +1,4 @@
+import copy
 import json
 import re
 import tempfile
@@ -7,7 +8,7 @@ from dataclasses import replace
 from random import Random
 from pathlib import Path
 
-from curriculum import WORLDS
+from curriculum import WORLDS, _load_supplemental, kindergarten, grade1, grade2, grade3
 from datetime import datetime, timezone
 from learning import (FluencyObservation, LearnerProfile, fluency_trend,
                       recommended_skill, remediation_skills,
@@ -26,6 +27,87 @@ from storage import load_profile, save_profile
 from curriculum.reading_collection import (
     TEXTS, paired_text_for_passage, text_for_passage, texts_for_grade,
 )
+
+
+class StructuredLessonTests(unittest.TestCase):
+    def setUp(self):
+        self.data = {"lessons": [{
+            "grade": "K",
+            "title": "Sample",
+            "skill": "RL.K.1",
+            "teaching": "Find a detail.",
+            "adult_observation": "Ask the child to retell the story.",
+            "questions": [
+                {"prompt": f"Question {i}?", "choices": ["yes", "no", "maybe"],
+                 "answer": "yes", "hint": "Look again."}
+                for i in range(5)
+            ],
+        }]}
+
+    def load(self, data):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "lessons.json"
+            path.write_text(json.dumps(data), encoding="utf-8")
+            return _load_supplemental(path)
+
+    def test_collection_and_reviewed_word_are_loaded(self):
+        lesson = self.data["lessons"][0]
+        lesson["questions"][0]["text_id"] = "K-1-rainy-picnic"
+        lesson["questions"].append({
+            "text_id": "K-1-rainy-picnic", "question_prompt": "What did Mia pack?"})
+        lesson["questions"].append({"word": "cat", "hint": "Listen to each sound."})
+        loaded = self.load(self.data)["K"][0]
+        self.assertIn("Mia packed", loaded.questions[0].passage)
+        self.assertEqual(loaded.questions[-2].prompt, "What did Mia pack?")
+        self.assertEqual(loaded.questions[-2].answer, "a red ball")
+        self.assertEqual(loaded.questions[-1].kind, "spelling")
+        self.assertEqual(loaded.questions[-1].answer, "cat")
+        self.assertIn(" ".join(f"/{sound}/" for sound in phonemes("cat")),
+                      loaded.questions[-1].prompt)
+        self.assertIn("retell", loaded.adult_observation)
+
+    def test_adult_observation_is_optional(self):
+        del self.data["lessons"][0]["adult_observation"]
+        self.assertEqual(self.load(self.data)["K"][0].adult_observation, "")
+
+    def test_supplemental_lessons_include_requested_grade_bands_and_activities(self):
+        for world in WORLDS:
+            additions = [lesson for lesson in world.lessons if lesson.adult_observation]
+            with self.subTest(grade=world.grade):
+                self.assertTrue(any(lesson.skill.startswith("W.") for lesson in additions))
+                self.assertTrue(any(lesson.skill.startswith("SL.") for lesson in additions))
+                self.assertTrue(any(lesson.skill.startswith(("RL.", "RI."))
+                                    for lesson in additions))
+        additions = [lesson for world in WORLDS for lesson in world.lessons
+                     if lesson.adult_observation]
+        self.assertTrue(any(text_for_passage(question.passage) is not None
+                            for lesson in additions for question in lesson.questions
+                            if question.passage))
+        self.assertTrue(any(question.kind == "spelling"
+                            for lesson in additions for question in lesson.questions))
+
+    def test_rejects_bad_fields_answers_and_references(self):
+        cases = []
+        missing = copy.deepcopy(self.data)
+        del missing["lessons"][0]["teaching"]
+        cases.append(missing)
+        bad_answer = copy.deepcopy(self.data)
+        bad_answer["lessons"][0]["questions"][0]["answer"] = "unknown"
+        cases.append(bad_answer)
+        bad_text = copy.deepcopy(self.data)
+        bad_text["lessons"][0]["questions"][0]["text_id"] = "G1-1-moon-owls"
+        cases.append(bad_text)
+        bad_word = copy.deepcopy(self.data)
+        bad_word["lessons"][0]["questions"].append(
+            {"word": "notareviewedword", "hint": "Listen."})
+        cases.append(bad_word)
+        bad_question = copy.deepcopy(self.data)
+        bad_question["lessons"][0]["questions"].append(
+            {"text_id": "K-1-rainy-picnic", "question_prompt": "Missing question?"})
+        cases.append(bad_question)
+        for data in cases:
+            with self.subTest(data=data), self.assertRaises(ValueError):
+                self.load(data)
 
 
 class PhonicsTests(unittest.TestCase):
@@ -428,6 +510,21 @@ class PhonicsTests(unittest.TestCase):
 
 
 class GameTests(unittest.TestCase):
+    def test_writing_choice_miss_does_not_create_reading_misconception(self):
+        lesson = next(lesson for world in WORLDS if world.grade == "1"
+                      for lesson in world.lessons
+                      if lesson.title == "Plan and Write Events in Order")
+        question = next(question for question in lesson.questions
+                        if "first" in question.prompt.lower())
+        profile = LearnerProfile()
+        activity = Activity(lesson, "1:writing", "story", profile)
+        activity.questions = (question,)
+        wrong = next(choice for choice in question.choices if choice != question.answer)
+        self.assertFalse(activity.answer(wrong))
+        self.assertEqual(profile.evidence[lesson.skill].incorrect, 1)
+        self.assertEqual(profile.misconceptions, {})
+        self.assertIn(question_id(question), profile.retry_items["1:writing"])
+
     def test_choice_hints_do_not_repeat_unstated_answers(self):
         for world in WORLDS:
             for lesson in world.lessons:
@@ -676,20 +773,13 @@ class GameTests(unittest.TestCase):
                 self.assertIsNone(check.suggestion())
 
     def test_existing_lesson_ids_still_point_to_same_lessons(self):
-        originals = (
-            ("Letter sounds", "Rhymes and beats", "Blend and spell"),
-            ("Consonant blends", "Silent e", "Sight words", "Type the sounds"),
-            ("Digraphs", "Read for meaning"),
-            ("Meaning from stories", "Syllables and sight words"),
-        )
-        for world, titles in zip(WORLDS, originals):
+        for world, module in zip(WORLDS, (kindergarten, grade1, grade2, grade3)):
+            titles = tuple(lesson[0] for lesson in module.LESSONS)
             self.assertEqual(tuple(lesson.title for lesson in world.lessons[:len(titles)]), titles)
 
     def test_curriculum_question_integrity(self):
-        maximum_lessons = {"K": 16, "1": 16, "2": 15, "3": 17}
         for world in WORLDS:
             self.assertGreaterEqual(len(world.lessons), 10)
-            self.assertLessEqual(len(world.lessons), maximum_lessons[world.grade])
             for lesson in world.lessons:
                 self.assertGreaterEqual(len(lesson.questions), 5)
                 for question in lesson.questions:

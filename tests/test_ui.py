@@ -33,6 +33,44 @@ class UISmokeTests(unittest.TestCase):
         save.start()
         self.addCleanup(save.stop)
 
+    def test_supplemental_teaching_and_prompts_fit_and_announce_adult_activity(self):
+        pygame.init()
+        try:
+            ui = ReadingUI(pygame.display.set_mode((WIDTH, HEIGHT)), LearnerProfile())
+            ui.choose_mode("academy")
+            for world_index, world in enumerate(WORLDS):
+                ui.choose_world(world_index)
+                for index, lesson in enumerate(world.lessons):
+                    if not lesson.adult_observation:
+                        continue
+                    with self.subTest(grade=world.grade, lesson=lesson.title):
+                        self.assertLessEqual(ui.title_font.size(lesson.title)[0], 804)
+                        ui.start_lesson(index)
+                        self.assertIn(lesson.adult_observation, ui.screen_text())
+                        self.assertIn("not recorded", ui.screen_text())
+                        y = ui.wrap(lesson.teaching, 270, 260, 755, ui.small) + 12
+                        bottom = ui.wrap("Optional adult activity (not recorded): " +
+                                         lesson.adult_observation, 270, y, 755, ui.small)
+                        self.assertLessEqual(bottom, 525)
+                        ui.render()
+                        ui.activity.stage = "complete"
+                        self.assertIn(lesson.adult_observation, ui.screen_text())
+                        bottom = ui.wrap("Optional adult activity (not recorded): " +
+                                         lesson.adult_observation, 270, 320, 755, ui.small)
+                        self.assertLessEqual(bottom, 405)
+                        ui.render()
+                        for question in lesson.questions:
+                            y = 240
+                            if question.passage:
+                                y = ui.render_reading_passage(question.passage, 270, y, 755) + 8
+                            y = ui.wrap(question.prompt, 270, y, 755, ui.font) + 10
+                            y = ui.wrap("Hint: " + question.hint, 270, y, 755, ui.small) + 5
+                            self.assertLessEqual(y, 410, question.prompt)
+                            for choice in question.choices:
+                                self.assertLessEqual(ui.small.size("1. " + choice)[0], 209, choice)
+        finally:
+            pygame.quit()
+
     def test_lesson_menu_starts_first_unfinished_lesson(self):
         pygame.init()
         try:
@@ -50,6 +88,26 @@ class UISmokeTests(unittest.TestCase):
                               if label == "Start recommended")
                 action()
                 start_lesson.assert_called_once_with(0)
+        finally:
+            pygame.quit()
+
+    def test_choice_only_writing_and_discussion_do_not_show_readiness(self):
+        pygame.init()
+        try:
+            profile = LearnerProfile()
+            for skill in ("W.K.2", "SL.K.1b", "RF.K.3a"):
+                for _ in range(3):
+                    profile.record(skill, True, False)
+            ui = ReadingUI(pygame.display.set_mode((WIDTH, HEIGHT)), profile)
+            ui.show_progress()
+            with patch.object(ui, "text", wraps=ui.text) as text:
+                ui.render()
+            labels = [call.args[0] for call in text.call_args_list]
+            self.assertEqual(labels.count("100% - choice practice"), 2)
+            self.assertIn("100% - ready", labels)
+            spoken = ui.screen_text()
+            self.assertEqual(spoken.count("choice practice only"), 2)
+            self.assertIn("writing or discussion is not assessed", spoken)
         finally:
             pygame.quit()
 
@@ -521,7 +579,8 @@ class UISmokeTests(unittest.TestCase):
             with patch.object(ui, "text", wraps=ui.text) as text:
                 ui.render()
             lines = [call.args[0] for call in text.call_args_list]
-            self.assertIn("Story stars: 2 | Lessons complete: 0/64", lines)
+            total_lessons = sum(len(world.lessons) for world in WORLDS)
+            self.assertIn(f"Story stars: 2 | Lessons complete: 0/{total_lessons}", lines)
             self.assertIn("Unaided C/I: 1/1", lines)
             self.assertIn("Aided C/I: 1/0", lines)
             self.assertIn("Weighted mastery / readiness", lines)

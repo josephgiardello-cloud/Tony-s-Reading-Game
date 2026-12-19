@@ -2,6 +2,9 @@
 
 Audit date: 2026-12-16. Scope: the national Common Core English language arts
 standards for kindergarten and grade 1, not math or state-specific additions.
+This historical audit predates the structured supplemental lessons and
+adult-entered timed fluency observations; its status counts and proposed
+additions have not been updated to reflect them.
 This is a planning audit, not a standards certification or assessment of a
 child. Standard descriptions below are abbreviated, not the standards' full
 wording. Consult the [national standards](https://corestandards.org/wp-content/uploads/2023/09/ELA_Standards1.pdf)

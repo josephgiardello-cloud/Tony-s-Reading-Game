@@ -510,20 +510,21 @@ class Activity:
             self.attempted = True
             self._request_extra_practice()
             self.feedback = feedback
-            prompt = question.prompt.lower()
-            if "main idea" in prompt or "mostly about" in prompt or "main topic" in prompt:
-                label = "main_idea"
-            elif "first" in prompt or "next" in prompt or "after" in prompt or "sequence" in prompt:
-                label = "sequence"
-            elif "mean" in prompt or "vocabulary" in prompt:
-                label = "vocabulary"
-            elif "detail" in prompt or "evidence" in prompt:
-                label = "text_evidence"
-            elif "theme" in prompt or "lesson" in prompt:
-                label = "theme_or_lesson"
-            else:
-                label = "literal_detail"
-            self.profile.record_misconception(label)
+            if not question.skill.startswith(("W.", "SL.")):
+                prompt = question.prompt.lower()
+                if "main idea" in prompt or "mostly about" in prompt or "main topic" in prompt:
+                    label = "main_idea"
+                elif "first" in prompt or "next" in prompt or "after" in prompt or "sequence" in prompt:
+                    label = "sequence"
+                elif "mean" in prompt or "vocabulary" in prompt:
+                    label = "vocabulary"
+                elif "detail" in prompt or "evidence" in prompt:
+                    label = "text_evidence"
+                elif "theme" in prompt or "lesson" in prompt:
+                    label = "theme_or_lesson"
+                else:
+                    label = "literal_detail"
+                self.profile.record_misconception(label)
         if scoring_notice:
             self.feedback += " " + scoring_notice
         return correct

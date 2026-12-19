@@ -26,6 +26,14 @@ LESSONS_PER_PAGE = 4
 SKILLS_PER_PAGE = 5
 
 
+def _choice_only_production_skill(skill):
+    if not skill.startswith(("W.", "SL.")):
+        return False
+    questions = [question for world in WORLDS for lesson in world.lessons
+                 if lesson.skill == skill for question in lesson.questions]
+    return bool(questions) and all(question.kind == "choice" for question in questions)
+
+
 class ReadingUI:
     def __init__(self, screen, profile):
         self.screen = screen
@@ -443,11 +451,15 @@ class ReadingUI:
         if self.page == "progress":
             items = sorted(self.profile.evidence.items())
             start = self.progress_page * SKILLS_PER_PAGE
-            details = [f"{skill}: {e.correct} correct and {e.incorrect} incorrect unaided; "
-                       f"{e.aided_correct} correct and {e.aided_incorrect} incorrect with help; "
-                       f"weighted mastery {int(e.mastery * 100)} percent; "
-                       f"{'ready' if e.ready else 'practicing'}."
-                       for skill, e in items[start:start + SKILLS_PER_PAGE]]
+            details = [
+                f"{skill}: {e.correct} correct and {e.incorrect} incorrect unaided; "
+                f"{e.aided_correct} correct and {e.aided_incorrect} incorrect with help; "
+                f"weighted practice accuracy {int(e.mastery * 100)} percent; " +
+                ("choice practice only; writing or discussion is not assessed."
+                 if _choice_only_production_skill(skill)
+                 else f"{'ready' if e.ready else 'practicing'}.")
+                for skill, e in items[start:start + SKILLS_PER_PAGE]
+            ]
             completed, total = self.curriculum_progress()
             fluency = ""
             if self.profile.fluency_observations:
@@ -474,15 +486,23 @@ class ReadingUI:
                     f"{question.passage} {question.prompt} {choices} Skip if unsure.")
         a = self.activity
         if a.stage == "teaching":
-            return f"{a.lesson.title}. Teaching. {a.lesson.teaching}"
+            observation = (
+                f" Optional adult activity, not recorded: {a.lesson.adult_observation}"
+                if a.lesson.adult_observation else ""
+            )
+            return f"{a.lesson.title}. Teaching. {a.lesson.teaching}{observation}"
         if a.stage == "complete":
             completed, total = lesson_progress(self.profile, a.lesson_id, a.lesson)
             curriculum_done, curriculum_total = self.curriculum_progress()
             result = f"You earned {a.earned} stars. " if a.mode == "story" else ""
             celebration = (" All curriculum lessons are complete; you can review anytime."
                            if curriculum_done == curriculum_total else "")
+            observation = (
+                f" Optional adult activity, not recorded: {a.lesson.adult_observation}"
+                if a.mode == "academy" and a.lesson.adult_observation else ""
+            )
             return (f"Practice complete. {result}{completed} of {total} lesson items "
-                    "answered correctly on a first try." + celebration)
+                    "answered correctly on a first try." + celebration + observation)
         if a.stage == "feedback":
             return a.feedback + " Continue to the next question."
         q = a.question
@@ -830,7 +850,9 @@ class ReadingUI:
             self.text(f"Unaided C/I: {evidence.correct}/{evidence.incorrect}", 230, y + 6, self.small)
             self.text(f"Aided C/I: {evidence.aided_correct}/{evidence.aided_incorrect}", 475, y + 6, self.small)
             attempts = evidence.correct + evidence.incorrect + evidence.aided_correct + evidence.aided_incorrect
-            label = f"{int(evidence.mastery * 100)}% - {'ready' if evidence.ready else 'practicing'}" if attempts else "No attempts"
+            status = ("choice practice" if _choice_only_production_skill(skill)
+                      else "ready" if evidence.ready else "practicing")
+            label = f"{int(evidence.mastery * 100)}% - {status}" if attempts else "No attempts"
             self.text(label, 725, y + 6, self.small)
         pages = max(1, (len(items) + SKILLS_PER_PAGE - 1) // SKILLS_PER_PAGE)
         self.text(f"Page {self.progress_page + 1} of {pages} | C/I = correct/incorrect",
@@ -887,7 +909,12 @@ class ReadingUI:
         pygame.draw.rect(self.screen, (196, 224, 240), (243, 193, 818, 415), 3, border_radius=23)
         if a.stage == "teaching":
             self.text("Let's learn together!", 270, 215, self.font)
-            self.wrap(a.lesson.teaching, 270, 260, 755)
+            if a.lesson.adult_observation:
+                y = self.wrap(a.lesson.teaching, 270, 260, 755, self.small) + 12
+                self.wrap("Optional adult activity (not recorded): " +
+                          a.lesson.adult_observation, 270, y, 755, self.small)
+            else:
+                self.wrap(a.lesson.teaching, 270, 260, 755)
             self.button("Try guided practice", (270, 525, 300, 58), self.begin, GREEN)
         elif a.stage == "complete":
             self.text("Practice complete! Great work!", 270, 225, self.title_font)
@@ -895,7 +922,10 @@ class ReadingUI:
                 self.text(f"You earned {a.earned} of {a.question_count} stars this time.", 270, 300)
                 self.text("Your best stars are saved.", 270, 345)
             else:
-                self.wrap("You finished this Academy practice session!", 270, 300, 755)
+                self.wrap("You finished this Academy practice session!", 270, 285, 755, self.small)
+                if a.lesson.adult_observation:
+                    self.wrap("Optional adult activity (not recorded): " +
+                              a.lesson.adult_observation, 270, 320, 755, self.small)
             completed, total = lesson_progress(self.profile, a.lesson_id, a.lesson)
             self.text(f"Lesson progress: {completed} of {total} first-try items.", 270, 405, self.small)
             if completed == total:
