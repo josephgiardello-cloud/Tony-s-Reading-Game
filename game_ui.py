@@ -26,6 +26,7 @@ LESSONS_PER_PAGE = 4
 SKILLS_PER_PAGE = 5
 ADULT_BUTTON = (835, 17, 230, 44)
 ADULT_HOLD_MS = 2000
+CONSTRUCTED_LIMIT = 500
 
 
 def _choice_only_production_skill(skill):
@@ -76,6 +77,9 @@ class ReadingUI:
         self.save_error = ""
         self.show_hint = False
         self.typed_answer = ""
+        self.keyboard_open = False
+        self.keyboard_scroll = 0
+        self.answer_input_rect = None
         self.tile_choices = ()
         self.tile_used = []
         self.tile_mode = False
@@ -386,6 +390,8 @@ class ReadingUI:
 
     def prepare_question_input(self):
         self.typed_answer = ""
+        self.keyboard_open = False
+        self.keyboard_scroll = 0
         self.tile_used = []
         self.tile_choices = ()
         self.tile_mode = False
@@ -578,6 +584,9 @@ class ReadingUI:
             entry = " Your rhyme: " + (self.typed_answer or "empty") + "."
         elif q.kind == "constructed":
             entry = " Your answer: " + (self.typed_answer or "empty") + "."
+        if q.kind in ("spelling", "rhyme", "constructed") and not self.tile_mode:
+            entry += (" On-screen keyboard is open." if self.keyboard_open else
+                      " Type on your keyboard or open the on-screen keyboard.")
         if a.unscored_review:
             prefix = "Easier practice. Same question, fewer choices. No star or evidence is recorded. "
         elif a.extra_question:
@@ -606,7 +615,54 @@ class ReadingUI:
             self.speak_text(self.notice)
 
     def submit_typed(self):
+        self.keyboard_open = False
         self.answer(self.typed_answer)
+
+    def open_keyboard(self):
+        self.keyboard_open = True
+        self.keyboard_scroll = 0
+        self.selected = 0
+        self.notice = ""
+
+    def close_keyboard(self):
+        self.keyboard_open = False
+        self.selected = 0
+
+    def append_answer(self, char):
+        limit = CONSTRUCTED_LIMIT if self.activity.question.kind == "constructed" else 24
+        if len(self.typed_answer) >= limit:
+            self.notice = f"Answer is limited to {limit} characters."
+            return
+        self.typed_answer += char
+        self.keyboard_scroll = 0
+        self.notice = ""
+        self.selected = next((i for i, (_, action, _, _) in enumerate(self.buttons)
+                              if action == self.submit_typed), self.selected)
+
+    def erase_answer(self):
+        self.typed_answer = self.typed_answer[:-1]
+        self.keyboard_scroll = 0
+        self.notice = ""
+        self.selected = next((i for i, (_, action, _, _) in enumerate(self.buttons)
+                              if action == self.submit_typed), self.selected)
+
+    def answer_lines(self):
+        lines = [""]
+        for char in self.typed_answer:
+            if self.small.size(lines[-1] + char)[0] > 725:
+                split = lines[-1].rfind(" ")
+                if split > 0:
+                    remainder = lines[-1][split + 1:]
+                    lines[-1] = lines[-1][:split]
+                    lines.append(remainder)
+                else:
+                    lines.append("")
+            lines[-1] += char
+        return lines
+
+    def scroll_answer(self, delta):
+        self.keyboard_scroll = max(0, min(max(0, len(self.answer_lines()) - 3),
+                                          self.keyboard_scroll + delta))
 
     def skip(self):
         self.voice.stop()
@@ -669,6 +725,7 @@ class ReadingUI:
         self.buttons = []
         self.button_art = {}
         self.quiet_buttons = set()
+        self.answer_input_rect = None
         error = self.voice.poll_error()
         if error:
             print(error)
@@ -989,6 +1046,9 @@ class ReadingUI:
         pygame.draw.rect(self.screen, (146, 174, 185), (242, 195, 828, 425), border_radius=25)
         pygame.draw.rect(self.screen, WHITE, (238, 188, 828, 425), border_radius=25)
         pygame.draw.rect(self.screen, (196, 224, 240), (243, 193, 818, 415), 3, border_radius=23)
+        if self.keyboard_open and a.stage == "question":
+            self.render_keyboard()
+            return
         if a.stage == "teaching":
             self.text("Let's learn together!", 270, 215, self.font)
             if a.lesson.adult_observation:
@@ -1052,12 +1112,23 @@ class ReadingUI:
                                 image = self.font.render(self.typed_answer[i], True, INK)
                                 self.screen.blit(image, image.get_rect(center=box.center))
                     else:
-                        pygame.draw.rect(self.screen, (255, 242, 191), (270, 400, 320, 55), border_radius=8)
+                        input_y = max(400, y + 4)
+                        self.answer_input_rect = pygame.Rect(270, input_y, 320, 55)
+                        pygame.draw.rect(self.screen, (255, 242, 191),
+                                         self.answer_input_rect, border_radius=8)
                         placeholder = ("Type a rhyming word" if q.kind == "rhyme"
                                        else "Type an answer" if q.kind == "constructed"
                                        else "Type your word")
-                        self.text(self.typed_answer or placeholder, 285, 412, self.font)
-                    self.button("Check answer", (620, 400, 235, 55), self.submit_typed, GREEN)
+                        preview = self.typed_answer or placeholder
+                        truncated = False
+                        while self.font.size(("..." if truncated else "") + preview)[0] > 290:
+                            preview = preview[1:]
+                            truncated = True
+                        self.text(("..." if truncated else "") + preview, 285, input_y + 12, self.font)
+                    input_y = 400 if self.tile_mode else self.answer_input_rect.y
+                    self.button("Check answer", (620, input_y, 235, 55), self.submit_typed, GREEN)
+                    if not self.tile_mode:
+                        self.button("Keyboard", (865, input_y, 175, 55), self.open_keyboard)
                 elif q.kind == "segmenting":
                     self.text("Choose one sound tile for each box, in order.", 270, 326, self.small)
                     tile_gap = 8
@@ -1115,11 +1186,45 @@ class ReadingUI:
                 self.wrap(self.notice, notice_x, 477, notice_width, self.small, notice_color)
         self.button("Back", (860, 615, 170, 50), self.back)
 
+    def render_keyboard(self):
+        self.text(self.activity.question.prompt, 270, 205, self.small)
+        pygame.draw.rect(self.screen, (255, 242, 191), (270, 240, 755, 76), border_radius=8)
+        lines = self.answer_lines()
+        start = max(0, len(lines) - 3 - self.keyboard_scroll)
+        for index, line in enumerate(lines[start:start + 3]):
+            self.text(line, 285, 244 + index * self.small.get_linesize(), self.small)
+        if not self.typed_answer:
+            self.text("Your answer", 285, 244, self.small)
+        if self.notice:
+            self.text(self.notice, 270, 318, self.small, RED)
+        elif len(lines) > 3:
+            self.text(f"Lines {start + 1}-{min(start + 3, len(lines))} of {len(lines)}",
+                      270, 318, self.small)
+        self.button("Check answer", (870, 525, 170, 52), self.submit_typed, GREEN)
+        self.button("Done", (760, 525, 105, 52), self.close_keyboard)
+        self.button("Erase", (445, 525, 105, 52), self.erase_answer)
+        if self.activity.question.kind == "constructed":
+            self.button("Space", (270, 525, 100, 52), lambda: self.append_answer(" "))
+            self.button(".", (375, 525, 65, 52), lambda: self.append_answer("."))
+            self.button("Earlier", (555, 525, 105, 52), lambda: self.scroll_answer(1))
+            self.button("Later", (665, 525, 90, 52), lambda: self.scroll_answer(-1))
+        for row, letters in enumerate(("qwertyuiop", "asdfghjkl", "zxcvbnm")):
+            start_x = 270 + (755 - (len(letters) * 65 + (len(letters) - 1) * 10)) // 2
+            for index, letter in enumerate(letters):
+                self.button(letter, (start_x + index * 75, 345 + row * 55, 65, 48),
+                            lambda letter=letter: self.append_answer(letter), quiet=True)
+
     def _activate_button_at(self, position):
         for rect, action, _, _ in self.buttons:
             if rect.collidepoint(position):
                 action()
                 return
+        if (self.page == "activity" and self.activity.stage == "question" and
+                not self.keyboard_open and not self.tile_mode and
+                self.activity.question.kind in ("spelling", "rhyme", "constructed") and
+                self.answer_input_rect is not None and
+                self.answer_input_rect.collidepoint(position)):
+            self.open_keyboard()
 
     def handle(self, event):
         if event.type == pygame.MOUSEBUTTONDOWN and event.button == 1:
@@ -1162,7 +1267,10 @@ class ReadingUI:
             if event.key == pygame.K_F2:
                 self.speaker()
             elif event.key == pygame.K_ESCAPE:
-                self.back()
+                if self.keyboard_open:
+                    self.close_keyboard()
+                else:
+                    self.back()
             elif event.key in (pygame.K_TAB, pygame.K_RIGHT, pygame.K_DOWN):
                 step = -1 if event.key == pygame.K_TAB and getattr(event, "mod", 0) & pygame.KMOD_SHIFT else 1
                 self.selected = (self.selected + step) % max(1, len(self.buttons))
@@ -1172,6 +1280,10 @@ class ReadingUI:
                 self.selected = (self.selected - 1) % max(1, len(self.buttons))
                 if self.voice.enabled and self.buttons:
                     self.speak_text(self.buttons[self.selected][2])
+            elif (event.key == pygame.K_SPACE and self.page == "activity" and
+                  self.activity.stage == "question" and self.activity.question.kind == "constructed" and
+                  self.buttons and self.buttons[self.selected][1] == self.submit_typed):
+                self.append_answer(" ")
             elif event.key in (pygame.K_RETURN, pygame.K_SPACE) and self.buttons and not (
                     event.key == pygame.K_SPACE and self.page == "profile"):
                 action = self.buttons[self.selected][1]
@@ -1204,13 +1316,14 @@ class ReadingUI:
                     elif self.tile_mode:
                         return
                     elif event.key == pygame.K_BACKSPACE:
-                        self.typed_answer = self.typed_answer[:-1]
-                        self.selected = next((i for i, (_, action, _, _) in enumerate(self.buttons)
-                                              if action == self.submit_typed), self.selected)
-                    elif len(self.typed_answer) < 24 and getattr(event, "unicode", "").isascii() and getattr(event, "unicode", "").isalpha():
-                        self.typed_answer += event.unicode
-                        self.selected = next((i for i, (_, action, _, _) in enumerate(self.buttons)
-                                              if action == self.submit_typed), self.selected)
+                        self.erase_answer()
+                    else:
+                        char = getattr(event, "unicode", "")
+                        if (len(char) == 1 and char.isascii() and
+                                (char.isalpha() or
+                                 (self.activity.question.kind == "constructed" and
+                                  (char.isdigit() or char in ".,!?;:'-")))):
+                            self.append_answer(char)
                 elif event.key == pygame.K_h:
                     self.hint()
                 elif event.key == pygame.K_r:

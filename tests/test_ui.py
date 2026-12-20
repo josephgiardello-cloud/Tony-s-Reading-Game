@@ -909,6 +909,155 @@ class UISmokeTests(unittest.TestCase):
         finally:
             pygame.quit()
 
+    def test_spelling_answer_can_be_entered_by_touch_or_physical_keyboard(self):
+        pygame.init()
+        try:
+            for method in ("touch", "keyboard"):
+                with self.subTest(method=method):
+                    profile = LearnerProfile()
+                    ui = ReadingUI(pygame.display.set_mode((WIDTH, HEIGHT)), profile)
+                    ui.choose_world(0)
+                    ui.start_lesson(7)
+                    select_question(ui, "hen")
+                    ui.render()
+                    ui.handle(pygame.event.Event(pygame.MOUSEBUTTONDOWN, button=1,
+                                                 pos=(350, 425)))
+                    ui.render()
+                    self.assertTrue(any(label == "h" for _, _, label, _ in ui.buttons))
+                    for char in "hen":
+                        if method == "touch":
+                            rect = next(rect for rect, _, label, _ in ui.buttons if label == char)
+                            ui.handle(pygame.event.Event(pygame.FINGERDOWN,
+                                                         x=rect.centerx / WIDTH,
+                                                         y=rect.centery / HEIGHT))
+                        else:
+                            ui.handle(pygame.event.Event(pygame.KEYDOWN,
+                                                         key=ord(char), unicode=char))
+                        ui.render()
+                    self.assertEqual(ui.typed_answer, "hen")
+                    if method == "touch":
+                        rect = next(rect for rect, _, label, _ in ui.buttons if label == "Check answer")
+                        ui.handle(pygame.event.Event(pygame.FINGERDOWN,
+                                                     x=rect.centerx / WIDTH,
+                                                     y=rect.centery / HEIGHT))
+                    else:
+                        ui.handle(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_RETURN, unicode=""))
+                    self.assertEqual(ui.activity.stage, "feedback")
+                    self.assertFalse(profile.history[-1].aided)
+        finally:
+            pygame.quit()
+
+    def test_constructed_response_accepts_full_sentences_and_punctuation(self):
+        pygame.init()
+        try:
+            ui = ReadingUI(pygame.display.set_mode((WIDTH, HEIGHT)), LearnerProfile())
+            ui.choose_world(3)
+            ui.start_lesson(14)
+            question = next(q for q in WORLDS[3].lessons[14].questions
+                            if q.minimum_response_sentences == 2)
+            ui.activity.questions = (question,)
+            ui.activity.index = 0
+            ui.activity.semantic_scorer = None
+            ui.prepare_question_input()
+            ui.render()
+            answer = ("water carried soil away. engineers restored bends and added stones. "
+                      "erosion slowed and fish pools formed.")
+            for char in answer:
+                ui.handle(pygame.event.Event(pygame.KEYDOWN, key=ord(char), unicode=char))
+            self.assertEqual(ui.typed_answer, answer)
+            ui.handle(pygame.event.Event(pygame.KEYDOWN, key=pygame.K_RETURN, unicode=""))
+            self.assertEqual(ui.activity.stage, "feedback")
+            self.assertTrue(ui.profile.history[-1].correct)
+        finally:
+            pygame.quit()
+
+    def test_on_screen_keyboard_edits_and_reviews_constructed_responses(self):
+        pygame.init()
+        try:
+            profile = LearnerProfile()
+            ui = ReadingUI(pygame.display.set_mode((WIDTH, HEIGHT)), profile)
+            ui.choose_world(3)
+            ui.start_lesson(14)
+            question = next(q for q in WORLDS[3].lessons[14].questions
+                            if q.minimum_response_sentences == 2)
+            ui.activity.questions = (question,)
+            ui.activity.index = 0
+            ui.activity.semantic_scorer = None
+            ui.prepare_question_input()
+            ui.render()
+
+            def tap(label):
+                ui.render()
+                rect = next(rect for rect, _, text, _ in ui.buttons if text == label)
+                ui.handle(pygame.event.Event(pygame.FINGERDOWN, x=rect.centerx / WIDTH,
+                                             y=rect.centery / HEIGHT))
+
+            tap("Keyboard")
+            answer = ("water carried soil away. engineers restored bends and added stones. "
+                      "erosion slowed and fish pools formed.")
+            for char in answer:
+                if char in " .":
+                    tap("Space" if char == " " else ".")
+                else:
+                    ui.handle(pygame.event.Event(pygame.KEYDOWN, key=ord(char), unicode=char))
+            tap("Erase")
+            self.assertEqual(ui.typed_answer, answer[:-1])
+            tap(".")
+            tap("Done")
+            self.assertEqual(ui.typed_answer, answer)
+            tap("Keyboard")
+            tap("Check answer")
+            self.assertEqual(ui.activity.stage, "feedback")
+            self.assertTrue(profile.history[-1].correct)
+            self.assertFalse(profile.history[-1].aided)
+        finally:
+            pygame.quit()
+
+    def test_keyboard_can_review_long_answers_and_shows_length_limit(self):
+        pygame.init()
+        try:
+            ui = ReadingUI(pygame.display.set_mode((WIDTH, HEIGHT)), LearnerProfile())
+            ui.choose_world(3)
+            ui.start_lesson(14)
+            ui.typed_answer = ("water carried soil away " * 15).strip()
+            self.assertEqual(" ".join(line.strip() for line in ui.answer_lines()), ui.typed_answer)
+            ui.typed_answer = "w" * 500
+            ui.open_keyboard()
+            ui.render()
+            self.assertGreater(len(ui.answer_lines()), 3)
+            earlier = next(action for _, action, label, _ in ui.buttons if label == "Earlier")
+            earlier()
+            self.assertEqual(ui.keyboard_scroll, 1)
+            later = next(action for _, action, label, _ in ui.buttons if label == "Later")
+            later()
+            self.assertEqual(ui.keyboard_scroll, 0)
+            ui.append_answer("a")
+            self.assertEqual(len(ui.typed_answer), 500)
+            self.assertIn("500 characters", ui.notice)
+        finally:
+            pygame.quit()
+
+    def test_long_constructed_prompt_and_hint_leave_answer_visible(self):
+        pygame.init()
+        try:
+            ui = ReadingUI(pygame.display.set_mode((WIDTH, HEIGHT)), LearnerProfile())
+            ui.choose_world(3)
+            ui.start_lesson(14)
+            question = next(q for q in WORLDS[3].lessons[14].questions
+                            if q.prompt.startswith("Give one text detail"))
+            ui.activity.questions = (question,)
+            ui.activity.index = 0
+            ui.prepare_question_input()
+            ui.show_hint = True
+            bottom = ui.render_reading_passage(question.passage, 270, 240, 755) + 8
+            bottom = ui.wrap(question.prompt, 270, bottom, 755, ui.font) + 10
+            bottom = ui.wrap("Hint: " + question.hint, 270, bottom, 755, ui.small) + 5
+            ui.render()
+            self.assertGreaterEqual(ui.answer_input_rect.top, bottom)
+            self.assertLessEqual(ui.answer_input_rect.bottom, 477)
+        finally:
+            pygame.quit()
+
     def test_typing_after_using_hint_returns_enter_to_check_answer(self):
         pygame.init()
         try:

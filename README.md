@@ -135,7 +135,7 @@ appears, so the correct position is not a clue. Press H for a hint on
 multiple-choice questions, F2 to read the current screen, and Escape to go
 back. Choose **Skip** if you are stuck; skipping adds no attempt or star, but
 any earlier incorrect attempts remain recorded. Local voice is off by default. Choose
-**Enable local voice** on the home screen to opt in for this session; choose
+**Enable local voice** in the grown-up menu to opt in for this session; choose
 **Turn local voice off** to stop speech. Windows uses System.Speech, macOS uses
 the built-in `say` engine, and Linux uses installed `espeak-ng` or `espeak`.
 Speech runs locally and sends nothing online. Unsupported or missing engines
@@ -149,9 +149,11 @@ grown-up should model sounds when needed. Pygame does not expose a native
 screen-reader accessibility tree; this voice and keyboard support is not a
 replacement for screen-reader compatibility.
 In typed-spelling and dictation-style lessons, type the word and press Enter
-to check it. Some prompts give sound-by-sound cues; ask a grown-up to model the
-sounds when needed. Tab to Hint or Speaker and press Enter to use them; letter
-keys are reserved for typing during spelling questions.
+to check it. Alternatively, tap the answer box or **Keyboard** to use an
+on-screen keyboard with a mouse or touchscreen. This full alphabet does not
+count as help. Some prompts give sound-by-sound cues; ask a grown-up to model
+the sounds when needed. Tab to Hint or Speaker and press Enter to use them;
+letter keys are reserved for typing during spelling questions.
 Grade 3 includes spelling practice for selected vowel teams, r-controlled
 vowels, inflectional endings, and multisyllabic words. Each lesson has at least
 eight fixed candidates, with additional generated reviewed-word practice in
@@ -176,7 +178,9 @@ and miscue observations separately from question accuracy.
 Grade 3 constructed-response feedback checks labeled idea-phrase groups,
 with curated paraphrases, article-insensitive matching, and common regular
 singular/plural variants, including consonant-y plurals. Phrase matches must
-occur within one sentence, and selected criteria reject curated contradiction
+occur within one sentence. Answers support spaces and punctuation; the
+on-screen keyboard includes **Space**, a period, and controls to review longer
+answers. Selected criteria reject curated contradiction
 phrases. A local natural-language-inference model can also recognize
 high-confidence entailment of authored claims and reject high-confidence
 contradictions with the passage. The river-project retelling requires at least
